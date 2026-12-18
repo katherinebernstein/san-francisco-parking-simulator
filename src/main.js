@@ -482,9 +482,20 @@ $('#pickNeighborhood').onclick=()=>{
   menu.open()
 }
 $('#neighborhoods').addEventListener('close',()=>{
-  if(isReady&&(phase==='drive'||phase==='walk'))sound.init()
+  if(!isReady||menu.visible||!['drive','walk'].includes(phase))return
+  // Closing a native dialog refocuses its opener. After a mouse click on
+  // Resume, Space should park the car instead of reopening the picker.
+  if(pointerButton===$('#closeTour')&&document.activeElement===$('#pickNeighborhood')){
+    view.focus({preventScroll:true})
+  }
+  sound.init()
 })
-window.addEventListener('storage',()=>{if(phase==='title')menu.title()})
+window.addEventListener('storage',()=>{
+  if(phase==='title')return menu.title()
+  tour.refresh()
+  if(phase==='finish'&&isReady)menu.progress(automatic)
+  if(phase==='drive'||phase==='walk')show('#pickNeighborhood',tour.complete)
+})
 
 function releaseScene(){
   if(!scene)return
@@ -578,7 +589,10 @@ async function start(demo=false){
   tour.refresh()
   const fromResult=phase==='finish'
   const next=tour.pick(fromResult&&!automatic?destination.id:undefined)
-  if(next==null)return menu.open()
+  if(next==null){
+    if(fromResult)menu.progress(automatic)
+    return menu.open()
+  }
   if(!fromResult)return driveChapter(next)
   const buttons=$('#finish .links').querySelectorAll('button')
   for(const b of buttons)b.disabled=true
@@ -666,7 +680,8 @@ window.addEventListener('keydown',e=>{
   if(phase==='title'&&action==='KeyW'&&!e.repeat){start();return}
   if(e.code==='KeyT'&&!e.repeat){
     if(phase==='finish'&&!$('#retry').hidden)$('#retry').click()
-    else if(phase==='drive'||phase==='walk'||phase==='wide'&&!verdict.success)driveChapter(destination.id,automatic)
+    else if(phase==='drive'||phase==='walk'||phase==='help'&&['drive','walk'].includes(was)||
+      phase==='wide'&&!verdict.success)driveChapter(destination.id,automatic)
     return
   }
   if(e.code==='KeyN'&&!e.repeat&&phase==='drive'&&!automatic&&p.gear===1){toggleOrientation();return}

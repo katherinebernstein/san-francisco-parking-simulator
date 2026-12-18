@@ -17,14 +17,19 @@ export function tourMenu(tour,drive){
     label.nodeValue=tour.complete?'Pick a neighborhood ':'Drive '
     eyebrow.textContent=tour.count?(tour.count+' of '+total+' neighborhoods explored').toUpperCase():intro
   }
-  function result(id,success,demo){
-    const finishedTour=!demo&&tour.record(id)
-    title()
+  // Another tab can advance the tour while this report is still open.
+  // Refresh only the progress UI, leaving the fifth report's timer alone.
+  function progress(demo){
     $('#tourStatus').hidden=demo
     $('#tourCount').textContent=tour.complete?'You’ve explored all '+total+' neighborhoods!':
       tour.count+' of '+total+' neighborhoods explored'
     stops.forEach((stop,i)=>stop.classList.toggle('explored',i<tour.count))
     $('#nextChapter').textContent=tour.complete?'Pick a neighborhood →':demo?'Drive →':'Next chapter →'
+  }
+  function result(id,success,demo){
+    const finishedTour=!demo&&tour.record(id)
+    title()
+    progress(demo)
     $('#retry').hidden=!demo&&(success||finishedTour)
     $('#retry').textContent=demo?'Watch again':'Retry'
     $('#return').hidden=finishedTour
@@ -67,5 +72,5 @@ export function tourMenu(tour,drive){
   }
   $('#closeTour').onclick=()=>dialog.close()
   title()
-  return {title,result,open,get visible(){return dialog.open}}
+  return {title,progress,result,open,get visible(){return dialog.open}}
 }
