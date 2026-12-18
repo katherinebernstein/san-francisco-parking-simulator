@@ -169,3 +169,57 @@ test('all bays, including the left side of a one-way street, agree with enforcem
   }
   assert.ok(left>500)
 })
+
+test('cruise yields before the crosswalk for committed turns at Hayes and resumes',()=>{
+  for(const seed of [7,9]){
+    const road=createDistrict(data,extra,chapterData(3,maps))
+    const p={...spawn(),...road.destination.origin,cruise:15}
+    const guide=turnGuide(road),traffic=createTraffic(road,seed)
+    road.cars=traffic.cars
+    let yielded=false
+    for(let i=0;i<60*17;i++){
+      const input={gas:0,brake:0,steer:0}
+      guide.update(p,input,true,dt)
+      input.limit=guide.cruiseLimit(p)
+      centerLane(road,p,input)
+      assistPedals(p,input,dt)
+      assert.equal(drive(p,input,dt,road),undefined)
+      traffic.step(p,dt)
+      if(!p.v&&p.z>210){
+        assert.ok(center(p).z>222.9)
+        yielded=true
+      }
+    }
+    assert.equal(yielded,true)
+    assert.equal(road.at(p).name,'Hayes')
+    assert.ok(p.x>20&&p.v>6)
+  }
+})
+
+test('opposing straight traffic does not reserve the player’s lane',()=>{
+  const road=createDistrict(data,extra,chapterData(4,maps))
+  const lane=road.blocks[0].lanes[0]
+  const other=road.blocks[14].lanes[1]
+  assert.deepEqual(other.to,lane.to)
+  const crossingPath=bend(other,other.options.find(o=>o.turn===0))
+  road.cars=[{...crossingPath.point(0),crossing:other.to,crossingPath}]
+  const guide=turnGuide(road)
+  const p={...spawn(),...lane.point(lane.block.length-15),a:lane.a,cruise:15}
+  guide.update(p,{gas:0,steer:0,brake:0},true,dt)
+  assert.equal(guide.select(0),true)
+  assert.equal(guide.cruiseLimit(p),Infinity)
+})
+
+test('departing traffic completes the merge instead of freezing beside a parked neighbor',()=>{
+  const road=createDistrict(data,extra,chapterData(3,maps))
+  const p={...spawn(),...road.destination.origin}
+  const traffic=createTraffic(road,6)
+  let leaving
+  for(let i=0;i<60*62;i++){
+    traffic.step(p,dt)
+    leaving??=traffic.cars.find(c=>c.job?.leaving)
+  }
+  assert.ok(leaving)
+  assert.equal(leaving.parked,false)
+  assert.equal(leaving.job,null)
+})

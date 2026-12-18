@@ -1,4 +1,4 @@
-import {clamp,wheelbase,carContact,center,setSignal} from './drive.js'
+import {clamp,wheelbase,rearOffset,carContact,center,setSignal} from './drive.js'
 
 // A tangent arc joins the two offset traffic lanes. Distance along it is
 // measured in metres, negative on approach and increasing through the turn.
@@ -35,14 +35,27 @@ export function approaching(district,p){
   return distance<25&&distance>4?lane:null
 }
 
+// Test the two swept vehicle bodies once per pair of intended routes.
+// Opposite through lanes and disjoint right turns can proceed together.
+function pathsOverlap(path,other){
+  const poses=[]
+  for(let t=-13-other.start;t<=other.length+11-other.end;t+=.75)poses.push(other.point(t))
+  for(let t=-13-path.start-rearOffset;t<=path.length+11-path.end;t+=.75){
+    const q=path.point(t),at=center(q)
+    if(poses.some(car=>carContact(q,at,car,.5)))return true
+  }
+  return false
+}
+
 export function turnGuide(district){
   let lane=null,path=null,chosen=null,locked=false
+  let checked=null,conflict=false
   function clear(){lane=path=chosen=null;locked=false}
   function select(turn){
     if(!lane||locked)return false
     const option=lane.options.find(q=>q.turn===turn)
     if(!option)return false
-    chosen=option;path=bend(lane,chosen)
+    chosen=option;path=bend(lane,chosen);checked=null
     return true
   }
   function signal(p,dir,assist){
@@ -122,15 +135,31 @@ export function turnGuide(district){
   // Probe the selected curve, so a queue on a cross street does not
   // stop a car that will turn away from it.
   function cruiseLimit(p){
+    // A driver already committed to this junction can still be entirely
+    // outside our swept path. Respect the same stop line as other traffic
+    // until they clear the crossing, then resume the selected route.
+    let limit=Infinity
+    if(path&&!locked){
+      const crossing=district.cars.find(c=>c.crossing&&
+        c.crossing.x===lane.to.x&&c.crossing.z===lane.to.z)?.crossingPath
+      if(crossing&&crossing!==checked){
+        checked=crossing
+        conflict=pathsOverlap(path,crossing)
+      }
+      if(crossing&&conflict){
+        const remaining=lane.block.length-lane.along(p)-rearOffset-13
+        limit=Math.sqrt(7*Math.max(0,remaining))
+      }
+    }
     const nearby=district.cars.filter(c=>Math.abs(c.x-p.x)<21&&Math.abs(c.z-p.z)<21)
     const start=path?.position(p)
     for(let d=.4;d<=15;d+=.4){
       const q=path&&p.gear===1&&start> -12?path.point(start+d):
         {x:p.x+Math.cos(p.a)*d,z:p.z+Math.sin(p.a)*d,a:p.a}
       const at=center(q)
-      if(nearby.some(c=>carContact(q,at,c,.18)))return Math.sqrt(7*Math.max(0,d-1.6))
+      if(nearby.some(c=>carContact(q,at,c,.18)))return Math.min(limit,Math.sqrt(7*Math.max(0,d-1.6)))
     }
-    return Infinity
+    return limit
   }
   return {clear,update,select,signal,cruiseLimit,get lane(){return lane},get choice(){return chosen},get locked(){return locked}}
 }

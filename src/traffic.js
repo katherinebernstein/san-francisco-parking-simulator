@@ -42,6 +42,9 @@ function transition(lane,start,offset,span,delta){
   }
 }
 const span=10.5
+// Validate a merge with the same clearance that the driver will require
+// while executing it. Otherwise a parked neighbor can stop it halfway.
+const brakingMargin=.24
 // A left curb on a one-way street is across the full travel lane. Spread
 // that merge out so a turning bumper stays inside the gutter.
 const mergeLength=slot=>slot.offset<0?16:span
@@ -190,7 +193,7 @@ export function createTraffic(district,seed,replay=null){
     }
     if(cars.some(c=>c!==car&&(c.slot===slot||c.job?.slot===slot)))return false
     const path=maneuver(slot,leaving),close=nearby(slot,span+10)
-    for(let i=0;i<=span*2;i++)if(blocked(path(i*.5),car,player,.16,close))return false
+    for(let i=0;i<=span*4;i++)if(blocked(path(i*.25),car,player,brakingMargin,close))return false
     return true
   }
   function release(player){
@@ -252,7 +255,7 @@ export function createTraffic(district,seed,replay=null){
     const lane=car.lane,d=lane.block.length-s
     if(car.crossing&&s>11&&(lane.to.x!==car.crossing.x||lane.to.z!==car.crossing.z)){
       entering.delete(car.crossing)
-      car.crossing=null
+      car.crossing=car.crossingPath=null
     }
     if(d>20||car.crossing)return Infinity
     const key=district.lanes.find(l=>l.to.x===lane.to.x&&l.to.z===lane.to.z).to
@@ -281,7 +284,9 @@ export function createTraffic(district,seed,replay=null){
       if(!alternative)return stop
       car.t+=car.path.start-alternative.start;car.path=alternative
     }
-    car.crossing=key;entering.set(key,car)
+    // Keep the committed path until the rear of the car is clear, even
+    // after route() has assigned its approach to the next intersection.
+    car.crossing=key;car.crossingPath=car.path;entering.set(key,car)
     return Infinity
   }
   function advance(car,dt,player){
@@ -298,7 +303,7 @@ export function createTraffic(district,seed,replay=null){
     if(!job)car.signal=car.pass?(s<car.pass.end?-1:1):car.t>-7?car.path.turn:0
     // Look down the curved path, then verify the actual next pose as well.
     for(let d=.65;d<=10;d+=.85){
-      if(blocked(ahead(car,d),car,player,.24,close)){
+      if(blocked(ahead(car,d),car,player,brakingMargin,close)){
         limit=Math.min(limit,Math.sqrt(4.6*Math.max(0,d-2.1)))
         break
       }

@@ -137,7 +137,7 @@ function instruments(pos){
     const on=p.cruise===+button.dataset.speed
     if(button.getAttribute('aria-pressed')!==String(on))button.setAttribute('aria-pressed',on)
   }
-  const tip=p.cruise?(p.gasTime?'Release to cruise':p.v<.02?'Waiting · Brake cancels':'Brake to cancel'):
+  const tip=p.cruise?(p.gasTime?'Release to cruise':p.v<.02?'Waiting for traffic':'Brake to cancel'):
     p.gasTime?'Release Gas to stop':p.parking?'Tap Gas to inch':'Choose a speed (mph)'
   if($('#cruiseTip').textContent!==tip)$('#cruiseTip').textContent=tip
 }
