@@ -7,6 +7,8 @@ import {
 // For disjoint rectangles, a closest pair contains a vertex. Edge midpoints
 // resolve ties so a parallel car reads as "right", rather than a corner.
 const samples=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]
+const bodyRadii=Math.hypot(halfLength,halfWidth)+Math.hypot(parkedLength,parkedWidth)
+const trafficHorizon=1.7
 function contact(p,b,car){
   const angle=car.a||0
   const {c,s}=axes(p.a-angle)
@@ -45,47 +47,62 @@ function future(p,d){
   if(Math.abs(k)<1e-6)return {x:p.x+d*Math.cos(p.a),z:p.z+d*Math.sin(p.a),a}
   return {x:p.x+(Math.sin(a)-Math.sin(p.a))/k,z:p.z+(Math.cos(p.a)-Math.cos(a))/k,a}
 }
+// Compare the two bodies at the same instant. Only extrapolate a moving
+// driver a short time ahead, even if the player is barely creeping.
+function predicted(car,t){
+  if(car.parked||!car.speed)return car
+  if(t>trafficHorizon)return null
+  const a=car.a||0,d=car.speed*t
+  return {a,x:car.x+Math.cos(a)*d,z:car.z+Math.sin(a)*d}
+}
 export function sense(p,cars=parked){
   const b=bounds(p),speed=Math.abs(p.v),moving=speed>.018
   const direction=moving?Math.sign(p.v):p.gear
   const range=clamp(speed*1.15,2.25,6)
+  const clearance=Math.max(range+.95,4.6),radius=clearance+bodyRadii
   const close=[]
   for(const car of cars){
-    if(Math.abs(car.x-b.x)>Math.max(range,4.6)+5||Math.abs(car.z-b.z)>Math.max(range,4.6)+4)continue
+    if(Math.abs(car.x-b.x)>radius||Math.abs(car.z-b.z)>radius)continue
     const result=contact(p,b,car)
-    if(result.gap<=Math.max(range+.95,4.6))close.push({...result,car})
+    if(result.gap<=clearance)close.push({...result,car})
   }
   const lights={}
   let threat=null
   if(moving&&close.length){
     for(let d=.06;d<=range+.06;d+=.12){
       const q=future(p,d*direction),box=bounds(q)
-      const hit=close.find(({car})=>carContact(q,box,car))
+      const hit=close.find(({car})=>{
+        const next=predicted(car,d/speed)
+        return next&&carContact(q,box,next)
+      })
       if(hit){threat={...hit,until:d};break}
     }
     // Also catch a rapidly narrowing corner gap on a near miss.
     if(!threat){
       const q=future(p,.28*direction),box=bounds(q)
       for(const obj of close){
-        if(obj.gap>.8||contact(q,box,obj.car).gap>=obj.gap-.045)continue
+        if(obj.gap>.8)continue
+        const next=predicted(obj.car,.28/speed)
+        if(!next||contact(q,box,next).gap>=obj.gap-.045)continue
         if(!threat||obj.gap<threat.gap)threat={...obj,until:obj.gap}
       }
     }
   }
   // A vehicle closing from behind is significant even before Reverse
   // starts moving. Don't beep for a safe parallel pass in another lane.
-  let incoming=false
   if(p.gear<0){
     for(const item of close){
       if(!item.car.speed||item.car.parked||!item.zone.startsWith('rear'))continue
       const car=item.car
-      const dv=car.speed*Math.cos(car.a-p.a)-p.v
-      if(dv<=.2||item.gap>dv*1.7+.6)continue
-      const q=future(p,-Math.min(1.7,item.gap/dv)*Math.max(0,-p.v))
-      const t=Math.min(1.7,(item.gap+.45)/dv)
-      if(!carContact(q,bounds(q),{...car,x:car.x+Math.cos(car.a)*car.speed*t,z:car.z+Math.sin(car.a)*car.speed*t},.14))continue
-      incoming=true
-      if(!threat||item.gap<threat.gap)threat={...item,until:.4}
+      const dv=car.speed*Math.cos((car.a||0)-p.a)-p.v
+      if(dv<=.2||item.gap>dv*trafficHorizon+.6)continue
+      const t=Math.min(trafficHorizon,(item.gap+.45)/dv)
+      const q=future(p,t*p.v)
+      if(!carContact(q,bounds(q),predicted(car,t),.14))continue
+      // A swinging front corner can be more urgent. Keep the rear light
+      // on, but only label a distance as rear traffic if it belongs to it.
+      lights[item.zone]=Math.max(lights[item.zone]||0,2)
+      if(!threat||threat.car===car||item.gap<threat.gap)threat={...item,until:.4,incoming:true}
     }
   }
   let nearest=null
@@ -101,7 +118,7 @@ export function sense(p,cars=parked){
   const attention=threat||nearest
   const opposite=attention?.zone.startsWith('front')?'rear':'front'
   return {
-    incoming,lights,zone:attention?.zone||'',gap:attention?.gap??Infinity,
+    incoming:!!attention?.incoming,lights,zone:attention?.zone||'',gap:attention?.gap??Infinity,
     other:ends[opposite]==null?'':opposite+' · '+distanceLabel(ends[opposite]),
     beep:threat?clamp(.105+Math.min(threat.gap,threat.until)/(1+speed*.55)*.32,.14,.72):0
   }

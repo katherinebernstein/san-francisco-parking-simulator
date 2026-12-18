@@ -129,3 +129,46 @@ test('even a late ticket or tow follows dinner, but a crash misses it',()=>{
   assert.match(tow.text,/plate.*impound/)
   assert.match(dinner({crash:true},4).text,/missed dinner/)
 })
+
+test('detection of a distant bumper is rotation invariant on every street',()=>{
+  for(let i=0;i<16;i++){
+    const a=Math.PI*i/8,p=pose(0,0,a)
+    for(const dir of [-1,1]){
+      const at=d=>({x:d*dir*Math.cos(a),z:d*dir*Math.sin(a),a,parked:true})
+      const result=sense(p,[at(8.8)])
+      assert.equal(result.zone,dir>0?'front':'rear')
+      assert.ok(Math.abs(result.gap-4.405)<1e-6)
+      assert.equal(sense(p,[at(9.01)]).zone,'')
+    }
+  }
+})
+
+test('a moving car pulling away stays quiet, even within the close corner check',()=>{
+  for(const v of [1,4.47]){
+    const p={...pose(0,0),v}
+    for(const gap of [.26,1.21,3.1]){
+      const car={x:4.395+gap,z:0,a:0,speed:v+.83,parked:false}
+      const report=sense(p,[car])
+      assert.equal(report.zone,'front')
+      assert.equal(report.beep,0)
+      if(gap<1.8)assert.ok(report.lights.front)
+      assert.equal(sense(p,[{...car,speed:v}]).beep,0)
+      if(gap<1.21)assert.ok(sense(p,[{...car,speed:.2}]).beep>0)
+    }
+  }
+})
+
+test('rear traffic lights stay on without relabeling a closer front swing',()=>{
+  const p={...spawn(68.74),z:2.6,gear:-1,v:-1,steer:-.62}
+  const front={x:72.7,z:4.81,a:0,parked:true}
+  const rear={x:62,z:1.48,a:0,speed:4,parked:false}
+  assert.ok(sense(p,[rear]).incoming)
+  for(const order of [[front,rear],[rear,front]]){
+    const report=sense(p,order)
+    assert.equal(report.incoming,false)
+    assert.equal(report.zone,'front right')
+    assert.equal(distanceLabel(report.gap),'16 in')
+    assert.equal(report.other,'rear · 11 ft 10 in')
+    assert.ok(report.lights.rear&&report.lights['front right']&&report.beep>0)
+  }
+})
