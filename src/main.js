@@ -171,6 +171,9 @@ function phaseTo(next){
   show('#turns',false)
   chapter.hidden=true
   panel.setMode(next,automatic)
+  // Resume at the street, before the dashboard in the Tab order. Hidden
+  // buttons on the pause card otherwise leave Tab at the end of the page.
+  if(isReady&&['drive','walk','knock'].includes(next))view.focus({preventScroll:true})
 }
 function placeCar(mode,demo){
   replay=demo?parkingReplay(road):null
@@ -552,6 +555,7 @@ async function loadChapter(id,mode,demo=false){
   })
   prev=performance.now()
   isReady=true
+  if(mode==='drive')view.focus({preventScroll:true})
   if(mode==='drive'&&!demo)announceArrival(center(p))
 }
 function errorScreen(e){
@@ -643,8 +647,14 @@ document.querySelectorAll('.sound').forEach(b=>b.onclick=sound.toggle)
 $('#start').addEventListener('click',e=>{
   if(isReady&&phase==='title'&&!e.target.closest('button,a'))sound.init(true)
 })
+// A click on a dashboard button should leave the parking shortcut usable.
+// When navigating with Tab, Space belongs to the focused button instead.
+let pointerButton=null
+window.addEventListener('pointerdown',e=>{pointerButton=e.target.closest('button')},true)
 window.addEventListener('keydown',e=>{
+  if(e.code==='Tab')pointerButton=null
   if(!isReady||menu.visible||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.code==='Space'&&e.target instanceof HTMLButtonElement&&e.target!==pointerButton)return
   if(e.code==='KeyH'&&!e.repeat&&(phase==='title'||phase==='help'||phase==='drive'&&!automatic)){
     toggleAssist();return
   }

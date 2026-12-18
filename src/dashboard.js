@@ -27,6 +27,7 @@ function addShortcut(control,label){
 }
 export function dashboard(actions){
   let enabled=false,expanded='',current='',pedal=null,turn=0,steer=null,hold=false
+  let brakePointer=null,waitForRelease=false
   let lastTap=0,steerUntil=0,drag=null,walkDrag=null,mode='',active=false
   const canvas=$('street')
   let selectedSign=null
@@ -68,16 +69,17 @@ export function dashboard(actions){
   }
   function clear(){
     expanded=current='';turn=0;steer=null;hold=false;lastTap=steerUntil=0
-    pedal=drag=walkDrag=null
+    pedal=drag=walkDrag=brakePointer=null;waitForRelease=false
   }
   function stop(){
-    pedal=null;hold=true;lastTap=0;actions.cancelMotion()
+    if(drag?.kind==='gas')drag=null
+    pedal=null;hold=true;lastTap=0;waitForRelease=true;actions.cancelMotion()
   }
   function setMode(phase,demo){
     mode=phase
     active=phase==='drive'
     enabled=active&&!demo
-    expanded=current='';turn=0;drag=walkDrag=null;pedal=null;lastTap=0
+    expanded=current='';turn=0;drag=walkDrag=brakePointer=null;pedal=null;lastTap=0
     if(!active)hold=true
     $('tip').hidden=$('lookLeft').hidden=true
     canvas.style.cursor=''
@@ -129,6 +131,7 @@ export function dashboard(actions){
     if(drag.moved)steer=clamp(drag.initial+delta/clamp(innerWidth*.12,65,180),-1,1)
   }
   function end(e){
+    if(brakePointer===e.pointerId)brakePointer=null
     if(drag?.id===e.pointerId){
       if(drag.kind==='wheel'&&!drag.moved&&e.type==='pointerup')steer=0
       drag=null
@@ -147,7 +150,8 @@ export function dashboard(actions){
   window.addEventListener('pointerup',end)
   window.addEventListener('pointercancel',end)
   function startGas(e){
-    if(!enabled)return
+    if(!enabled||brakePointer!==null)return
+    waitForRelease=false
     if(current==='sign')current=''
     hold=true
     const p=actions.player()
@@ -156,8 +160,13 @@ export function dashboard(actions){
   }
   $('gas').onpointerdown=e=>{if(!e.button)startGas(e)}
   $('gas').onclick=e=>{if(e.detail===0)startGas()}
-  $('brake').onpointerdown=stop
-  $('brake').onclick=stop
+  $('brake').onpointerdown=e=>{
+    if(e.button||!enabled)return
+    brakePointer=e.pointerId
+    e.currentTarget.setPointerCapture(e.pointerId)
+    stop()
+  }
+  $('brake').onclick=e=>{if(e.detail===0)stop()}
   $('wheel').onpointerdown=e=>{if(!e.button)startDrag(e,'wheel')}
   $('wheel').onclick=e=>{if(e.detail===0)activate('wheel')}
   function tapSteer(initial,side){
@@ -220,6 +229,7 @@ export function dashboard(actions){
   }
   canvas.onpointerleave=()=>{$('tip').hidden=true}
   function key(code){
+    if(code==='KeyW'&&brakePointer===null)waitForRelease=false
     if(['KeyW','KeyS'].includes(code)){hold=false;pedal=null;lastTap=0}
     if(['KeyA','KeyD'].includes(code)){turn=0;steer=null}
     if(code==='KeyC')activate('wheel')
@@ -228,7 +238,15 @@ export function dashboard(actions){
   function input(input,p,dt){
     if(!enabled)return
     if(input.steer){steer=null;turn=0}
-    if(input.gas||input.brake){hold=false;lastTap=0;pedal=null}
+    // Stop and hold takes priority over an already depressed accelerator,
+    // including W and the controller trigger. Require a fresh press to go.
+    if(!input.gas)waitForRelease=false
+    if(brakePointer!==null||waitForRelease&&input.gas){
+      waitForRelease=true
+      hold=true
+      input.brake=1
+      input.gas=0
+    }else if(input.gas||input.brake){hold=false;lastTap=0;pedal=null}
     if(turn)steer=clamp(steer+turn.side*1.9*dt,-1,1)
     // A released pointer is no longer steering at road speed. Retain
     // the angle for deliberate nudges, stopped wheel changes and reverse.
