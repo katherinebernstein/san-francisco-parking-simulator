@@ -10,6 +10,7 @@ import {dashboardTime,clock,stayMinutes,wallTime} from './schedule.js'
 import {createTraffic} from './traffic.js'
 import {turnGuide,centerLane,travelLane} from './junctions.js'
 import {navigation} from './navigation.js'
+import {walkLabel} from './gps.js'
 import {fleet} from './fleet.js'
 import {curbView} from './curb-view.js'
 import {nearbySign} from './signs.js'
@@ -122,8 +123,7 @@ function instruments(pos){
   }
   curbMonitor.hidden=!(driving||walking)||!!focused
   if(!curbMonitor.hidden){
-    const feet=Math.round(road.walk(pos)*3.28084/5)*5
-    const distance=feet.toLocaleString('en-US')+' ft walk'
+    const distance=walkLabel(road.walk(pos))
     if($('#walkDistance').textContent!==distance)$('#walkDistance').textContent=distance
     curbCanvas.hidden=!mapOpen
     if(!curbCanvas.hidden)drawCurb(p)

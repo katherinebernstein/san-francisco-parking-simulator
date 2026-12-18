@@ -71,27 +71,41 @@ export function venue(chapter,blocks){
   return {...info,block,side,at,width,height:12.8,door,lot,origin,dir,frontage:width}
 }
 
-// Shortest walk on the undirected street graph. Pedestrians can walk
-// against traffic but cannot cut through a missing block or tunnel.
+// A walk can start anywhere across the roadway, even in a turn. Route
+// along the edges of the sidewalks instead of snapping to whichever
+// centerline is nearest (that used to add two street crossings in one frame).
 export function walkingRoutes(blocks,target){
-  const key=q=>q.x+','+q.z
-  const costs=new Map(),links=new Map()
-  // Both sidewalks lead to a corner entrance. Forcing a player on Greenwich
-  // through the middle of the intersection added 44 m at Balboa's own door.
-  const home=blocks[target.block],entries=new Map()
-  const corners=new Set(home.lanes.map(lane=>key(lane.from)))
-  for(const b of blocks){
-    const q=b.local(target.door)
-    if(b===home||b.vertical!==home.vertical&&Math.abs(q.z)<13&&q.x>=0&&q.x<=b.length&&
-       b.lanes.some(lane=>corners.has(key(lane.from))))entries.set(b,q)
+  const {door}=target
+  const streets=blocks.map(({lanes})=>{
+    const {from:a,to:b}=lanes[0]
+    // The 6.10 / 7.42 m half roads include another 3.66 m of sidewalk.
+    const r={left:a.x-9.76,right:b.x+11.08,top:a.z-11.08,bottom:b.z+9.76}
+    // Recessed entrances can sit just behind either building line.
+    if(door.x>=a.x-13&&door.x<=b.x+13&&door.z>=a.z-13&&door.z<=b.z+13){
+      r.left=Math.min(r.left,door.x);r.right=Math.max(r.right,door.x)
+      r.top=Math.min(r.top,door.z);r.bottom=Math.max(r.bottom,door.z)
+    }
+    return r
+  })
+  // Coordinate compression keeps this to a few hundred intersections.
+  // Split also at the door and the ends of pedestrian-only connections.
+  const axis=(k,lo,hi)=>[...new Set([door[k],...streets.flatMap(r=>[r[lo],r[hi]]),
+    ...blocks.flatMap(b=>b.lanes.map(l=>l.from[k]))])].sort((a,b)=>a-b)
+  const xs=axis('x','left','right'),zs=axis('z','top','bottom'),width=xs.length
+  const key=q=>xs.indexOf(q.x)+zs.indexOf(q.z)*width
+  const links=new Map()
+  function link(i,j,length){
+    if(!links.has(i))links.set(i,new Map())
+    if(!links.has(j))links.set(j,new Map())
+    links.get(i).set(j,length);links.get(j).set(i,length)
   }
-  for(const b of blocks)for(const lane of b.lanes){
-    lane.startKey=key(lane.from)
-    if(!links.has(lane.startKey))links.set(lane.startKey,[])
-    links.get(lane.startKey).push([key(lane.to),b.length])
-    const entrance=entries.get(b)
-    if(entrance)costs.set(lane.startKey,Math.min(costs.get(lane.startKey)??Infinity,
-      lane.along(target.door)+Math.abs(entrance.z)))
+  for(const r of streets){
+    const x0=xs.indexOf(r.left),x1=xs.indexOf(r.right),z0=zs.indexOf(r.top),z1=zs.indexOf(r.bottom)
+    for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){
+      const i=x+z*width
+      if(x<x1)link(i,i+1,xs[x+1]-xs[x])
+      if(z<z1)link(i,i+width,zs[z+1]-zs[z])
+    }
   }
   // Both the Valparaiso steps and the open street beside Patricia’s
   // Green are connections on foot only, never through lanes.
@@ -103,20 +117,24 @@ export function walkingRoutes(blocks,target){
     const after=blocks.find(b=>b.name===street&&b.fromStreet===end)
     if(before&&after){
       const a=before.lanes[0].to,b=after.lanes[1].to
-      const length=Math.hypot(a.x-b.x,a.z-b.z,before.y(before.length)-after.y(0))
-      links.get(key(a)).push([key(b),length])
-      links.get(key(b)).push([key(a),length])
+      link(key(a),key(b),Math.hypot(a.x-b.x,a.z-b.z,before.y(before.length)-after.y(0)))
     }
   }
-  const queue=[...costs.keys()]
-  for(const id of queue)for(const [neighbor,length] of links.get(id)){
-    const distance=costs.get(id)+length
-    if(distance<(costs.get(neighbor)??Infinity)){costs.set(neighbor,distance);queue.push(neighbor)}
+  const costs=new Float64Array(width*zs.length).fill(Infinity)
+  const queue=[key(door)]
+  costs[queue[0]]=0
+  for(const i of queue)for(const [j,length] of links.get(i)){
+    const d=costs[i]+length
+    if(d<costs[j]){costs[j]=d;queue.push(j)}
   }
-  return (point,b)=>{
-    const q=b.local(point),entrance=entries.get(b)
-    if(entrance)return Math.abs(q.x-entrance.x)+Math.abs(q.z-entrance.z)
-    const along=Math.min(...b.lanes.map(l=>Math.abs(l.along(point))+costs.get(l.startKey)))
-    return along+Math.abs(q.z)
+  // In each street cell a shortest axis-aligned route can bend at one
+  // of its four corners. The adjacent cells agree on every shared edge.
+  return ({x,z})=>{
+    const col=xs.findLastIndex(v=>v<=x),row=zs.findLastIndex(v=>v<=z)
+    let best=Infinity
+    for(let j=Math.max(0,row);j<=row+1&&j<zs.length;j++)
+      for(let i=Math.max(0,col);i<=col+1&&i<width;i++)
+        best=Math.min(best,costs[j*width+i]+Math.abs(xs[i]-x)+Math.abs(zs[j]-z))
+    return best
   }
 }

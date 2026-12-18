@@ -3,6 +3,8 @@
 const width=540,height=337
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 
+export const walkLabel=meters=>(Math.round(meters/.3048/5)*5).toLocaleString('en-US')+' ft walk'
+
 export function mapView(pos,heading,door,headingUp,follow=false){
   const rotation=headingUp?-Math.PI/2-heading:0
   const c=Math.cos(rotation),s=Math.sin(rotation)
@@ -17,7 +19,12 @@ export function mapView(pos,heading,door,headingUp,follow=false){
     const u=(point.x-pos.x)*scale,v=(point.z-pos.z)*scale
     return {x:x+u*c-v*s,y:y+u*s+v*c}
   }
-  return {x,y,rotation,arrow:headingUp?-Math.PI/2:heading,project,pin:project(door)}
+  // Keep the tip at the entrance. Point the head outwards so that the
+  // car stays visible even when the destination is just below it.
+  const pin=project(door),angle=Math.atan2(pin.y-y,pin.x-x)
+  const length=Math.max(25,53-Math.hypot(pin.x-x,pin.y-y))
+  const marker={x:pin.x+length*Math.cos(angle),y:pin.y+length*Math.sin(angle),angle,length}
+  return {x,y,rotation,arrow:headingUp?-Math.PI/2:heading,project,pin,marker}
 }
 
 // The same rectangle is painted on the display and hit-tested in its UVs.
@@ -45,7 +52,7 @@ function drawCompass(c,rotation,headingUp){
 }
 
 function streetNames(c,streets,view){
-  const occupied=[[view.x,view.y,25,25],[view.pin.x,view.pin.y-22,19,30]]
+  const occupied=[[view.x,view.y,26,26],[view.marker.x,view.marker.y,18,18],[view.pin.x,view.pin.y,9,9]]
   c.font='600 22px -apple-system, Arial, sans-serif'
   c.textAlign='center';c.textBaseline='middle'
   c.fillStyle='#e7eff1';c.strokeStyle='#142129';c.lineWidth=6;c.lineJoin='round'
@@ -94,15 +101,15 @@ export function drawMap(c,road,pos,heading,headingUp,current){
     c.beginPath();c.moveTo(from.x,from.y);c.lineTo(to.x,to.y);c.stroke()
   }
   streetNames(c,streets,view)
+  const {x,y,angle,length}=view.marker
+  c.save();c.translate(x,y);c.rotate(angle+Math.PI/2)
+  c.fillStyle='#ff8458';c.strokeStyle='#152029';c.lineWidth=3
+  c.beginPath();c.moveTo(0,length);c.arc(0,0,16,Math.PI*.86,Math.PI*.14);c.closePath();c.stroke();c.fill()
+  c.fillStyle='#152029';c.beginPath();c.arc(0,0,6,0,2*Math.PI);c.fill()
+  c.restore()
   c.save();c.translate(view.x,view.y);c.rotate(view.arrow)
   c.fillStyle='#55b8fb';c.strokeStyle='#cbf2ff';c.lineWidth=4
   c.beginPath();c.moveTo(23,0);c.lineTo(-20,17);c.lineTo(-13,0);c.lineTo(-20,-17);c.closePath();c.fill();c.stroke();c.restore()
-  const {x,y}=view.pin
-  const close=Math.hypot(view.x-x,view.y-y)<46
-  const py=y-(close?42:24)
-  c.fillStyle='#ff8458';c.strokeStyle='#152029';c.lineWidth=3
-  c.beginPath();c.moveTo(x,y);c.arc(x,py,16,Math.PI*.86,Math.PI*.14);c.closePath();c.stroke();c.fill()
-  c.fillStyle='#152029';c.beginPath();c.arc(x,py,6,0,2*Math.PI);c.fill()
   c.restore()
   drawCompass(c,view.rotation,headingUp)
 }

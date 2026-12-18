@@ -165,7 +165,7 @@ export function createDistrict(data,extra,chapter=null){
     return {block,local,gaps:curbGaps(local)}
   }
   function walk(point){
-    return distances?distances(point,at(point)):walkMeters(point,at(point).name)
+    return distances?distances(point):walkMeters(point,at(point).name)
   }
   function verdict(p,cars=[]){
     const {block,local}=frame(p)

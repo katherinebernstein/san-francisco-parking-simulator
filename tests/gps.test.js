@@ -1,10 +1,28 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {mapView,onCompass} from '../src/gps.js'
+import {mapView,onCompass,walkLabel} from '../src/gps.js'
 import {destination} from '../src/destination.js'
 
 const door=destination.door
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7)
+test('the GPS and curb monitor share five-foot rounding at parking speed',()=>{
+  assert.equal(walkLabel(127.25),'415 ft walk')
+  assert.equal(walkLabel(19.136),'65 ft walk')
+  assert.equal(walkLabel(19.005),'60 ft walk')
+})
+test('the pin points at the door while its head clears the arrow on every approach',()=>{
+  for(const radius of [0,8,21,45,220,1300])for(let i=0;i<64;i++){
+    const angle=i*Math.PI/32
+    const pos={x:door.x+radius*Math.cos(angle),z:door.z+radius*Math.sin(angle)}
+    for(const up of [true,false]){
+      const {pin,x,y,marker:m}=mapView(pos,angle/2,door,up,true)
+      assert.ok(Math.hypot(x-m.x,y-m.y)>50)
+      assert.ok(m.x>17&&m.x<523&&m.y>17&&m.y<320)
+      near(m.x-m.length*Math.cos(m.angle),pin.x)
+      near(m.y-m.length*Math.sin(m.angle),pin.y)
+    }
+  }
+})
 test('north up keeps the grid still and turns the car icon',()=>{
   const pos={x:414,z:1.48}
   const first=mapView(pos,0,door,false)

@@ -26,6 +26,16 @@ for(const {id,name,offset} of chapters){
       assert.ok(Math.abs(road.walk(other)-Math.hypot(d.door.x-other.x,d.door.z-other.z))<1e-6)
     }
   })
+  test(name+' · walk distance stays continuous across intersections on both curbs',()=>{
+    for(const {world,length} of road.blocks)for(const offset of [-6.37,-2.45,1.48,5.05]){
+      for(const end of [0,length])for(let i=0;i<=10;i++){
+        const along=end?end-i:i
+        const point=world(along,offset),distance=road.walk(point)
+        assert.ok(distance+1e-7>=Math.abs(point.x-d.door.x)+Math.abs(point.z-d.door.z))
+        assert.ok(Math.abs(distance-road.walk(world(along+(end?-.5:.5),offset)))<=.500001)
+      }
+    }
+  })
   test(name+' · GPS, traffic and meal use this reservation',()=>{
     assert.equal(clock(offset),['','6:52 PM','11:00 AM','5:00 PM','6:30 PM','8:00 PM'][id])
     const p=start()
@@ -171,7 +181,9 @@ test('all bays, including the left side of a one-way street, agree with enforcem
 })
 
 test('cruise yields before the crosswalk for committed turns at Hayes and resumes',()=>{
-  for(const seed of [7,9]){
+  // The walking catchment affects which spaces are filled and thus traffic.
+  // Both fixtures put a left-turning driver from block 2 into block 65.
+  for(const seed of [12,32]){
     const road=createDistrict(data,extra,chapterData(3,maps))
     const p={...spawn(),...road.destination.origin,cruise:15}
     const guide=turnGuide(road),traffic=createTraffic(road,seed)
@@ -187,6 +199,7 @@ test('cruise yields before the crosswalk for committed turns at Hayes and resume
       traffic.step(p,dt)
       if(!p.v&&p.z>210){
         assert.ok(center(p).z>222.9)
+        if(!yielded)assert.ok(traffic.cars.some(c=>c.crossing&&c.path.from.block.index===2&&c.path.to.block.index===65))
         yielded=true
       }
     }

@@ -3,7 +3,7 @@ import {clock,dashboardTime,wallTime} from './schedule.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mesh, panel, box, pole, canvas, std } from './shapes.js'
 import { parkedCar } from './cars.js'
-import { drawMap,onCompass } from './gps.js'
+import { drawMap,onCompass,walkLabel } from './gps.js'
 import { pickSign } from './signs.js'
 import {millNote} from './mill.js'
 import { center, clamp, reverseTrack, halfWidth, halfLength } from './drive.js'
@@ -41,7 +41,7 @@ function digitalDial(c,p,blink){
   label(c,'MPH',512,292,24)
   if(blink&&p.signal)label(c,p.signal===1?'➜':'⬅',512,78,67,'#8aff81')
 }
-function nav(c,p,info,road,title,headingUp,block){
+function nav(c,p,info,road,title,headingUp,block,distance){
   const pos=center(p)
   c.fillStyle='#152029';c.fillRect(0,0,820,418)
   if(title){
@@ -53,7 +53,7 @@ function nav(c,p,info,road,title,headingUp,block){
   const {name,address}=road.destination
   label(c,name,680,83,name.length>12?29:34,'#fff5ea',600)
   label(c,address,680,127,25,'#d7e1e3')
-  label(c,Math.round(road.walk(pos)*3.281/5)*5+' ft walk',680,186,28,'#9fdfd0')
+  label(c,distance,680,186,28,'#9fdfd0')
   c.fillStyle='#121819';c.fillRect(0,337,820,81)
   label(c,info||block.label,22,389,29,'#fdfaf3',500,'left')
   label(c,dashboardTime(wallTime(p)),792,389,32,'#fff7eb',500,'right')
@@ -244,9 +244,10 @@ export function makeCar(scene,art,terrain){
     const blink=(p.time-p.blink)% .78<.4
     const dialID=[p.gear,Math.round(p.v*10),Math.round(p.gas*8),blink,p.signal].join()
     if(lastDial!==dialID){digitalDial(dialctx,p,blink);dial.needsUpdate=true;lastDial=dialID}
-    const mapID=[ui.title,ui.headingUp,block.index,back,Math.round(p.x*2),Math.round(p.z*2),Math.round(p.a*150),Math.round(p.steer*45),ui.notice,clock(wallTime(p))].join()
+    const distance=ui.title?'':walkLabel(terrain.walk({x,z}))
+    const mapID=[ui.title,ui.headingUp,block.index,back,distance,Math.round(p.x*2),Math.round(p.z*2),Math.round(p.a*150),Math.round(p.steer*45),ui.notice,clock(wallTime(p))].join()
     if(mapID!==lastMap){
-      nav(ctx,p,ui.notice,terrain,ui.title,ui.headingUp,block)
+      nav(ctx,p,ui.notice,terrain,ui.title,ui.headingUp,block,distance)
       if(back){
         ctx.fillStyle='#121819';ctx.fillRect(0,332,820,86)
         label(ctx,ui.notice||'Check surroundings',22,392,29,'#fff2d3',500,'left')
