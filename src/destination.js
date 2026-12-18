@@ -93,13 +93,17 @@ export function walkingRoutes(blocks,target){
     if(entrance)costs.set(lane.startKey,Math.min(costs.get(lane.startKey)??Infinity,
       lane.along(target.door)+Math.abs(entrance.z)))
   }
-  // Valparaiso continues on foot via the steps between Roach and Taylor.
-  // Add this link only to the walking graph, never to the driving lanes.
-  if(target.id===1){
-    const [west,east]=blocks.filter(b=>b.name==='Valparaiso').sort((a,b)=>a.x-b.x)
-    if(west&&east){
-      const a=west.lanes[0].to,b=east.lanes[1].to
-      const length=Math.hypot(a.x-b.x,a.z-b.z,west.y(west.length)-east.y(0))
+  // Both the Valparaiso steps and the open street beside Patricia’s
+  // Green are connections on foot only, never through lanes.
+  const path=target.id===1?['Valparaiso','Roach','Taylor']:
+    target.id===3?['Octavia','Hayes','Linden']:null
+  if(path){
+    const [street,start,end]=path
+    const before=blocks.find(b=>b.name===street&&b.toStreet===start)
+    const after=blocks.find(b=>b.name===street&&b.fromStreet===end)
+    if(before&&after){
+      const a=before.lanes[0].to,b=after.lanes[1].to
+      const length=Math.hypot(a.x-b.x,a.z-b.z,before.y(before.length)-after.y(0))
       links.get(key(a)).push([key(b),length])
       links.get(key(b)).push([key(a),length])
     }

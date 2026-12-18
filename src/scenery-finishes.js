@@ -1,4 +1,5 @@
 import {cowMaterials} from './cow-streets.js'
+import {lindenMaterials} from './linden.js'
 import {missionMaterials} from './mission-streets.js'
 import {chinatownMaterials} from './chinatown-streets.js'
 import * as T from 'three'
@@ -181,6 +182,7 @@ export function finishes(art,id) {
   }
   m.room=art.venue?glow(art.venue):m.light
   if(id===3){
+    Object.assign(m,lindenMaterials())
     m.divisadero=glow(streetLettering())
     m.harding=surface(rosette(),{roughness:.9,side:T.DoubleSide,alphaTest:.38})
     const bakery=millArt()

@@ -1,5 +1,7 @@
 import {cowStreet} from './cow-streets.js'
 import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
+import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
+import {patriciasGreen} from './patricias-green.js'
 import {missionStreet} from './mission-streets.js'
 import {chinatownStreet,pleasantFrontage} from './chinatown-streets.js'
 import {sceneryBatch} from './scenery-mesh.js'
@@ -13,7 +15,7 @@ import {bakery} from './mill.js'
 import {boundaryPark,buildPark,furniture,lanterns} from './scenery-garden.js'
 import {sidewalkWidth as setbacks} from './network.js'
 
-const custom={1:valparaisoStreet,2:missionStreet,4:cowStreet,5:chinatownStreet}
+const custom={1:valparaisoStreet,2:missionStreet,3:lindenStreet,4:cowStreet,5:chinatownStreet}
 const shopping={
   1:['Grant','Stockton','Columbus','Union'],
   2:['Mission','Valencia','24th','Castro'],
@@ -96,7 +98,14 @@ export function buildStreetscape(parent,road,block,side,art) {
   if(side===1) closedEnds(world,road,block,random,mats)
   const park=boundaryPark(road,block,side)
   if(park) {
-    if(park.name!=='Alamo Square')buildPark(p,road,block,side,park,random)
+    if(park.name==='Patricia’s Green')patriciasGreen(world,road,random)
+    else if(park.name!=='Alamo Square')buildPark(p,road,block,side,park,random)
+    finish()
+    return
+  }
+  if(id===3&&index===32&&side===-1){
+    biergarten(p,block)
+    furniture(p,block,side,random,id,{at:18.791,width:2.16},false)
     finish()
     return
   }
@@ -104,7 +113,9 @@ export function buildStreetscape(parent,road,block,side,art) {
   const surveyed=id===3 && name==='Divisadero'
   const guerreroCorner=id===2&&index===45&&side===1
   const taylor=id===5&&name==='Taylor'&&index===6
-  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)
+  const linden=id===3&&index===78
+  const plaza=id===3&&side===1&&[72,73].includes(index)
+  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)||id===3&&name==='Linden'
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
@@ -112,7 +123,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const start=lo+setbacks+(vertical?0:returnDepth(road,block,false,left))
   // The school's long north wall continues around the bend at Roach.
   const end=id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right))
-  apron(p,block,side,lo+setbacks-.08,hi-setbacks+.08)
+  // At PROXY the courtyard slopes down behind the Hayes sidewalk.
+  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,hi-setbacks+.08)
 
   let previous=-1
   function lots(startAt,endAt) {
@@ -120,6 +132,7 @@ export function buildStreetscape(parent,road,block,side,art) {
     if (span<4.76) return
     const plan=surveyed?frontages(block,side,startAt,endAt):
       district.painted?null:lotPlan(footprints,startAt,endAt)
+    if(linden||plaza)lindenPlan(plan,index,side)
     // Plain Jane and the salon share a continuous upper story. Preserve
     // the wide corner footprint instead of splitting it into two houses.
     if(guerreroCorner&&plan?.[1]&&plan[1].b===footprints[0][1]){
@@ -141,7 +154,9 @@ export function buildStreetscape(parent,road,block,side,art) {
       const depth=cross?depthOn(cross,side===1):9.7+random()*3.3
       const outside=a===start?side:-side
       const school=id===1&&index===41&&side===1&&a===start
-      const set=cross||surveyed||school||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
+      const onGreen=plaza&&(index===72?b===end:a===start)||id===3&&b===end&&(index===77||index===87&&side===-1)
+      const onGough=id===3&&(index===36||index===79&&side===-1&&b<=34.61)
+      const set=cross||surveyed||school||linden||onGreen||onGough||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
       const corner=cross&&!cross.legacy?{
         side:outside,
         grade:x=>{
@@ -187,7 +202,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const mill=surveyed && block.z===0 && side===-1
   const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
-  furniture(p,block,side,random,id,clear,district.avenue)
+  if(linden)lindenGarden(p,block,side,random)
+  else furniture(p,block,side,random,id,clear,district.avenue)
   if (id===5 && side===-1 && ['Waverly','Grant'].includes(name)) {
     const along=world.local(block.x,0,block.z,-angle)
     lanterns(along,block,random)

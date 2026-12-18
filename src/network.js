@@ -44,7 +44,8 @@ export function endCurb(lane,parks){
   if(lane.continues)return null
   const {block,dir}=lane
   const {x,z}=lane.point(block.length+1,0)
-  const park=parks?.some(p=>p.name==='Alamo Square'&&x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
+  const park=parks?.some(p=>(p.name==='Alamo Square'||p.name==='Patricia’s Green')&&
+    x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
   if(!park&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
   const edge=dir===1?block.length+block.lo:block.hi-block.length
   return {edge,back:edge+dir*sidewalkWidth,park}

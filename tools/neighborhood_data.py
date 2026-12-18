@@ -50,7 +50,11 @@ MAPS = {
         z={'FULTON': 0, 'BIRCH': 52, 'GROVE': 105, 'IVY': 157,
            'HAYES': 210, 'LINDEN': 262, 'FELL': 315},
         door=('DIVISADERO', 'HAYES', '560 DIVISADERO ST'),
-        parks=[('Alamo Square', 149, 442, 0, 210)]),
+        parks=[('Alamo Square', 149, 442, 0, 210),
+               # Above Linden the open street adjoins the green. Below
+               # Linden the northbound Octavia lane runs along its east.
+               ('Patricia’s Green', 1170.24, 1191.08, 210, 262),
+               ('Patricia’s Green', 1160.75, 1170.24, 262, 315)]),
     4: dict(
         bounds=(37.8049, -122.44, 37.7917, -122.428),
         base=('STEINER', 'BUCHANAN', 'CHESTNUT'),

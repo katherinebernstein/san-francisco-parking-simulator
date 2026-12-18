@@ -214,11 +214,18 @@ export function buildStreet(scene,d,road,art) {
         quad(group,m,p(i,r),p(j,r),p(j,l),p(i,l),uv)
       }
     }
-    strip(lo,hi,curbZ(-1),curbZ(1),asphalt,0,4.65)
+    const livingAlley=id===3&&block.name==='Linden'&&index===78
+    if(livingAlley){
+      // Linden transitions from blacktop to a shared concrete surface
+      // at the eastern end. Keep the curb paint and collision line legible.
+      strip(lo,81,curbZ(-1),curbZ(1),asphalt,0,4.65)
+      strip(81,hi,curbZ(-1),curbZ(1),pave,0,3.8)
+      for(let x=81;x<hi-2;x+=3.22)strip(x,x+.026,-7.42,6.1,tar,.006)
+    }else strip(lo,hi,curbZ(-1),curbZ(1),asphalt,0,4.65)
     for(const walk of block.walks){
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,cw,.012)
     }
-    const alley=block.name==='Valparaiso'||block.name==='Roach'
+    const alley=block.name==='Valparaiso'||block.name==='Roach'||block.name==='Linden'
     const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
     if(cable)for(const z of [-2.19,.97]){
       // Split at the same grade transitions as the asphalt.

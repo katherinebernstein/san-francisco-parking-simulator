@@ -47,7 +47,7 @@ test('the lawn clears the intersecting pavement slabs, including near Steiner an
   near(ground(112,9.76),b[44].y(112)+.26)
   near(ground(222,198.92),b[67].y(75)+.26)
 })
-test('Grove and Pierce meet continuous park sidewalks with only left and right turns',()=>{
+test('Grove, Pierce and Octavia meet continuous park sidewalks with only left and right turns',()=>{
   const stops=[]
   for(const lane of road.lanes){
     if(!lane.endCurb)continue
@@ -60,7 +60,8 @@ test('Grove and Pierce meet continuous park sidewalks with only left and right t
     assert.equal(collision(atCurb(.01),0,road),null)
     assert.equal(collision(atCurb(-.01),0,road),'curb')
   }
-  assert.deepEqual(stops,[['Pierce',296,198.92],['Grove',160.08,105],['Grove',432.24,105]])
+  assert.deepEqual(stops,[['Pierce',296,198.92],['Octavia',1180,219.76],['Octavia',1180,250.92],
+    ['Grove',160.08,105],['Grove',432.24,105]])
   for(const lane of road.lanes.filter(l=>l.block.name==='Scott'&&l.to.z===105)){
     assert.deepEqual(lane.options.map(o=>o.lane.block.name).sort(),['Grove','Scott'])
     assert.ok(lane.options.every(o=>o.lane.to.x<=149))
