@@ -2,6 +2,7 @@ import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
 import {moultonStreet} from './moulton.js'
+import {fillmoreStreet,fillmoreMaterials,hardwareDetails} from './marina-fillmore.js'
 
 // Street references and survey limitations are listed in
 // concepts/streetscape-review/cow.md. Dimensions are in chapter meters.
@@ -56,9 +57,9 @@ const fronts={
     [34,41,'Sugar Swede',0x939d9b,ivory,-.15,11.65,2,'single']
   ],
   '15/1':[
-    [43,51,'Paint',0xe7d7ac,0x884832,.104,8.9,1,'single'],
-    [51,59,'Hardware',0xd5bb8e,0x72362e,.351,10.1,1,'single'],
-    [59,67,'Hardware annex',0xa69b78,0x5a3c2b,-.071,12.5,2,'escape']
+    [35.73,43.74,'Paint',0xe7d7ac,0x884832,.104,9.75,2,'single'],
+    [43.74,51.22,'Hardware',0xd5bb8e,0x72362e,.351,8.91,1,'single'],
+    [51.22,58.89,'Hardware annex',0xa69b78,0x5a3c2b,-.071,11.84,2,'escape']
   ],
   '15/-1':[
     [42,50,'Blue',0x29465a,iron,-.255,10.08,2,'twin'],
@@ -166,7 +167,7 @@ export function cowMaterials(){
     g.fillStyle=ink;g.fillText(name,x+256,y+67,481)
     if(serif)for(const h of [6,121])g.fillRect(x+4,y+h,504,2)
   })
-  return {cowLettering:new T.MeshStandardMaterial({map,vertexColors:true,roughness:.69}),
+  return {...fillmoreMaterials(),cowLettering:new T.MeshStandardMaterial({map,vertexColors:true,roughness:.69}),
     cowRoom:new T.MeshBasicMaterial({map,vertexColors:true})}
 }
 function sign(p,name,x,y,z,w,h,u0=0,u1=1){
@@ -293,7 +294,7 @@ function shopfront(p,w,h,grade,profile,side=false){
   const head=Math.min(h-.08,y)
   const bayTop=wineShop?h-.15:head
   const room=wineShop||timber||name==='Comet'||name==='Dad & Sons'?0:
-    name.startsWith('Hardware')||name==='Paint'||name==='FedEx Office'?2:
+    name.startsWith('Hardware')||name==='FedEx Office'?2:
     name.includes('Yoga')||name==='Crenn'||name==='Tacko'?3:1
   p.box(wall,w,h-bayTop,.966,0,(h+bayTop)/2,-.436)
   p.panel('cowRoom',0xe6e1d8,0,bayTop/2,-.806,w,bayTop,
@@ -443,8 +444,8 @@ function frontage(p,w,h,grade,profile,hardwareLevel){
     sign(p,name,0,h-.963,.117,4.81,.934)
   }else if(name==='Studio'){
     sign(p,name,0,h-.963,.117,w-.345,.934)
-  }else if(['Wilder','Wilder annex','Turtle Tower','Good Life','Paint','Westwood'].includes(name)){
-    const fabric=name.startsWith('Wilder')?wine:name==='Turtle Tower'||name==='Paint'?rust:jet
+  }else if(['Wilder','Wilder annex','Turtle Tower','Good Life','Westwood'].includes(name)){
+    const fabric=name.startsWith('Wilder')?wine:name==='Turtle Tower'?rust:jet
     canopy(p,0,y-.141,w-.36,fabric,name)
   }else{
     const width=Math.min(w*.826,5.25)
@@ -459,7 +460,7 @@ function frontage(p,w,h,grade,profile,hardwareLevel){
 
 export function cowStreet(lot,ctx){
   const profile=cowProfile(ctx)
-  if(!profile)return moultonStreet(lot,ctx)
+  if(!profile||profile.name==='Paint')return fillmoreStreet(lot,ctx,sign)||moultonStreet(lot,ctx)
   const {width:w,depth:d,corner,block}=ctx
   const levels=pair.map(s=>ctx.grade(s*w/2))
   if(corner)for(const s of pair)levels.push(corner.grade(s*d/2))
@@ -470,7 +471,7 @@ export function cowStreet(lot,ctx){
   const {name,wall,trim,floors}=profile
   const rise=Math.max(...levels)-base
   const top=rise+profile.top
-  const hardwareLevel=name.startsWith('Hardware')?block.y(59)+.154-base+3.354:0
+  const hardwareLevel=name.startsWith('Hardware')?block.y(51.22)+.154-base+3.354:0
   const level=name.startsWith('Hardware')?Math.max(hardwareLevel+.585,rise+3.679):
     name==='PlumpJack'||name==='Wine display'?rise+4.503:rise+3.792
   const h=floors?level:top
@@ -495,6 +496,7 @@ export function cowStreet(lot,ctx){
     frontage(p.local(-studio/2,0,0),office,h,x=>grade(x-studio/2),store)
     frontage(p.local(office/2,0,0),studio,h,x=>grade(x+office/2),{...store,name:'Studio',door:.072})
   }else frontage(p,w,h,grade,store,hardwareLevel)
+  if(name.startsWith('Hardware'))hardwareDetails(p,w,top,hardwareLevel,grade,name==='Hardware annex')
   if(corner){
     const q=p.local(cross*w/2,0,-d/2,cross*Math.PI/2)
     const sideGrade=x=>corner.grade(x)-base

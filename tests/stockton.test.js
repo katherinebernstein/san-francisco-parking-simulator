@@ -77,3 +77,32 @@ test('alley returns stand clear of the solid ground-floor ends when looking uphi
     assert.ok(hit('trim')-hit('stone')>.02)
   }
 })
+
+test('the west side of Powell and the Union approach each replace exactly their own frontage',()=>{
+  for(let i=0;i<15;i++){
+    assert.equal(replacesFront(7,-1,i,15),i>=12)
+    assert.equal(replacesFront(7,1,i,15),false)
+    assert.equal(replacesFront(8,1,i,15),true)
+    assert.equal(replacesFront(8,-1,i,15),false)
+  }
+  for(let i=0;i<10;i++)assert.equal(replacesFront(13,-1,i,10),i<2)
+  const west=build(7),approach=build(8)
+  for(const root of [west,approach]){
+    for(const m of root.children){
+      if(m.isInstancedMesh)assert.ok(m.instanceMatrix.array.every(Number.isFinite))
+      for(const a of Object.values(m.geometry.attributes))assert.ok(a.array.every(Number.isFinite))
+    }
+  }
+  const bill=approach.getObjectByName('Streetscape unionPaint')
+  const y=b[8].y(97.585)+.154
+  const giovanni=new Raycaster(new Vector3(391.585,y+3.63,0),new Vector3(0,0,1))
+  near(giovanni.intersectObject(bill)[0].point.z,9.76-.319)
+  const mural=new Raycaster(new Vector3(294,y+8,6),new Vector3(29,0,19).normalize())
+  assert.ok(mural.intersectObject(bill)[0].point.z>22)
+  const corner=west.getObjectByName('Streetscape trim')
+  const fromPowell=new Raycaster(new Vector3(294,y+5,-18),new Vector3(-1,0,0))
+  const wall=fromPowell.intersectObject(corner)[0].point
+  assert.ok(wall.x>283.91&&wall.x<285.45)
+  // No restaurant furniture, boarding or upper floors within the road.
+  assert.ok(new Box3().setFromObject(approach.getObjectByName('Streetscape trim')).min.z>6.1)
+})

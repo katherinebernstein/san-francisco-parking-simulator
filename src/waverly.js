@@ -7,6 +7,11 @@ const iron=0x27262b,crema=0xf0e2c9,oxblood=0x8b3126,teal=0x206350
 const pair=[-1,1]
 
 export function sacramentoPlan(plan,index,side,start,end){
+  // Four roof profiles on Stockton between Clay and Sacramento.
+  if(index===25&&side===-1){
+    const edges=[start,31.33,51.865,72.32,end]
+    return edges.slice(1).map((b,i)=>({a:edges[i],b}))
+  }
   if(index===0&&side===1&&plan?.at(-2)?.a===69.27){
     plan.splice(-2,2,{a:69.27,b:end})
   }

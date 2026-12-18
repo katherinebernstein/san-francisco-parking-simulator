@@ -6,6 +6,7 @@ import {contact,planter,tree} from './scenery-garden.js'
 import {arch,cornice,fireEscape,garage,railing} from './masonry.js'
 import {bay,sash} from './taylor.js'
 import {lettering} from './stockton-signs.js'
+import {unionApproach,powellCorner} from './union-at-columbus.js'
 import trees from './street-trees.json' with {type:'json'}
 
 const pi=Math.PI,ends=[-1,1],iron=0x282325,ivory=0xf2e8ce,oxblood=0x841e25
@@ -636,6 +637,9 @@ function squareRow(world,b){
 }
 
 export function replacesFront(index,side,i,count){
+  if(index===7)return side===-1&&i>=count-3
+  if(index===8)return side===1
+  if(index===13)return side===-1&&i<2
   if(index===9)return true
   if(index===14||index===19)return side===-1
   if(index===12)return side===-1&&i<3
@@ -647,20 +651,27 @@ export function replacesFront(index,side,i,count){
 export function stocktonBlock(chunk,road,block,materials){
   const {world,finish}=sceneryBatch(chunk,materials)
   const {index}=block
+  if(index===7)powellCorner(world,road,shop)
+  if(index===8)unionApproach(world,road,frontage,shop)
   if(index===9){
     unionCorners(world,road.blocks)
     unionRow(world,road.blocks)
   }
   if(index===14)southStockton(world,road.blocks)
   if(index===19)squareRow(world,road.blocks)
-  for(const side of index===9?ends:[-1]){
+  for(const side of index===9?ends:index===8?[1]:[-1]){
     for(const [at,type,diameter] of trees['1/'+index+'/'+side]??[]){
       const {p,grade}=frontage(world,block,side,at-.49,at+.49)
-      const z=2.381
+      // The terrace occupies the western tree well. Raise the three
+      // remaining crowns above Joe's awning on the driver's approach.
+      if(index===8&&at<119)continue
+      const z=index===8?2.678:2.381
       let seed=1+Math.round(at*100)*index
       const rng=()=>{seed=seed*16807%2147483647;return seed/2147483647}
       contact(p,grade,0,z,2.203,1.712)
-      tree(p.local(0,0,z),4.7+diameter*.252,rng,false,type,diameter)
+      const lift=index===8?2.48:0
+      if(lift)p.rod(0xbda693,[0,-.13,z],[0,lift,z],.067,true)
+      tree(p.local(0,lift,z),lift?4.32:4.7+diameter*.252,rng,false,type,diameter)
     }
   }
   finish()

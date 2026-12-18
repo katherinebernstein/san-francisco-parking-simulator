@@ -1,5 +1,6 @@
 import {cowStreet} from './cow-streets.js'
 import {moultonPlan} from './moulton.js'
+import {postcardRow} from './postcard-row.js'
 import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
 import {patriciasGreen} from './patricias-green.js'
@@ -147,6 +148,12 @@ export function buildStreetscape(parent,road,block,side,art) {
     let plan=surveyed?frontages(block,side,startAt,endAt):
       district.painted&&index!==8?null:lotPlan(footprints,startAt,endAt)
     if(id===4)plan=moultonPlan(plan,index,side,startAt,endAt)
+    // Both east corners of Fillmore between Filbert and Union occupy
+    // a single wide building, with shared upper walls over the shops.
+    if(id===4&&index===15&&side===-1){
+      if(plan?.[1]?.b===26.7)plan.splice(0,2,{a:startAt,b:26.7})
+      if(plan?.at(-2)?.a===76.31)plan.splice(-2,2,{a:76.31,b:endAt})
+    }
     if(id===2)plan=guerreroPlan(plan,index,side)
     if(id===5)plan=sacramentoPlan(plan,index,side,startAt,endAt)
     if(linden||plaza)lindenPlan(plan,index,side)
@@ -210,7 +217,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       else {
         const millNeighbor=surveyed&&side===-1&&block.z===0&&(b===43.3||address===728)
         const height=district.painted?undefined:roofHeight(footprints,a,b)
-        const ctx={block,side,a,b,center,width,depth,grade,corner,seed,id,source,slot,shop,driveway,address,height,millNeighbor,road}
+        const ctx={block,side,a,b,center,width,depth,grade,corner,setback:set,seed,id,source,slot,shop,driveway,address,height,millNeighbor,road}
         if(terraces)hayesWalkup(lot,ctx,i)
         else if(!custom[id]?.(lot,ctx))building(lot,ctx)
       }
@@ -230,7 +237,7 @@ export function buildStreetscape(parent,road,block,side,art) {
   }else if(id===3&&index===66&&side===1){
     lots(start,113.47)
   }else if(id===3&&index===8&&side===-1){
-    lots(start,61.75)
+    postcardRow(p,block,road.blocks[53])
     steinerApartments(world,road)
   }else if(id===3&&index===68&&side===-1){
     lots(21.65,end)
@@ -251,7 +258,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const mill=surveyed && block.z===0 && side===-1
   const postOffice=id===4&&index===47&&side===1
   const church=id===2&&index===46&&side===1
-  const clear=id===3&&index===67&&side===1?{at:124.9,width:21.6}:church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
+  const clear=id===4&&index===15&&side===-1?{at:18.23,width:16.94}:
+    id===3&&index===67&&side===1?{at:124.9,width:21.6}:church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
   if(linden)lindenGarden(p,block,side,random)
   else if(!terraces)furniture(p,block,side,random,id,clear,district.avenue&&!(id===3&&residential))

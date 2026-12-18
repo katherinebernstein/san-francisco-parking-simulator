@@ -73,6 +73,22 @@ export function tree(p,h,random,fall,habit='b',diameter=0) {
   }
 }
 
+// Repeatedly clipped crowns along the east curb of Steiner. Branches
+// fan out below the foliage, leaving the garage openings visible.
+function clippedTree(p,rng){
+  const y=3.84+.41*rng(),r=1.849+.18*rng()
+  p.rod(0xbda693,[0,-.25,0],[.09,2.69,0],.143,true)
+  for(let i=0;i<9;i++){
+    const angle=i*2.4,x=Math.cos(angle),z=Math.sin(angle)
+    p.rod(0xac9179,[.054,1.69+rng()*.59,0],[x*1.147,y-.23,z*.984],.071,true)
+    for(let j=0;j<9;j++){
+      const a=angle+j*.273,v=(j-4)/4,d=r*Math.sqrt(1-v*v)*(.52+rng()*.24)
+      const size=1.34+rng()*.49
+      p.foliage(crowns.d[(i+j)%4],Math.cos(a)*d,y+v*.934,Math.sin(a)*d,size,size,a+.23,rng()-.5,rng()*2-1)
+    }
+  }
+}
+
 function bench(p) {
   for (const s of pair) {
     p.box(iron,.113,.63,.51,s*.76,.109,0)
@@ -111,6 +127,7 @@ export function furniture(p, block, side, random, id, reserve, avenue) {
     && !(reserve && Math.abs(x-reserve.at)<reserve.width*.5+1.7)
   const grade = x => block.y(-side*x)+.154
   const records=streetTrees[[id,block.index,side].join('/')]
+  const row=id===3&&block.index===8&&side===-1
   const planted=[]
   function plant(at,kind,diameter,rng){
     const x=-side*at,z=2.6,foot=p.local(x,grade(x),z)
@@ -118,14 +135,17 @@ export function furniture(p, block, side, random, id, reserve, avenue) {
     const l=x-.635,r=x+.635
     p.face('ground',0x49372b,[l,grade(l)+.017,z+.58],[r,grade(r)+.017,z+.58],[r,grade(r)+.017,z-.58],[l,grade(l)+.017,z-.58])
     const h=diameter?Math.min(12.6,4+diameter*.235+rng()*.82):5.6+rng()*2.13
-    if(kind==='p')palm(foot,Math.max(6.5,h),rng)
+    if(row&&at<=62.7)clippedTree(foot,rng)
+    else if(kind==='p')palm(foot,Math.max(6.5,h),rng)
     else tree(foot,h,rng,id===3&&kind==='a'&&rng()<.24,kind,diameter)
     planted.push(at)
   }
   if(records){
     let state=731+id*1283+block.index*4817+side*29
     const rng=()=>{state=state*16807%2147483647;return state/2147483647}
-    for(const [at,kind,diameter] of records){
+    for(const [position,kind,diameter] of records){
+      // The first well fits in the narrow strip beside 720's driveway.
+      const at=row?({21.9:22.81,31.7:31.94,40:39.852}[position]??position):position
       if(at<block.lo+3.5||at>block.hi-3.5||!free(at)||planted.some(a=>Math.abs(a-at)<3.7))continue
       plant(at,kind,diameter,rng)
     }

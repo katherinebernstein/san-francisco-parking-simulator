@@ -72,6 +72,18 @@ export function washingtonSquare(chunk,block,art,h){
   bed(27,-96.1,53,-96.1)
   bed(86,-96.1,106,-96.1)
 
+  // The small planted triangle across the diagonal from the main lawn.
+  const corners=[[10,-14],[38,-14],[10,-43]]
+  const rim=corners.map(([x,z])=>[x,h(x,z)+.103,z])
+  p.face('ground',0x6c823e,...rim,rim[2],[0,0,7,7])
+  for(let j=0;j<3;j++){
+    const [x,z]=corners[j],[tx,tz]=corners[(j+1)%3]
+    bed(x,z,tx,tz)
+  }
+  for(const [x,z,height] of [[13,-17,10.78],[23,-17,9.91],[30,-16.7,9.18],[15,-26,12.43],[12,-35,10.17]]){
+    gardenTree(foot(x,z),height,rand,false,'d')
+  }
+
   finish()
 }
 

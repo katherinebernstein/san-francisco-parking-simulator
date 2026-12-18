@@ -4,6 +4,7 @@ import {contact,planter} from './scenery-garden.js'
 import {taylorStreet,pleasantEnd,shingles} from './taylor.js'
 import {sacramentoStreet,alleyEnd} from './waverly.js'
 import {grantStreet} from './grant.js'
+import {stocktonMarkets,stocktonShopSigns} from './chinatown-stockton.js'
 
 // Independent artwork for the Waverly shop fasciae. The survey is an
 // offline visual reference only. Each strip has its own native aspect.
@@ -85,6 +86,7 @@ export function chinatownMaterials(){
   mesh.wrapS=mesh.wrapT=T.RepeatWrapping
   return {
     shingles:shingles(),
+    stocktonShops:stocktonShopSigns(),
     chinatownLetters:new T.MeshBasicMaterial({map,vertexColors:true}),
     chinatownBond:new T.MeshStandardMaterial({map:brick,vertexColors:true,roughness:.9}),
     chinatownFence:new T.MeshStandardMaterial({map:mesh,vertexColors:true,alphaTest:.37,side:T.DoubleSide})
@@ -437,6 +439,7 @@ export function chinatownEnd(p,lane,road){
 }
 
 export function chinatownStreet(lot,ctx){
+  if(stocktonMarkets(lot,ctx))return true
   if(taylorStreet(lot,ctx,label))return true
   if(sacramentoStreet(lot,ctx,label))return true
   if(grantStreet(lot,ctx,label))return true

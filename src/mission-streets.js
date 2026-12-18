@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {twentyFirst,missionPrints,arcanaFront,missionLofts} from './mission-21st.js'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
 import {plainJane,guerrero23rd} from './guerrero.js'
@@ -10,7 +11,9 @@ const text={
   wine:['WINE','#252436','#f3efe0'],liquor:['LIQUOR','#252436','#f3efe0'],
   central:['CENTRAL','#29628a','#fff8de'],cleaners:['CLEANERS','#29628a','#fff8de'],
   plainJane:['P L A I N    J A N E','#645950','#fff3e0'],salon:["VICTOR’S  HAIR  SALON",'#393732','#ffeed7'],
-  arcana:['A R C A N A','#213f32','#edcf9b'],lolinda:['L O L I N D A','#221e1e','#eab574'],
+  optometry:['STAMPER OPTOMETRY','#646467','#faf9ec'],
+  since:['OPTOMETRY SINCE 1913','#646467','#faf9ec'],
+  arcana:['A R C A N A','#244a3d','#cbb488'],lolinda:['L O L I N D A','#85251e','#ffce88'],
   purple:['PURPLE STAR','#373044','#e8e2ca'], evergreen:['Evergreen   SUPERMARKET','#157053','#fff0c6'],
   produce:['FRESH PRODUCE     •     MEAT     •     GROCERY','#1b654b','#f5e6cd'],
   casa:['CASA','#164374','#ecf1fa'], cash:['CASHING     PAYROLL','#1a3861','#e3dfcb'],
@@ -34,7 +37,7 @@ export function missionMaterials(){
     const size=Math.min(rowHeight-12,119)
     g.font=k==='saintJames'?'bold 87px Georgia':k==='evergreen'||k==='bakery'?'italic bold '+size+'px Georgia':
       k==='sale'?'italic 900 '+size+'px Arial':'bold '+size+'px Arial'
-    const stretch=['wine','liquor','central','cleaners'].includes(k)?899/g.measureText(name).width:1
+    const stretch=['wine','liquor','central','cleaners','optometry','since'].includes(k)?899/g.measureText(name).width:1
     g.save()
     g.translate(x+512,y+rowHeight/2+3)
     g.scale(stretch,1)
@@ -72,7 +75,7 @@ export function missionMaterials(){
   plaster.wrapT=plaster.wrapS=T.RepeatWrapping
   const stucco=standard(plaster)
   stucco.side=T.DoubleSide
-  return {missionSigns:standard(map),missionBrick:standard(brick),stucco}
+  return {missionPrints:standard(missionPrints()),missionSigns:standard(map),missionBrick:standard(brick),stucco}
 }
 export function missionCorner(p,block,road){
   fairOaksCorner(p,block,road,label)
@@ -274,7 +277,7 @@ function loft(p,w,h,lotIndex){
   }
 }
 function workshop(p,w,h,key){
-  const c=key==='arcana'?teal:key==='bikes'?0x315071:iron
+  const c=key==='bikes'?0x315071:iron
   store(p,w,c,key)
   if(key!=='annex'&&key!=='workshop')label(p,key,0,3.216,.2,w*(key==='bikes'?.932:.681),.527)
   for(const s of pair)windowBay(p,w*.238*s,(h+3.43)/2,.042,w*.381,h-4.32,iron,5,false)
@@ -419,6 +422,7 @@ export function missionStreet(lot,ctx){
   if(id!==2)return false
   if(fairOaksAlley(lot,ctx))return true
   if(driveway!=null)return false
+  if(twentyFirst(lot,ctx,label))return true
   if(guerrero23rd(lot,ctx,label))return true
   if(block.name==='Guerrero'&&corner?.side===1&&missionSite(block.index,side,center)==='plainJane'){
     plainJane(lot,ctx,label)
@@ -428,8 +432,16 @@ export function missionStreet(lot,ctx){
   if(block.name!==({0:'Mission',54:'Valencia',118:'24th',119:'24th'})[block.index])return false
   const site=missionSite(block.index,side,center)
   if(!site)return false
-  const base=Math.max(grade(-w*.5),grade(w*.5))
-  const p=lot.local(0,base,0),h=site==='fiorella'?10.18:height||8.4
+  const lofts=site==='lolinda'||site==='purple'
+  // One level catwalk across both storefronts despite the rising sidewalk.
+  const base=lofts?grade(center-43.7225)+.035:Math.max(grade(-w*.5),grade(w*.5))
+  const align=site==='arcana'||lofts
+  const p=lot.local(0,base,align?(ctx.setback??0):0),h=site==='fiorella'?10.18:height||8.4
+  if(lofts){
+    missionLofts(p,w,h,depth,site==='lolinda',label)
+    contact(p,x=>grade(x)-base,0,.25,w,1.45)
+    return true
+  }
   const tone=site==='newMission'?red:site==='evergreen'?0x466344:site==='workshop'?0x59564e:0xc5b9a3
   p.box(tone,w,h+1,depth-1.767,0,(h-1)*.5,-depth/2-.8835)
   p.box(tone,w,h-3.451,1.838,0,(h+3.451)*.5,-.92)
@@ -440,14 +452,14 @@ export function missionStreet(lot,ctx){
   else if(site==='evergreen')market(p,w)
   else if(site==='cycleSale'||site==='sushi')valencia(p,w,h,site)
   else if(block.index===118||block.index===119)noe(p,w,h,site)
-  else if(site==='arcana'||site==='workshop'||site==='annex'||site==='bikes'||site==='marsh')
+  else if(site==='arcana')arcanaFront(p,w,h,label)
+  else if(site==='workshop'||site==='annex'||site==='bikes'||site==='marsh')
     workshop(p,w,h,site)
   else {
     store(p,w,iron,site)
-    if(site!=='vida')label(p,site,0,3.217,.216,w*.617,.504)
     loft(p,w,h,center)
   }
-  lintel(p,w,h,cream)
+  if(site!=='arcana')lintel(p,w,h,cream)
   if(site==='arcana')for(const s of pair)planter(p,x=>grade(x)-base,s*w*.37,.548,2)
   contact(p,x=>grade(x)-base,0,.25,w,1.45)
   return true

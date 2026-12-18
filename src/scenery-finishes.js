@@ -1,4 +1,6 @@
 import {stocktonLettering} from './stockton-signs.js'
+import {sidingMaterial} from './postcard-row.js'
+import {unionPaint} from './union-at-columbus.js'
 import {cowMaterials} from './cow-streets.js'
 import {moultonMaterials} from './moulton.js'
 import {lindenMaterials} from './linden.js'
@@ -184,8 +186,12 @@ export function finishes(art,id) {
     if (art[name]) m[name] = surface(art[name], {roughness:.85})
   }
   m.room=art.venue?glow(art.venue):m.light
-  if(id===1)m.stockton=glow(stocktonLettering())
+  if(id===1){
+    m.stockton=glow(stocktonLettering())
+    m.unionPaint=unionPaint()
+  }
   if(id===3){
+    m.clapboard=sidingMaterial()
     Object.assign(m,lindenMaterials())
     const brick=steinerBrick()
     brick.wrapS=brick.wrapT=T.RepeatWrapping

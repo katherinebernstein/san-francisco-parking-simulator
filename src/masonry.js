@@ -41,16 +41,16 @@ export function fireEscape(p,x,first,floors,rise,w,color=iron){
   }
 }
 
-export function garage(p,x,w,grade,paint){
+export function garage(p,x,w,grade,paint,apron=1.55){
   const a=x-w/2,b=x+w/2,y=Math.max(grade(a),grade(b))
   p.box(0x43382c,w+.189,2.549,.14,x,y+1.208,.092)
   p.box(paint,w,2.303,.124,x,y+1.168,.148)
-  p.face('ground',0xb6ada2,[a,grade(a)+.034,1.55],[b,grade(b)+.034,1.55],[b,y+.07,.202],[a,y+.07,.202])
+  p.face('ground',0xb6ada2,[a,grade(a)+.034,apron],[b,grade(b)+.034,apron],[b,y+.07,.202],[a,y+.07,.202])
   // A level door on a sloping street leaves a wedge beneath the low
   // edge of the apron. Close it all the way down to the pavement.
   for(const t of [a,b]){
     const h=grade(t)
-    p.face('ground',0xa69887,[t,h-.12,.202],[t,h-.12,1.55],[t,h+.034,1.55],[t,y+.07,.202])
+    p.face('ground',0xa69887,[t,h-.12,.202],[t,h-.12,apron],[t,h+.034,apron],[t,y+.07,.202])
   }
   const n=Math.ceil(w/.827)
   for(let i=0;i<n;i++){

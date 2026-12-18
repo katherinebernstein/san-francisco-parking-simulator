@@ -203,7 +203,7 @@ export function buildStreet(scene,d,road,art) {
     const dinner=legacy&&block.name==='Union'&&block.x+length===road.destination.corner.x
     const church=legacy&&index===17&&block.name==='Filbert'
     if(church)filbertChurch(chunk,block,finishes(art,id))
-    const stockton=legacy&&[9,14,19].includes(index)
+    const stockton=legacy&&[7,8,9,14,19].includes(index)
     if(stockton)stocktonBlock(chunk,road,block,finishes(art,id))
     const parkSide=legacy&&block.x===294&&(block.name==='Union'||block.name==='Filbert')
     const eastPark=block.name==='Stockton'&&block.z<0
@@ -360,9 +360,7 @@ export function buildStreet(scene,d,road,art) {
       const skirt=r=>y(x-side*w*(r-.5))+.14-ground
       const garage=x-side*w*.14
       const apron=curbZones(side).find(k=>k.kind==='driveway'&&k.x0<garage+w*.22&&k.x1>garage-w*.22)
-      // Mix neighborhood businesses with apartments around Washington Square.
-      const shop=!far&&!apron&&side===1&&dinner&&a>67&&[77,94,111].includes(Math.floor(a))
-      fronts3D.house(p,{w,H,depth,skirt,style,u,far,wall,shop,seed:f+index*17,
+      fronts3D.house(p,{w,H,depth,skirt,style,u,far,wall,seed:f+index*17,
         garage:apron?side*(x-(apron.x0+apron.x1)/2):null})
     }
     if(legacy){
@@ -385,8 +383,7 @@ export function buildStreet(scene,d,road,art) {
           if(replacesFront(index,side,i,count))continue
           if(church&&side===-1&&i>=4&&i<10)continue
           if(parkSide&&side===(dinner?-1:1)||eastPark&&side===1)continue
-          if(dinner&&side===1&&i>=count-2||eastDoor&&side===1&&i<2)continue
-          if(dinner&&side===1&&a>34&&a<70)continue
+          if(eastDoor&&side===1&&i<2)continue
           // Leave the corner to the cross-street frontage. Extending the
           // party wall past it hides the entire first house on the return.
           const l=!block.vertical&&i===0?12.76:a
@@ -536,8 +533,10 @@ export function buildStreet(scene,d,road,art) {
         }
       }
       // Continue the closed Columbus arm behind the Union barricade.
-      strip(31,81,8,50,asphalt,.01,4.65)
-      for(let i=0;i<5;i++)house(31+i*10,41+i*10,43,1,11+i%3,9,true)
+      // Cover the space under both angled returns all the way to the
+      // back of the block. The old rectangular strip left open sky here.
+      strip(11,102,8,51,asphalt,.01,4.65)
+      for(let i=0;i<7;i++)house(30+i*10,40+i*10,43,1,11+i%3,9,true)
       for(const z of [-10,10]){
         box(group,orangeCone,14,.28,.22,56,y(56)+.71,z)
         for(const i of [-6,-3,0,3,6])box(group,white,.19,1,.2,56+i,y(56)+.5,z)
