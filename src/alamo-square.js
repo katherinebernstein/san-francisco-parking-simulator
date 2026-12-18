@@ -1,3 +1,4 @@
+import {terraceRise} from './hayes-terrace.js'
 import * as T from 'three'
 import scan from './alamo-elevation.json' with {type:'json'}
 import {sceneryBatch} from './scenery-mesh.js'
@@ -33,6 +34,12 @@ export function parkGround(road){
     // Ease away from the higher slab, keeping the corner continuous.
     const northSouth=dx===x-west?line(3,4,z):line(7,8,z)
     const eastWest=dz===z-north?b[44].y(x):line(66,67,x)
+    // Retain the surveyed high edge above Hayes on the Scott side
+    // instead of flattening the lawn all the way to the lower roadway.
+    if(z>south-8&&x>14&&x<135){
+      const walk=eastWest+.26+terraceRise(x,-1)
+      return mix(walk,terrain,ease((d-1.15)/6.85))
+    }
     const high=Math.max(northSouth,eastWest)
     const street=mix(high,dx<dz?northSouth:eastWest,ease((Math.max(dx,dz)-4)/4))
     const overlap=ease((Math.abs(dx-dz)-.05)/3.9)
@@ -149,6 +156,19 @@ export function alamoSquare(scene,road,art){
       }
     }
   }
+  // At Pierce the footpath climbs between low, spreading banks of
+  // shrubs. Leave a sight line up the path from the opposite crosswalk.
+  const foliage=[0x879467,0x6d853f,0x617a54,0x9ba265]
+  for(const [x,z,r,h] of [[137,195,4.6,1.3],[142,196,2.91,.86],[153,195,3.84,1.41],
+    [159,194,4.45,1.59],[166,195,3.46,1.09],[178,195,3.36,1.18]]){
+    for(let i=0;i<79;i++){
+      const a=i*2.4,d=Math.sqrt(rand()),u=x+r*d*Math.cos(a),v=z+2.26*d*Math.sin(a)
+      if(paths.some(([tx,tz,w])=>(u-tx)**2+(v-tz)**2<(w+.7)**2))continue
+      const tall=h*(1.39-d*.82),level=pt(u,v)[1]
+      p.foliage(i%16?foliage[i%4]:0xb2838d,u,level+tall*.35,v,1.49,tall*1.72,a,rand()-.5,rand()-.5)
+    }
+  }
+  parkBench(p.local(...pt(164,197.76,.018)))
   finish()
   return group
 }

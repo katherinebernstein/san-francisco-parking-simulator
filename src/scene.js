@@ -245,7 +245,9 @@ export function buildStreet(scene,d,road,art) {
     for(const walk of block.walks){
       const cross=walk.x0<length/2?block.fromStreet:block.toStreet
       const school=id===2&&(block.name==='23rd'&&['Fair Oaks','Guerrero'].includes(cross)||
-        cross==='23rd'&&['Fair Oaks','Guerrero'].includes(block.name))
+        cross==='23rd'&&['Fair Oaks','Guerrero'].includes(block.name))||
+        id===3&&(block.name==='Hayes'&&['Scott','Pierce','Steiner'].includes(cross)||
+          cross==='Hayes'&&['Scott','Pierce','Steiner'].includes(block.name))
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,school?stripe:cw,.012)
     }
     const alley=serviceLane||['Valparaiso','Roach','Linden','Moulton','Waverly','Spofford'].includes(block.name)
@@ -267,8 +269,8 @@ export function buildStreet(scene,d,road,art) {
         quad(group,cw,at(0,.77),at(0,-.77),at(-1.55,-.025),at(-1.55,.025))
       }
     }
-    if(id===4&&block.name==='Moulton'){
-      // Both approaches stop at each of these two cross streets. Orient
+    if(id===4&&block.name==='Moulton'||id===3&&[6,66,67].includes(index)){
+      // At Moulton and the T facing the park on Pierce, orient
       // the pavement stencil in the travel direction on the local grade.
       if(!stopPaint){
         const [map,g]=canvas(512,256)
@@ -280,7 +282,9 @@ export function buildStreet(scene,d,road,art) {
       }
       for(const {dir,offset} of block.lanes){
         const cross=dir===1?block.toStreet:block.fromStreet
-        if(cross!=='Fillmore'&&cross!=='Webster')continue
+        const stop=id===4?['Fillmore','Webster'].includes(cross):
+          block.name==='Pierce'?cross==='Hayes':cross==='Pierce'
+        if(!stop)continue
         const limit=dir===1?hi-3:lo+3
         const at=(u,v)=>{
           const x=limit-dir*u
@@ -303,7 +307,18 @@ export function buildStreet(scene,d,road,art) {
           strip(x-.045,x+.045,z-side*.08,z-side*.78,cw,.016)
           strip(x-.045,x+.045,z-side*1.92,z-side*2.35,cw,.016)
         }
-        strip(a,b,z+side*1.42,z+side*6,pave,.1585,3.7)
+        // Beside Alamo Square the sidewalks descend on both axes.
+        // Stop each slab at its building line and close the exposed step
+        // so it cannot project through a garage, hydrant or street sign.
+        const hillside=id===3&&(index===6||index===8&&side===-1||
+          (index===66||index===67)&&side===1||index===68&&side===-1)
+        const outside=z+side*(hillside?sidewalkWidth:6)
+        strip(a,b,z+side*1.42,outside,pave,.1585,3.7)
+        if(hillside)for(let i=a;i<b-.001;i+=1.5){
+          const j=Math.min(i+1.5,b)
+          quad(group,concrete,[i,y(i)-.31,outside],[j,y(j)-.31,outside],
+            [j,y(j)+.1585,outside],[i,y(i)+.1585,outside],[i,.1,j,.47])
+        }
         for(let i=a;i<b-.001;i+=.85){
           const j=Math.min(i+.85,b)
           quad(group,m,[i,y(i),z],[j,y(j),z],[j,y(j)+top,z],[i,y(i)+top,z],[i,.3,j,.45])
@@ -719,6 +734,9 @@ export function buildStreet(scene,d,road,art) {
       const atCorner=Math.min(Math.abs(x),Math.abs(x-block.length))<18+margin
       const visible=Math.abs(z)<45+margin&&along<205+margin||distance<110+margin||
         atCorner&&distance<175+margin||
+        // The tall apartments are visible over the crest of Hayes
+        // long before the low houses on the same block.
+        (id===3&&(block.index===6||block.index===8)&&distance<219+margin)||
         (id===1&&block.index===17&&distance<186+margin)||
         (id===2&&(block.index===106&&distance<216+margin||block.index===104&&distance<180+margin))
       if(visible&&!chunk){

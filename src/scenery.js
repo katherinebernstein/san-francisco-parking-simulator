@@ -3,6 +3,8 @@ import {moultonPlan} from './moulton.js'
 import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
 import {patriciasGreen} from './patricias-green.js'
+import {hayesTerrace,terraceRise} from './hayes-terrace.js'
+import {wellsSchool,pierceApartments,steinerApartments,steinerBrickFlats,hayesWalkup} from './hayes.js'
 import {missionStreet,missionCorner} from './mission-streets.js'
 import {guerreroPlan} from './guerrero.js'
 import {fairOaksEnd,fairOaksLimit} from './fair-oaks.js'
@@ -102,6 +104,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const origin=block.world(0,front*side)
   const p=world.local(origin.x,0,origin.z,-angle+(side===1?Math.PI:0))
   if(side===1) closedEnds(world,road,block,random,mats)
+  const terraces=id===3&&index===66
+  if(terraces)hayesTerrace(world,block,side,random)
   const park=boundaryPark(road,block,side)
   if(park) {
     if(park.name==='Patricia’s Green')patriciasGreen(world,road,random)
@@ -121,7 +125,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const taylor=id===5&&name==='Taylor'&&index===6
   const linden=id===3&&index===78
   const plaza=id===3&&side===1&&[72,73].includes(index)
-  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)||id===3&&name==='Linden'||id===4&&name==='Moulton'
+  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)||
+    id===3&&(name==='Linden'||[5,6,8,9,65,66,67,68].includes(index))||id===4&&name==='Moulton'
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
@@ -132,18 +137,23 @@ export function buildStreetscape(parent,road,block,side,art) {
   const end=limit??(id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right)))
   // PROXY and the play yard above Waverly each have a sunken forecourt.
   const yard=id===5&&index===59&&side===-1
-  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,yard?34.74:limit??hi-setbacks+.08)
+  const apronStart=plaza&&index===73?38.73:id===3&&index===67&&side===1?74.87:lo+setbacks-.08
+  apron(p,block,side,apronStart,yard?34.74:limit??hi-setbacks+.08)
 
   let previous=-1
   function lots(startAt,endAt) {
     const span=endAt-startAt
     if (span<4.76) return
     let plan=surveyed?frontages(block,side,startAt,endAt):
-      district.painted?null:lotPlan(footprints,startAt,endAt)
+      district.painted&&index!==8?null:lotPlan(footprints,startAt,endAt)
     if(id===4)plan=moultonPlan(plan,index,side,startAt,endAt)
     if(id===2)plan=guerreroPlan(plan,index,side)
     if(id===5)plan=sacramentoPlan(plan,index,side,startAt,endAt)
     if(linden||plaza)lindenPlan(plan,index,side)
+    if(terraces){
+      const wide=plan.findIndex(lot=>lot.a===67.75)
+      if(wide!==-1)plan.splice(wide,2,{a:67.75,b:84.3})
+    }
     // Plain Jane and the salon share a continuous upper story. Preserve
     // the wide corner footprint instead of splitting it into two houses.
     if(guerreroCorner&&plan?.[1]&&plan[1].b===footprints[0][1]){
@@ -160,7 +170,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       const b=plan?plan[i].b:i===count-1?endAt:startAt+average*(i+1)+(random()-.5)*1.084
       const address=plan?.[i].address
       const center=(a+b)/2, width=b-a-.026
-      const grade=x=>block.y(center-side*x)+.154
+      const grade=x=>block.y(center-side*x)+.154+(terraces?terraceRise(center-side*x,side)+.039:0)
       const cross=vertical?(a===start?left:b===end&&!limit?right:null):null
       const monastery=id===5&&index===30&&side===1&&b===end
       const depth=monastery?16.644:cross?depthOn(cross,side===1):9.7+random()*3.3
@@ -201,12 +211,30 @@ export function buildStreetscape(parent,road,block,side,art) {
         const millNeighbor=surveyed&&side===-1&&block.z===0&&(b===43.3||address===728)
         const height=district.painted?undefined:roofHeight(footprints,a,b)
         const ctx={block,side,a,b,center,width,depth,grade,corner,seed,id,source,slot,shop,driveway,address,height,millNeighbor,road}
-        if(!custom[id]?.(lot,ctx))building(lot,ctx)
+        if(terraces)hayesWalkup(lot,ctx,i)
+        else if(!custom[id]?.(lot,ctx))building(lot,ctx)
       }
       a=b
     }
   }
-  if(id===2&&side===-1&&(index===104||index===106)){
+  if(id===3&&index===6&&side===-1){
+    wellsSchool(world,road,random)
+  }else if(id===3&&index===67&&side===1){
+    lots(74.87,114.1)
+  }else if(id===3&&index===9&&side===1){
+    steinerBrickFlats(world,road)
+    lots(32.22,end)
+  }else if(id===3&&index===6&&side===1){
+    pierceApartments(world,road)
+    lots(29.48,end)
+  }else if(id===3&&index===66&&side===1){
+    lots(start,113.47)
+  }else if(id===3&&index===8&&side===-1){
+    lots(start,61.75)
+    steinerApartments(world,road)
+  }else if(id===3&&index===68&&side===-1){
+    lots(21.65,end)
+  }else if(id===2&&side===-1&&(index===104||index===106)){
     missionCorner(p,block,road)
   }else if(id===5&&(index===59&&side===1||index===60)){
     // The row facing the end of Waverly spans two Sacramento blocks.
@@ -223,10 +251,10 @@ export function buildStreetscape(parent,road,block,side,art) {
   const mill=surveyed && block.z===0 && side===-1
   const postOffice=id===4&&index===47&&side===1
   const church=id===2&&index===46&&side===1
-  const clear=church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
+  const clear=id===3&&index===67&&side===1?{at:124.9,width:21.6}:church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
   if(linden)lindenGarden(p,block,side,random)
-  else furniture(p,block,side,random,id,clear,district.avenue)
+  else if(!terraces)furniture(p,block,side,random,id,clear,district.avenue&&!(id===3&&residential))
   if (id===5 && side===-1 && ['Waverly','Grant'].includes(name)) {
     const along=world.local(block.x,0,block.z,-angle)
     lanterns(along,block,random)

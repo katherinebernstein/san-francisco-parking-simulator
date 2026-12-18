@@ -3,6 +3,7 @@
 // The two long corner elevations share a roof, but not a pavement grade.
 import {sceneryBatch} from './scenery-mesh.js'
 import {contact,planter,tree} from './scenery-garden.js'
+import {arch,cornice,fireEscape,garage,railing} from './masonry.js'
 import {bay,sash} from './taylor.js'
 import {lettering} from './stockton-signs.js'
 import trees from './street-trees.json' with {type:'json'}
@@ -12,35 +13,6 @@ const terra=0xa45b3e,gold=0xdfaf66,sage=0x84927a,black=0x19191a
 
 function plaster(p,w,h,color,bottom=-2){
   p.panel('stone',color,0,(bottom+h)/2,.008,w,h-bottom,[0,0,w/3,(h-bottom)/3],.65)
-}
-
-function cornice(p,w,h,color,accent,dentils=false){
-  p.box(accent,w,.098,.25,0,h-.46,.119)
-  p.box(color,w,.17,.39,0,h-.13,.179)
-  p.box(accent,w,.086,.56,0,h-.024,.223)
-  if(dentils){
-    const count=Math.ceil(w/.445)
-    for(let j=0;j<count;j++)p.box(color,.155,.239,.289,w*((j+.5)/count-.5),h-.298,.141)
-  }
-}
-
-// A masonry ring, fanlight and splayed reveals. Radius and rise are
-// independent for the shallow shop arches and the tall lodge windows.
-function arch(p,x,y,z,r,rise,thick,trim,inside,point=0){
-  const at=(a,d,out)=>[x+Math.cos(a)*(r+d),y+(rise+d)*((1-point)*Math.sin(a)+point*(1-Math.abs(Math.cos(a)))),z+out]
-  for(let i=0;i<16;i++){
-    const a=pi*i/16,b=pi*(i+1)/16
-    p.face('stone',trim,at(a,0,.14),at(a,thick,.14),at(b,thick,.14),at(b,0,.14))
-    p.face('stone',trim,at(a,0,0),at(a,0,.14),at(b,0,.14),at(b,0,0),undefined,.48)
-    p.face('light',inside,[x,y,z],at(a,0,0),at(b,0,0),[x,y,z])
-    if(i%4===0&&i)p.rod(trim,[x,y,z+.018],at(a,0,.018),.019)
-  }
-}
-
-function railing(p,w,x,y,z,color=iron){
-  const n=Math.ceil(w/.19)
-  for(const t of [.09,.82,.94])p.box(color,w,.04,.056,x,y+t,z)
-  for(let j=0;j<=n;j++)p.box(color,.028,.94,.03,x+w*(j/n-.5),y+.47,z)
 }
 
 // Glass, bar top, two ranks of bottles and pendant lights sit on different
@@ -328,17 +300,6 @@ function body({p,w},h,color,base=3.51,depth=10.23,corner=0){
     .panel('stone',color,0,(h-2.49)/2,0,depth,h+2.49,[0,0,depth/3,h/3],.51)
 }
 
-function fireEscape(p,x,first,floors,rise,w){
-  for(let i=0;i<floors;i++){
-    const y=first+i*rise
-    p.box(iron,w,.091,.953,x,y,.456)
-    railing(p,w,x,y,.911)
-    if(i===floors-1)break
-    for(const s of ends)p.rod(iron,[x+1.02,y,.483+s*.245],[x-.717,y+rise,.483+s*.245],.031)
-    for(let j=1;j<12;j++)p.box(iron,.102,.048,.521,x+1.02-1.737*j/12,y+rise*j/12,.483)
-  }
-}
-
 function flats(p,w,h,base,floors,color,trim,style){
   const rise=(h-.44-base)/floors
   cornice(p,w,h,trim,style==='plain'?color:0x96704e,style!=='plain')
@@ -361,21 +322,6 @@ function flats(p,w,h,base,floors,color,trim,style){
 
 // Panelled doors stay level. The apron makes up the difference between
 // their sill and the exact slope of each driveway in the curb data.
-function garage(p,x,w,grade,paint){
-  const a=x-w/2,b=x+w/2,y=Math.max(grade(a),grade(b))
-  p.box(0x43382c,w+.189,2.549,.14,x,y+1.208,.092)
-  p.box(paint,w,2.303,.124,x,y+1.168,.148)
-  p.face('ground',0xb6ada2,[a,grade(a)+.034,1.55],[b,grade(b)+.034,1.55],[b,y+.07,.202],[a,y+.07,.202])
-  const n=Math.ceil(w/.827)
-  for(let i=0;i<n;i++){
-    const a=x+w*((i+.5)/n-.5)
-    p.box(0x424143,w/n-.106,.358,.035,a,y+1.978,.228)
-    for(const h of [.382,.931,1.484])p.box(paint,w/n-.087,.41,.055,a,y+h,.228)
-  }
-  for(const s of ends)p.box(ivory,.111,3.27,.217,x+s*(w/2+.071),y+.96,.158)
-  p.box(ivory,w+.28,.125,.247,x,y+2.431,.147)
-}
-
 function residence(lot,street,side,a,b,h,color,trim,style){
   const {p,w,grade}=lot
   body(lot,h,color,3.26,12)

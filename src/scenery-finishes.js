@@ -2,6 +2,7 @@ import {stocktonLettering} from './stockton-signs.js'
 import {cowMaterials} from './cow-streets.js'
 import {moultonMaterials} from './moulton.js'
 import {lindenMaterials} from './linden.js'
+import {schoolName,stopName,steinerBrick} from './hayes.js'
 import {missionMaterials} from './mission-streets.js'
 import {chinatownMaterials} from './chinatown-streets.js'
 import * as T from 'three'
@@ -186,6 +187,14 @@ export function finishes(art,id) {
   if(id===1)m.stockton=glow(stocktonLettering())
   if(id===3){
     Object.assign(m,lindenMaterials())
+    const brick=steinerBrick()
+    brick.wrapS=brick.wrapT=T.RepeatWrapping
+    m.steinerBrick=surface(brick)
+    m.wells=surface(schoolName())
+    m.hayesStop=glow(stopName())
+    m.shelterGlass=surface(null,{side:T.DoubleSide,transparent:true,opacity:.36,metalness:.48,roughness:.11,depthWrite:false})
+    // Balance the warm plaster map for the painted apartment facades.
+    m.stucco=surface(art.white_plaster_02,{color:new T.Color(2.82,3.13,3.73)})
     m.divisadero=glow(streetLettering())
     m.harding=surface(rosette(),{roughness:.9,side:T.DoubleSide,alphaTest:.38})
     const bakery=millArt()
