@@ -77,3 +77,29 @@ test('all custom Mission storefronts fit the sidewalk and use valid texture cell
     }
   }
 })
+
+test('Guerrero uses distinct half-block surveys and keeps the wide 22nd Street corner together',()=>{
+  for(const index of [43,45,47])for(const side of [-1,1]){
+    const first=footprintRow(2,index,side),second=footprintRow(2,index+1,side)
+    assert.notDeepEqual(first,second)
+    for(const [a,b] of [...first,...second])assert.ok(a>=0&&b<=89)
+  }
+  const block=road.blocks[45],side=1
+  assert.equal(block.name,'Guerrero')
+  const [,end,height]=footprintRow(2,45,side)[0]
+  const start=block.lo+3.66,center=(start+end)/2
+  assert.ok(end-start>18)
+  assert.equal(missionSite(45,side,center),'plainJane')
+  assert.equal(missionSite(46,side,center),undefined)
+  assert.equal(missionSite(45,-side,center),undefined)
+  assert.ok(!block.sides.find(s=>s.side===side).zones.some(z=>z.kind==='driveway'&&z.x0<end&&z.x1>start))
+  const group=new Group(),{world,finish}=sceneryBatch(group,{})
+  const ctx={id:2,block,center,side,grade:x=>block.y(center-x)+.154,
+    width:end-start-.026,depth:9.49,corner:{side:1},height,driveway:null}
+  assert.ok(missionStreet(world,ctx))
+  finish()
+  const box=new Box3().setFromObject(group)
+  assert.ok(box.max.y>ctx.grade(0)+height+1.5)
+  assert.ok(box.max.z<3.66&&box.max.x<ctx.width/2+3.66)
+  assert.equal(group.getObjectByName('Streetscape missionSigns').geometry.attributes.uv.count,8)
+})

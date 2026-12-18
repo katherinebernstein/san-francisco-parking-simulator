@@ -98,6 +98,7 @@ export function buildStreetscape(parent,road,block,side,art) {
   }
   const district=neighborhood(id,name,block.x,block.z)
   const surveyed=id===3 && name==='Divisadero'
+  const guerreroCorner=id===2&&index===45&&side===1
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
@@ -112,6 +113,11 @@ export function buildStreetscape(parent,road,block,side,art) {
     if (span<4.76) return
     const plan=surveyed?frontages(block,side,startAt,endAt):
       district.painted?null:lotPlan(footprints,startAt,endAt)
+    // Plain Jane and the salon share a continuous upper story. Preserve
+    // the wide corner footprint instead of splitting it into two houses.
+    if(guerreroCorner&&plan?.[1]&&plan[1].b===footprints[0][1]){
+      plan.splice(0,2,{a:startAt,b:plan[1].b})
+    }
     const count=plan?.length??Math.max(1,Math.round(span/(district.avenue?9.42:8.47)))
     const average=span/count
     let a=startAt
@@ -160,7 +166,7 @@ export function buildStreetscape(parent,road,block,side,art) {
 
   const theater=surveyed && block.z===105 && side===-1
   const mill=surveyed && block.z===0 && side===-1
-  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:reserve
+  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:reserve
   furniture(p,block,side,random,id,clear,district.avenue)
   if (id===5 && side===-1 && ['Waverly','Grant'].includes(name)) {
     const along=world.local(block.x,0,block.z,-angle)

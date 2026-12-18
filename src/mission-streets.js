@@ -1,9 +1,11 @@
 import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
+import {plainJane} from './guerrero.js'
 
 const pair=[-1,1], iron=0x232729, cream=0xe6d7b9, teal=0x244439, red=0x952126, brass=0xad7c4b
 const text={
+  plainJane:['P L A I N    J A N E','#645950','#fff3e0'],salon:["VICTOR’S  HAIR  SALON",'#393732','#ffeed7'],
   arcana:['A R C A N A','#213f32','#edcf9b'],lolinda:['L O L I N D A','#221e1e','#eab574'],
   purple:['PURPLE STAR','#373044','#e8e2ca'], evergreen:['Evergreen   SUPERMARKET','#157053','#fff0c6'],
   produce:['FRESH PRODUCE     •     MEAT     •     GROCERY','#1b654b','#f5e6cd'],
@@ -17,8 +19,8 @@ const text={
   sushi:['S U S H I    E A S Y','#28282d','#f6dbb3'],sale:['S  A  L  E !','#f0f0e9','#c22227']
 }
 const keys=Object.keys(text)
-// Ten paired rows fit above the blade letters, which begin at pixel 1536.
-const rowHeight=152
+// Paired rows fit above the blade letters, which begin at pixel 1536.
+const rowHeight=Math.floor(1536/Math.ceil(keys.length/2))
 export function missionMaterials(){
   const [map,g]=canvas(2048,2048)
   keys.forEach((k,i)=>{
@@ -358,6 +360,7 @@ function noe(p,w,h,site){
   for(const s of pair)p.rod(iron,[s*w*.426,3.912,0],[s*w*.426,3.181,1.515],.021)
 }
 export function missionSite(block,side,center){
+  if(block===45&&side===1&&center>9.75&&center<27.86)return 'plainJane'
   if(block===118){
     if(side===-1&&center>104.61&&center<112.19)return 'fiorella'
     if(side===1&&center>53.08&&center<68.05)return center<60.88?'bakery':'chocolate'
@@ -387,7 +390,12 @@ export function missionSite(block,side,center){
 
 export function missionStreet(lot,ctx){
   const {id,block,side,center,width:w,depth,grade,corner,driveway,height}=ctx
-  if(id!==2||driveway!=null||corner)return false
+  if(id!==2||driveway!=null)return false
+  if(block.name==='Guerrero'&&corner?.side===1&&missionSite(block.index,side,center)==='plainJane'){
+    plainJane(lot,ctx,label)
+    return true
+  }
+  if(corner)return false
   if(block.name!==({0:'Mission',54:'Valencia',118:'24th',119:'24th'})[block.index])return false
   const site=missionSite(block.index,side,center)
   if(!site)return false
