@@ -45,7 +45,7 @@ export function endCurb(lane,parks){
   const {block,dir}=lane
   const {x,z}=lane.point(block.length+1,0)
   const park=parks?.some(p=>p.name==='Alamo Square'&&x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
-  if(!park&&block.name!=='Pleasant')return null
+  if(!park&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
   const edge=dir===1?block.length+block.lo:block.hi-block.length
   return {edge,back:edge+dir*sidewalkWidth,park}
 }
@@ -57,7 +57,10 @@ export function obstacles(blocks){
   const surfaces=[]
   for(const b of blocks){
     const {x,z,length,vertical}=b
-    const [end,start]=b.lanes.map(l=>l.continues||l.endCurb?0:10.5)
+    // At an elbow like Roach & Valparaiso neither road continues across
+    // the junction. Include the pavement out to both visible curb faces.
+    const [end,start]=b.lanes.map(l=>l.endCurb?
+      Math.abs(l.endCurb.edge-(l.dir===1?length:0)):l.continues?0:10.5)
     surfaces.push(vertical?[x-6.1,x+7.42,z-start,z+length+end]:[x-start,x+length+end,z-7.42,z+6.1])
   }
   const edges=[...new Set(surfaces.flatMap(s=>s.slice(0,2)))].sort((a,b)=>a-b)

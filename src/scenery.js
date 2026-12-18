@@ -1,4 +1,5 @@
 import {cowStreet} from './cow-streets.js'
+import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {missionStreet} from './mission-streets.js'
 import {chinatownStreet,pleasantFrontage} from './chinatown-streets.js'
 import {sceneryBatch} from './scenery-mesh.js'
@@ -12,7 +13,7 @@ import {bakery} from './mill.js'
 import {boundaryPark,buildPark,furniture,lanterns} from './scenery-garden.js'
 import {sidewalkWidth as setbacks} from './network.js'
 
-const custom={2:missionStreet,4:cowStreet,5:chinatownStreet}
+const custom={1:valparaisoStreet,2:missionStreet,4:cowStreet,5:chinatownStreet}
 const shopping={
   1:['Grant','Stockton','Columbus','Union'],
   2:['Mission','Valencia','24th','Castro'],
@@ -103,12 +104,14 @@ export function buildStreetscape(parent,road,block,side,art) {
   const surveyed=id===3 && name==='Divisadero'
   const guerreroCorner=id===2&&index===45&&side===1
   const taylor=id===5&&name==='Taylor'&&index===6
+  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
   const left=perpendicular(road,block,side,false), right=perpendicular(road,block,side,true)
   const start=lo+setbacks+(vertical?0:returnDepth(road,block,false,left))
-  const end=hi-setbacks-(vertical?0:returnDepth(road,block,true,right))
+  // The school's long north wall continues around the bend at Roach.
+  const end=id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right))
   apron(p,block,side,lo+setbacks-.08,hi-setbacks+.08)
 
   let previous=-1
@@ -137,7 +140,8 @@ export function buildStreetscape(parent,road,block,side,art) {
       const cross=vertical?(a===start?left:b===end?right:null):null
       const depth=cross?depthOn(cross,side===1):9.7+random()*3.3
       const outside=a===start?side:-side
-      const set=cross||surveyed||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
+      const school=id===1&&index===41&&side===1&&a===start
+      const set=cross||surveyed||school||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
       const corner=cross&&!cross.legacy?{
         side:outside,
         grade:x=>{
@@ -154,7 +158,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       const driveway=garageAt(zones,a,b,side)
       // Keep the Chinatown shop atlas off residential Nob Hill blocks.
       const shop=!district.painted && driveway==null &&
-        (surveyed?address!==undefined:random()<(district.avenue?.83:corner?.36:.061))&&!district.nobHill
+        (surveyed?address!==undefined:random()<(district.avenue?.83:corner?.36:.061))&&!district.nobHill&&!residential
       const lot=p.local(-side*center,0,-set)
       // The lobby and tower at 1221 Jones span the junction and this
       // first adjoining lot. The Pleasant chunk owns the whole building.
@@ -199,6 +203,10 @@ function closedEnds(world,road,block,random,mats) {
     if (lane.continues || lane.endCurb?.park) continue
     const {dir,to}=lane
     if(lane.endCurb){
+      if(road.chapter.id===1){
+        valparaisoEnd(world,road,lane)
+        continue
+      }
       const {back}=lane.endCurb
       const {x,z}=block.world(back,-.66)
       pleasantFrontage(world.local(x,block.y(back)+.154,z,-dir*Math.PI/2),dir)

@@ -31,11 +31,17 @@ function siding(p,w,y,h,tint){
 
 // Recess the panes behind the casing. Warm and unlit shades repeat by
 // apartment, including across the angled cheeks of a projecting bay.
-function sash(p,x,y,w,h,tone,lit,muntins=false){
+export function sash(p,x,y,w,h,tone,lit,muntins=false,daylight=false){
   p.box(tone,w+.135,h+.17,.105,x,y,.075)
   p.box(iron,w+.017,h+.052,.09,x,y,.087)
-  p.panel('light',lit?0xeab880:0x414959,x,y,.14,w,h,undefined,lit?.36:.27)
-  if(!muntins){
+  if(daylight){
+    // Reuse individual interiors from the game's Edwardian atlas behind
+    // the projected sash. Keep the mullions and sill in real geometry.
+    const u=.119+.25*(Math.abs(Math.round(p.x*7+p.z+x*3+y))%4)
+    const v=y>6||muntins?.735:.473
+    p.panel('edwardian',0xfff6ee,x,y,.14,w,h,[u,v,u+.054,v+.144],.8)
+  }else p.panel('light',lit?0xeab880:0x414959,x,y,.14,w,h,undefined,lit?.36:.27)
+  if(!daylight&&!muntins){
     const drop=lit?.187:.31
     p.panel('light',lit?0xba936c:0x414753,x,y+h*(.5-drop/2),.145,w,drop*h,undefined,.8)
     for(const s of pair)p.panel('light',lit?0xcfa372:0x50515a,x+w*.452*s,y,.148,w*.096,h,undefined,.46)
@@ -50,7 +56,7 @@ function sash(p,x,y,w,h,tone,lit,muntins=false){
   p.box(tone,w+.212,.079,.207,x,y-h/2-.069,.132)
 }
 
-function bay(p,x,w,low,top,floors,tint,tone,lit,shingle=false){
+export function bay(p,x,w,low,top,floors,tint,tone,lit,shingle=false,daylight=false){
   const a=w*.267,b=w/2-a,d=.76,h=top-low,rise=h/floors
   p.box(tint,2*a,h,d,x,low+h/2,d/2)
   const sections=[[p.local(x,0,d),2*a]]
@@ -62,7 +68,7 @@ function bay(p,x,w,low,top,floors,tint,tone,lit,shingle=false){
   for(const [face,width] of sections){
     if(shingle)siding(face,width,low,h,tint)
     for(let i=0;i<floors;i++){
-      sash(face,0,low+rise*(i+.51),width-.245,Math.min(2.16,rise*.63),tone,i===lit,shingle)
+      sash(face,0,low+rise*(i+.51),width-.245,Math.min(2.16,rise*.63),tone,i===lit,shingle,daylight)
       face.box(tone,width+.076,.123,.19,0,low+rise*i+.064,.068)
       face.box(tone,width+.043,.105,.138,0,low+rise*(i+.867),.046)
     }

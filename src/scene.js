@@ -5,7 +5,7 @@ import {alamoSquare} from './alamo-square.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { curbZ, isRed, clamp } from './drive.js'
-import {streetSupports} from './network.js'
+import {sidewalkWidth,streetSupports} from './network.js'
 import { asset } from './asset.js'
 import { std,mesh,box,pole,canvas,panel,quad } from './shapes.js'
 import { metalPlate, movingPlate } from './sign-art.js'
@@ -130,6 +130,38 @@ function sky(scene,art,id){
     }`,side:T.BackSide,depthWrite:false})
   const sky=mesh(new T.SphereGeometry(530,48,28),material,scene);sky.frustumCulled=false;sky.renderOrder=-10
 }
+// A single repeating track bed avoids subpixel depth fighting between
+// the polished rails, flangeways, and the narrow slot for the cable grip.
+function cableTrack(){
+  const [map,g]=canvas(512,256)
+  map.wrapS=T.RepeatWrapping
+  g.scale(512/3,256/1.68)
+  g.translate(0,.84)
+  function band(y,w,color){
+    g.fillStyle=color
+    g.fillRect(0,y-w/2,3,w)
+  }
+  band(0,1.68,'#75716b')
+  for(let i=0;i<6400;i++){
+    g.fillStyle=i%2?'#2323212e':'#ddd8ca30'
+    g.fillRect((i*1.319)%3,Math.sin(i*79)*.85,.016,.009)
+  }
+  g.fillStyle='#46433f'
+  g.fillRect(0,-.84,.017,1.68)
+  band(0,.155,'#4a4743')
+  band(0,.107,'#a7a49c')
+  band(0,.035,'#201e1d')
+  for(const s of [-1,1]){
+    // Inner faces 3 ft 6 in apart. The groove sits inside each rail.
+    band(s*.55,.153,'#393734')
+    band(s*.565,.063,'#b9b8b1')
+    band(s*.55,.019,'#e0ded3')
+    band(s*.513,.038,'#1f1f20')
+    band(s*.832,.016,'#46433f')
+  }
+  return std(0xffffff,{map,roughness:.64,side:T.DoubleSide})
+}
+
 export function buildStreet(scene,d,road,art) {
   let seed=1297
   const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647}
@@ -146,6 +178,7 @@ export function buildStreet(scene,d,road,art) {
   const fronts=[art.edwardian,art.marina].map(map=>std(0xffffff,{map,roughness:.88,side:T.DoubleSide}))
   const sides=[0xc0ab97,0xe6ddd4,0x888787,0xb1ae9f,0xc39978].map(c=>std(c,{map:art.white_plaster_02}))
   const id=road.chapter.id,night=id===5
+  const track=id===1?cableTrack():null
   const alamo=id===3?alamoSquare(scene,road,art):null
   sky(scene,art,id)
   const chunks=new Map(),plates=new Map()
@@ -177,15 +210,24 @@ export function buildStreet(scene,d,road,art) {
     function strip(a,b,l,r,m,h=.001,repeat=3){
       for(let i=a;i<b-.001;i+=1.5){
         const j=Math.min(b,i+1.5),p=(x,z)=>[x,y(x)+h,z]
-        quad(group,m,p(i,r),p(j,r),p(j,l),p(i,l),[i/repeat,-r/repeat,j/repeat,-l/repeat])
+        const uv=m===track?[i/repeat,0,j/repeat,1]:[i/repeat,-r/repeat,j/repeat,-l/repeat]
+        quad(group,m,p(i,r),p(j,r),p(j,l),p(i,l),uv)
       }
     }
     strip(lo,hi,curbZ(-1),curbZ(1),asphalt,0,4.65)
     for(const walk of block.walks){
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,cw,.012)
     }
-    if(!block.oneWay)for(const z of [-.48,-.74])strip(12,length-12,z,z+.098,stripe,.012)
-    if(!block.oneWay)for(let i=15;i<length-12;i+=5.9)box(group,cream,.096,.02,.09,i,y(i)+.021,-.565)
+    const alley=block.name==='Valparaiso'||block.name==='Roach'
+    const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
+    if(cable)for(const z of [-2.19,.97]){
+      // Split at the same grade transitions as the asphalt.
+      for(const [a,b] of [[0,lo],[lo,hi],[hi,length]])strip(a,b,z-.84,z+.84,track,.02)
+    }
+    if(!block.oneWay&&!alley){
+      for(const z of [-.48,-.74])strip(12,length-12,z,z+.098,stripe,.012)
+      for(let i=15;i<length-12;i+=5.9)box(group,cream,.096,.02,.09,i,y(i)+.021,-.565)
+    }
     for(const {side,z,zones} of block.sides){
       for(const zone of zones){
         const {x0:a,x1:b,kind}=zone
@@ -442,10 +484,11 @@ export function buildStreet(scene,d,road,art) {
           box(group,night?lamp:white,.35,.069,.65,x,y(x)+8.65,z+2.64)
         }
       }
-      wire(span[0],span[1],.47)
+      if(!alley&&!cable)wire(span[0],span[1],.47)
     }
     // Terminate at a support, or meet the next span over a through street.
-    for(const z of [-3.05,-2.47,1.38,1.96,curbZ(-1)-.54]){
+    const overhead=alley||cable?[]:[-3.05,-2.47,1.38,1.96]
+    for(const z of [...overhead,curbZ(-1)-.54]){
       const high=z< -6,h=high?8.59:6.16
       const along=anchors.map(([a,b])=>{
         const t=(z-a[2])/(b[2]-a[2])
@@ -527,6 +570,8 @@ export function buildStreet(scene,d,road,art) {
           [edge,top,6.1],[edge,top,-7.42],[0,0,6,.08])
         band(edge,edge+dir*.19,concrete,.158)
         band(edge+dir*.19,back,pave,.1585)
+        // At the elbow, fill the corner between the perpendicular walks.
+        if(block.name==='Roach'&&dir===1)strip(edge,back,-7.42-sidewalkWidth,-7.42,pave,.1585,3.7)
         continue
       }
       const x=dir===1?length+10.6:-10.6
