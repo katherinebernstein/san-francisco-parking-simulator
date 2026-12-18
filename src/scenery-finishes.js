@@ -1,3 +1,4 @@
+import {stocktonLettering} from './stockton-signs.js'
 import {cowMaterials} from './cow-streets.js'
 import {moultonMaterials} from './moulton.js'
 import {lindenMaterials} from './linden.js'
@@ -182,6 +183,7 @@ export function finishes(art,id) {
     if (art[name]) m[name] = surface(art[name], {roughness:.85})
   }
   m.room=art.venue?glow(art.venue):m.light
+  if(id===1)m.stockton=glow(stocktonLettering())
   if(id===3){
     Object.assign(m,lindenMaterials())
     m.divisadero=glow(streetLettering())

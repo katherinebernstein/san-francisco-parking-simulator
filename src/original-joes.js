@@ -107,7 +107,9 @@ export function originalJoes(facade,height,art,cream,leafMats){
   const [cap,g]=canvas(512,320)
   g.fillStyle='#f4ac54';g.fillRect(0,0,512,320)
   g.fillStyle='#21120c';g.font='900 61px Arial';g.textAlign='center';g.fillText('EAT AT JOE’S',256,300,461)
-  const ends=new T.MeshBasicMaterial({map:cap,side:T.DoubleSide})
+  const ends=new T.MeshBasicMaterial({color:0xf4ac54,side:T.DoubleSide})
+  const printed=new T.MeshBasicMaterial({map:cap})
+  const lining=new T.MeshBasicMaterial({color:0xf4ac54,side:T.BackSide})
   const fabric=std(0xffd18a,{emissive:0xff852a,emissiveIntensity:.51,side:T.DoubleSide})
   function awning(p,x,w){
     const pt=(u,i)=>[x+u,2.84+.67*Math.cos(i*pi/20),.18+1.22*Math.sin(i*pi/20)]
@@ -119,12 +121,15 @@ export function originalJoes(facade,height,art,cream,leafMats){
       }
       for(const s of [-1,1]){
         const u=s*w/2,a=pt(u,i),b=pt(u,i+1)
-        quad(p,ends,[x+u,2.84,a[2]],[x+u,2.84,b[2]],b,a,[.5+(i-5)*s/10,.26,.5+(i-4)*s/10,.91])
+        quad(p,ends,[x+u,2.84,a[2]],[x+u,2.84,b[2]],b,a)
       }
     }
     for(const s of [-1,1]){
-      const x0=x+s*w/2
-      quad(p,ends,[x0,2.62,.18],[x0,2.62,1.4],[x0,2.84,1.4],[x0,2.84,.18],s>0?[1,0,0,.26]:[0,0,1,.26])
+      // Print the outer hem only. The view through the next window
+      // catches the plain lining on the other side of the canvas.
+      const x0=x+s*w/2,a=s>0?1.4:.18,b=s>0?.18:1.4
+      for(const face of [printed,lining])
+        quad(p,face,[x0,2.62,a],[x0,2.62,b],[x0,2.84,b],[x0,2.84,a],[0,0,1,.26])
     }
     box(p,trim,w,.22,.04,x,2.73,1.385)
     panel(p,hem,1.29,.215,x,2.73,1.41)

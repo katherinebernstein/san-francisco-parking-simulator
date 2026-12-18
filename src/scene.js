@@ -1,6 +1,7 @@
 import {finishes} from './scenery-finishes.js'
 import {washingtonSquare} from './washington-square.js'
 import {filbertChurch} from './north-beach.js'
+import {stocktonBlock,replacesFront} from './stockton.js'
 import {alamoSquare} from './alamo-square.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -202,6 +203,8 @@ export function buildStreet(scene,d,road,art) {
     const dinner=legacy&&block.name==='Union'&&block.x+length===road.destination.corner.x
     const church=legacy&&index===17&&block.name==='Filbert'
     if(church)filbertChurch(chunk,block,finishes(art,id))
+    const stockton=legacy&&[9,14,19].includes(index)
+    if(stockton)stocktonBlock(chunk,road,block,finishes(art,id))
     const parkSide=legacy&&block.x===294&&(block.name==='Union'||block.name==='Filbert')
     const eastPark=block.name==='Stockton'&&block.z<0
     const eastDoor=block.name==='Stockton'&&block.z===0
@@ -364,6 +367,7 @@ export function buildStreet(scene,d,road,art) {
         const count=Math.round((finish-start)/8.4),width=(finish-start)/count
         for(let i=0;i<count;i++){
           const a=start+i*width
+          if(replacesFront(index,side,i,count))continue
           if(church&&side===-1&&i>=4&&i<10)continue
           if(parkSide&&side===(dinner?-1:1)||eastPark&&side===1)continue
           if(dinner&&side===1&&i>=count-2||eastDoor&&side===1&&i<2)continue
@@ -475,6 +479,7 @@ export function buildStreet(scene,d,road,art) {
       tree(x,curbZ(side)+side*.83,t.z<0?6.9:5.35)
     }
     else for(const side of [-1,1])for(const k of curbZones(side)){
+      if(stockton&&(index===9||side===-1))continue
       if(church&&side===-1&&k.x1>52&&k.x0<83)continue
       if(dinner&&side===1&&k.x1>103||eastDoor&&side===1&&k.x0<20)continue
       if(k.kind==='permit'&&k.x1-k.x0>6&&rand()<.69)tree((k.x0+k.x1)/2,curbZ(side)+side*.87,5+rand()*2,false)
@@ -617,7 +622,7 @@ export function buildStreet(scene,d,road,art) {
       g.fillText('DO NOT',128,88);g.fillText('ENTER',128,199)
       const x=entry,z=block.oneWay===1?-7.94:6.62
       pole(group,metal,[x,y(x),z],[x,y(x)+2.72,z],.045)
-      placard(x,z,2.3,.92,.92,map,block.oneWay*Math.PI/2)
+      placard(x+block.oneWay*.065,z,2.3,.92,.92,map,block.oneWay*Math.PI/2)
     }
     if(parkSide){
       const dir=dinner?-1:1
