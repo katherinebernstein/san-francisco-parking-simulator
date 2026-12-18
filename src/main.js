@@ -210,7 +210,7 @@ function help(){
   if(!['title','drive','knock','walk'].includes(phase))return
   was=phase;$('#heading').textContent=was==='title'?'Controls':'Paused';$('#resume').textContent=was==='title'?'Back':'Resume';show('#home',was!=='title')
   phaseTo('help');show('#caption',false)
-  openPause(was,road.at(center(p)).name,destination.id>1?destination.neighborhood:center(p).x>155?'North Beach':'Russian Hill')
+  openPause(was,road.frame(p).block.name,destination.id>1?destination.neighborhood:center(p).x>155?'North Beach':'Russian Hill')
 }
 function resume(){phaseTo(was);if(phase!=='title')sound.init()}
 function shift(){
@@ -328,7 +328,7 @@ function controls(dt){
   const t=p.time
   const event=drive(p,input,dt,road)
   if(event==='crash'||event==='trafficCrash'){
-    finish(crashReport(road.at(center(p)).label,event==='trafficCrash'));return
+    finish(crashReport(road.frame(p).block.label,event==='trafficCrash'));return
   }
   traffic.step(p,dt)
   if(event==='oneWay')hint('One way · Do not enter')
@@ -424,7 +424,7 @@ function draw(force=false){
   state.assist=assisted&&!automatic
   state.title=phase==='title'||phase==='help'&&was==='title'
   chapter.hidden=phase!=='drive'||automatic||p.gear!==1||!!state.zoom||state.dashZoom||elapsed>10||started&&elapsed>4
-  const pos=center(p),streetName=road.at(pos).label
+  const pos=center(p),{block}=road.frame(p),streetName=block.label
   if(visibility(pos))renderer.shadowMap.needsUpdate=true
   drawFleet(p)
   renderNavigation(p,assisted,phase==='drive'&&!automatic&&!state.zoom&&(elapsed>2.65||started))
@@ -436,7 +436,7 @@ function draw(force=false){
     p.gear===-1?'Reversing on '+streetName+' with backup camera':
     state.title?'San Francisco seen through the windshield':"Driver's view on "+streetName+" in San Francisco"
   if(view.getAttribute('aria-label')!==label)view.setAttribute('aria-label',label)
-  driver.update(p,state)
+  driver.update(p,state,block)
   if(phase==='help')capturePause(renderer,driver)
   driver.render(renderer,force)
 }

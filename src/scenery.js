@@ -1,6 +1,6 @@
 import {cowStreet} from './cow-streets.js'
 import {missionStreet} from './mission-streets.js'
-import {chinatownStreet} from './chinatown-streets.js'
+import {chinatownStreet,pleasantFrontage} from './chinatown-streets.js'
 import {sceneryBatch} from './scenery-mesh.js'
 import {finishes} from './scenery-finishes.js'
 import {building} from './scenery-fronts.js'
@@ -33,7 +33,10 @@ function perpendicular(road,block,side,end) {
 
 // Vertical streets own both returns of a corner building. On short alleys
 // two returns may meet back to back, leaving no unusable sliver between.
-function depthOn(street) {
+function depthOn(street,eastEnd=false) {
+  // Both Taylor apartment buildings turn up Pleasant. Reserve their long
+  // side walls in both block plans so the uphill lots do not overlap them.
+  if(eastEnd&&street.name==='Pleasant'&&street.index===52)return 25.7
   const width=street.hi-street.lo-2*setbacks
   return width<25.4?width/2:9.49
 }
@@ -42,7 +45,7 @@ function returnDepth(road,block,end,cross) {
   const d=road.destination
   if (cross.index===d.block && d.side===(end?1:-1) &&
       d.at-d.width/2<cross.lo+setbacks+.1 && cross.z===block.z) return 11
-  return depthOn(block)
+  return depthOn(block,end)
 }
 
 function apron(p,block,side,start,end) {
@@ -73,7 +76,7 @@ function neighborhood(id,name,x,z) {
   const painted=id===3 && name==='Steiner' && z<210
   const source=['','edwardian','mission','hayes','cow','chinatown'][id]
   const chance=painted?1:nearby?.91:id===5?0:id===2&&x<600?.41:id===3?.81:.72
-  return {avenue,painted,source,chance}
+  return {avenue,painted,source,chance,nobHill:id===5&&!nearby}
 }
 
 // Called once for each nearby side and re-created deterministically when
@@ -99,6 +102,7 @@ export function buildStreetscape(parent,road,block,side,art) {
   const district=neighborhood(id,name,block.x,block.z)
   const surveyed=id===3 && name==='Divisadero'
   const guerreroCorner=id===2&&index===45&&side===1
+  const taylor=id===5&&name==='Taylor'&&index===6
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
@@ -118,6 +122,10 @@ export function buildStreetscape(parent,road,block,side,art) {
     if(guerreroCorner&&plan?.[1]&&plan[1].b===footprints[0][1]){
       plan.splice(0,2,{a:startAt,b:plan[1].b})
     }
+    // One continuous cornice over the shops on the east side, and one
+    // shingled residence around the northwest corner of Pleasant.
+    if(taylor&&side===-1&&plan?.[1]?.b===29.6)plan.splice(0,2,{a:startAt,b:29.6})
+    if(taylor&&side===1&&plan?.at(-2)?.a===24.83)plan.splice(-2,2,{a:24.83,b:endAt})
     const count=plan?.length??Math.max(1,Math.round(span/(district.avenue?9.42:8.47)))
     const average=span/count
     let a=startAt
@@ -127,7 +135,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       const center=(a+b)/2, width=b-a-.026
       const grade=x=>block.y(center-side*x)+.154
       const cross=vertical?(a===start?left:b===end?right:null):null
-      const depth=cross?depthOn(cross):9.7+random()*3.3
+      const depth=cross?depthOn(cross,side===1):9.7+random()*3.3
       const outside=a===start?side:-side
       const set=cross||surveyed||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
       const corner=cross&&!cross.legacy?{
@@ -144,9 +152,16 @@ export function buildStreetscape(parent,road,block,side,art) {
       if (previous===slot) slot=(slot+1)%4
       previous=slot
       const driveway=garageAt(zones,a,b,side)
+      // Keep the Chinatown shop atlas off residential Nob Hill blocks.
       const shop=!district.painted && driveway==null &&
-        (surveyed?address!==undefined:random()<(district.avenue?.83:corner?.36:.061))
+        (surveyed?address!==undefined:random()<(district.avenue?.83:corner?.36:.061))&&!district.nobHill
       const lot=p.local(-side*center,0,-set)
+      // The lobby and tower at 1221 Jones span the junction and this
+      // first adjoining lot. The Pleasant chunk owns the whole building.
+      if(id===5&&name==='Jones'&&index===3&&side===1&&b===23){
+        a=b
+        continue
+      }
       if(address===616) harding(lot,width,grade)
       else if(address===550) market(lot,width,grade)
       else if(address===736) bakery(lot,width,grade)
@@ -166,7 +181,8 @@ export function buildStreetscape(parent,road,block,side,art) {
 
   const theater=surveyed && block.z===105 && side===-1
   const mill=surveyed && block.z===0 && side===-1
-  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:reserve
+  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
+    taylor&&side===-1?{at:23.8,width:10}:reserve
   furniture(p,block,side,random,id,clear,district.avenue)
   if (id===5 && side===-1 && ['Waverly','Grant'].includes(name)) {
     const along=world.local(block.x,0,block.z,-angle)
@@ -180,8 +196,14 @@ export function buildStreetscape(parent,road,block,side,art) {
 // At park approaches the same landing meets a stone stair in the lawn.
 function closedEnds(world,road,block,random,mats) {
   for(const lane of block.lanes) {
-    if (lane.continues || lane.parkCurb) continue
+    if (lane.continues || lane.endCurb?.park) continue
     const {dir,to}=lane
+    if(lane.endCurb){
+      const {back}=lane.endCurb
+      const {x,z}=block.world(back,-.66)
+      pleasantFrontage(world.local(x,block.y(back)+.154,z,-dir*Math.PI/2),dir)
+      continue
+    }
     const edge=block.vertical?road.zs:road.xs
     if ((block.vertical?to.z:to.x)===(dir>0?edge.at(-1):edge[0])) continue
     const index=dir>0?block.length:0

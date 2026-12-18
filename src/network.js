@@ -38,15 +38,16 @@ export function streetSupports(block,destination){
   return {entry,anchors:spans.filter(k=>k.length===2)}
 }
 
-// Test the missing arm of a T junction, not the whole street. At a park
-// the crossing street's curb runs straight through the missing arm.
-export function parkCurb(lane,parks){
-  if(lane.continues||!parks)return null
+// Confirmed T junctions have a continuous sidewalk across the missing arm.
+// Pleasant has one at both ends, including Jones on the district boundary.
+export function endCurb(lane,parks){
+  if(lane.continues)return null
   const {block,dir}=lane
   const {x,z}=lane.point(block.length+1,0)
-  if(!parks.some(p=>p.name==='Alamo Square'&&x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1))return null
+  const park=parks?.some(p=>p.name==='Alamo Square'&&x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
+  if(!park&&block.name!=='Pleasant')return null
   const edge=dir===1?block.length+block.lo:block.hi-block.length
-  return {edge,back:edge+dir*sidewalkWidth}
+  return {edge,back:edge+dir*sidewalkWidth,park}
 }
 
 // Decompose the area outside the paved network into axis-aligned boxes.
@@ -56,7 +57,7 @@ export function obstacles(blocks){
   const surfaces=[]
   for(const b of blocks){
     const {x,z,length,vertical}=b
-    const [end,start]=b.lanes.map(l=>l.continues||l.parkCurb?0:10.5)
+    const [end,start]=b.lanes.map(l=>l.continues||l.endCurb?0:10.5)
     surfaces.push(vertical?[x-6.1,x+7.42,z-start,z+length+end]:[x-start,x+length+end,z-7.42,z+6.1])
   }
   const edges=[...new Set(surfaces.flatMap(s=>s.slice(0,2)))].sort((a,b)=>a-b)

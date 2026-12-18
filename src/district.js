@@ -2,7 +2,7 @@
 // street-local frame so the same tire, apron and sign checks work both ways.
 import {venue,walkingRoutes,walkMeters} from './destination.js'
 import {bounds,center,clamp,curbSections,curbGaps,curbZ,inspect,intersects,terrain,crosswalks} from './drive.js'
-import {obstacles,parkCurb,suggestRoutes} from './network.js'
+import {obstacles,endCurb,suggestRoutes} from './network.js'
 import {parkingSigns,withDinnerZone,stageStacks} from './parking-signs.js'
 import {noticesFor,movingDay} from './schedule.js'
 
@@ -100,7 +100,7 @@ export function createDistrict(data,extra,chapter=null){
   const lanes=all.filter(q=>!q.block.oneWay||q.dir===q.block.oneWay)
   for(const lane of all){
     lane.continues=all.some(o=>o.a===lane.a&&o.from.x===lane.to.x&&o.from.z===lane.to.z)
-    lane.parkCurb=parkCurb(lane,chapter?.parks)
+    lane.endCurb=endCurb(lane,chapter?.parks)
     lane.options=lanes.filter(q=>q.block!==lane.block&&q.from.x===lane.to.x&&q.from.z===lane.to.z)
       .map(q=>({lane:q,turn:Math.round(Math.sin(q.a-lane.a))})).sort((a,b)=>a.turn-b.turn)
   }

@@ -41,15 +41,15 @@ function digitalDial(c,p,blink){
   label(c,'MPH',512,292,24)
   if(blink&&p.signal)label(c,p.signal===1?'➜':'⬅',512,78,67,'#8aff81')
 }
-function nav(c,p,info,road,title,headingUp){
-  const pos=center(p),block=road.at(pos)
+function nav(c,p,info,road,title,headingUp,block){
+  const pos=center(p)
   c.fillStyle='#152029';c.fillRect(0,0,820,418)
   if(title){
     label(c,clock(wallTime(p)),410,215,108,'#fff5ea',500)
     label(c,'SATURDAY   /   SEPTEMBER 12',410,286,29,'#9fdfd0')
     return
   }
-  drawMap(c,road,pos,p.a,headingUp)
+  drawMap(c,road,pos,p.a,headingUp,block)
   const {name,address}=road.destination
   label(c,name,680,83,name.length>12?29:34,'#fff5ea',600)
   label(c,address,680,127,25,'#d7e1e3')
@@ -228,8 +228,9 @@ export function makeCar(scene,art,terrain){
   // before the face of the plate, which stands 14 mm off the pole.
   const focusCam=new T.PerspectiveCamera(20,1,.98,620)
   let reading=false
-  let lastMap='',lastDial='',lastPhone='',frame=0
-  function update(p,ui){
+  let lastMap='',lastDial='',lastPhone='',frame=0,street
+  function update(p,ui,block){
+    street=block
     const {x,z}=center(p),ground=terrain.ground(x,z)
     rig.position.set(x,ground.y+.01,z)
     rig.rotation.set(-Math.atan(ground.dz),-Math.PI*.5-p.a,Math.atan(ground.dx),'ZXY')
@@ -243,9 +244,9 @@ export function makeCar(scene,art,terrain){
     const blink=(p.time-p.blink)% .78<.4
     const dialID=[p.gear,Math.round(p.v*10),Math.round(p.gas*8),blink,p.signal].join()
     if(lastDial!==dialID){digitalDial(dialctx,p,blink);dial.needsUpdate=true;lastDial=dialID}
-    const mapID=[ui.title,ui.headingUp,back,Math.round(p.x*2),Math.round(p.z*2),Math.round(p.a*150),Math.round(p.steer*45),ui.notice,clock(wallTime(p))].join()
+    const mapID=[ui.title,ui.headingUp,block.index,back,Math.round(p.x*2),Math.round(p.z*2),Math.round(p.a*150),Math.round(p.steer*45),ui.notice,clock(wallTime(p))].join()
     if(mapID!==lastMap){
-      nav(ctx,p,ui.notice,terrain,ui.title,ui.headingUp)
+      nav(ctx,p,ui.notice,terrain,ui.title,ui.headingUp,block)
       if(back){
         ctx.fillStyle='#121819';ctx.fillRect(0,332,820,86)
         label(ctx,ui.notice||'Check surroundings',22,392,29,'#fff2d3',500,'left')
@@ -318,7 +319,7 @@ export function makeCar(scene,art,terrain){
   function snapshot(renderer,photo){
     const {x,y,z}=rig.position
     const lens=new T.PerspectiveCamera(31,photo.width/photo.height,.1,620)
-    const block=terrain.at(rig.position),local=block.local(rig.position)
+    const block=street,local=block.local(rig.position)
     const eye=block.world(local.x-5.2,local.z+(local.z>-.6?-6.6:6.6))
     lens.position.set(eye.x,y+4.9,eye.z)
     lens.lookAt(x,y+.7,z)

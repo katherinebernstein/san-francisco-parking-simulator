@@ -50,8 +50,8 @@ test('the lawn clears the intersecting pavement slabs, including near Steiner an
 test('Grove and Pierce meet continuous park sidewalks with only left and right turns',()=>{
   const stops=[]
   for(const lane of road.lanes){
-    if(!lane.parkCurb)continue
-    const {block,dir,parkCurb:{edge,back}}=lane
+    if(!lane.endCurb)continue
+    const {block,dir,endCurb:{edge,back}}=lane
     assert.equal(lane.continues,false)
     assert.deepEqual(lane.options.map(o=>o.turn),[-1,1])
     const {x,z}=block.world(back,0)
@@ -104,5 +104,22 @@ test('the twin towers stay inside the six reserved lots across from Washington S
   for(const o of group.children){
     assert.ok(o.geometry.attributes.position.array.every(Number.isFinite))
     if(o.isInstancedMesh)assert.ok(o.instanceMatrix.array.every(Number.isFinite))
+  }
+})
+
+test('both ends of Pleasant meet the actual Jones and Taylor curbs, with only westbound travel',()=>{
+  const hill=roads[5],block=hill.blocks[52]
+  assert.equal(block.name,'Pleasant')
+  assert.deepEqual(hill.lanes.filter(l=>l.block===block).map(l=>l.dir),[-1])
+  for(const lane of block.lanes){
+    const {dir,endCurb:{edge,back}}=lane
+    const west=dir===-1
+    near(edge,west?-6.1:154.42)
+    near(back,west?-9.76:158.08)
+    assert.ok(lane.options.length)
+    assert.ok(lane.options.every(o=>o.lane.block.name===(west?'Jones':'Taylor')))
+    const atCurb=gap=>({...spawn(),...block.world(edge-dir*(rearOffset+halfLength+gap),dir*lane.offset),a:lane.a})
+    assert.equal(collision(atCurb(.01),0,hill),null)
+    assert.equal(collision(atCurb(-.01),0,hill),'curb')
   }
 })

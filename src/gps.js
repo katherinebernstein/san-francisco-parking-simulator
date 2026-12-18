@@ -71,7 +71,7 @@ function streetNames(c,streets,view){
   }
 }
 
-export function drawMap(c,road,pos,heading,headingUp){
+export function drawMap(c,road,pos,heading,headingUp,current){
   const view=mapView(pos,heading,road.destination.door,headingUp,!!road.chapter)
   c.save()
   c.beginPath();c.rect(0,0,width,height);c.clip()
@@ -85,7 +85,6 @@ export function drawMap(c,road,pos,heading,headingUp){
     }
     c.fill()
   }
-  const current=road.at(pos)
   const streets=road.blocks.map(block=>{
     const {from,to}=block.lanes[0]
     return {block,from:view.project(from),to:view.project(to)}

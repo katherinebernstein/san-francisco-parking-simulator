@@ -518,9 +518,9 @@ export function buildStreet(scene,d,road,art) {
     }
     for(const lane of block.lanes){
       if(lane.continues)continue
-      const {dir,parkCurb}=lane
-      if(parkCurb){
-        const {edge,back}=parkCurb,top=y(edge)+.158
+      const {dir,endCurb}=lane
+      if(endCurb){
+        const {edge,back}=endCurb,top=y(edge)+.158
         const band=(a,b,m,h)=>strip(Math.min(a,b),Math.max(a,b),-7.42,6.1,m,h,3.7)
         band(edge-dir*.31,edge,gutter,.007)
         quad(group,concrete,[edge,y(edge),-7.42],[edge,y(edge),6.1],

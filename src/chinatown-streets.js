@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
+import {taylorStreet,pleasantEnd,shingles} from './taylor.js'
 
 // Independent artwork for the Waverly shop fasciae. The survey is an
 // offline visual reference only. Each strip has its own native aspect.
@@ -14,7 +15,12 @@ const lettering={
   wash:['日 新 洗 衣','B & B  LAUNDROMAT','#e6e5da','#892824',5],
   tea:['ZHU’S TEA','','#c6add6','#423851',6],
   hair:['MING   Beauty Salon','','#1e4668','#f9f5ee',7],
-  gilded:['3 9   •   WAVERLY   PLACE','','#492822','#efd197',7]
+  gilded:['3 9   •   WAVERLY   PLACE','','#492822','#efd197',7],
+  cafe:['N O B   H I L L   C A F E','','#182639','#f9f0dc'],
+  blade:['Nob Hill','CAFE','#d7d4c7','#765530'],
+  cleaners:['ECO  DRY  CLEANING','','#14243b','#f0eede'],
+  number:['1125','','#19181c','#c4a773'],
+  tower:['1221','','#282721','#e8e1ca']
 }
 const keys=Object.keys(lettering)
 const rows=keys.length
@@ -27,14 +33,21 @@ export function chinatownMaterials(){
     g.fillStyle=bg
     g.fillRect(0,y,1024,128)
     g.fillStyle=fg
-    g.font=key==='salon'?'italic bold 84px Georgia,serif':
+    g.font=key==='blade'?'italic 62px Georgia,serif':key==='cafe'?'bold 72px Georgia,serif':key==='salon'?'italic bold 84px Georgia,serif':
       (bottom?'bold 58px ':'bold 79px ')+(key==='books'?'Georgia,serif':'Arial,sans-serif')
+    g.save()
+    if(key==='blade'||key==='number'||key==='tower'){
+      g.translate(512,0)
+      g.scale(key==='blade'?4:4.7,1)
+      g.translate(-512,0)
+    }
     g.fillText(top,512,y+(bottom?38:68),947)
     if(bottom){
       g.font='bold 48px Arial,sans-serif'
       if(key==='wash')g.fillStyle='#243a76'
       g.fillText(bottom,512,y+94,977)
     }
+    g.restore()
   })
   const [brick,ctx]=canvas(512,512)
   ctx.fillStyle='#c8c6be'
@@ -55,6 +68,7 @@ export function chinatownMaterials(){
   c.stroke()
   mesh.wrapS=mesh.wrapT=T.RepeatWrapping
   return {
+    shingles:shingles(),
     chinatownLetters:new T.MeshBasicMaterial({map,vertexColors:true}),
     chinatownBond:new T.MeshStandardMaterial({map:brick,vertexColors:true,roughness:.9}),
     chinatownFence:new T.MeshStandardMaterial({map:mesh,vertexColors:true,alphaTest:.37,side:T.DoubleSide})
@@ -398,7 +412,12 @@ function playground(p,w,h){
   }
 }
 
+export function pleasantFrontage(p,dir){
+  pleasantEnd(p,dir,label)
+}
+
 export function chinatownStreet(lot,ctx){
+  if(taylorStreet(lot,ctx,label))return true
   const s=frontage(ctx)
   if(!s||ctx.corner)return false
   const {width:w,depth,seed}=ctx
