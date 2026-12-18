@@ -1,7 +1,7 @@
 // District coordinates: east is +x, south is +z. Every block also has a
 // street-local frame so the same tire, apron and sign checks work both ways.
 import {venue,walkingRoutes,walkMeters} from './destination.js'
-import {center,clamp,curbSections,curbGaps,curbZ,inspect,intersects,terrain,crosswalks} from './drive.js'
+import {bounds,center,clamp,curbSections,curbGaps,curbZ,inspect,intersects,terrain,crosswalks} from './drive.js'
 import {obstacles,parkCurb,suggestRoutes} from './network.js'
 import {parkingSigns,withDinnerZone,stageStacks} from './parking-signs.js'
 import {noticesFor,movingDay} from './schedule.js'
@@ -135,7 +135,24 @@ export function createDistrict(data,extra,chapter=null){
     return {y:b.y(t),dx:b.vertical?0:slope,dz:b.vertical?slope:0}
   }
   function frame(p){
-    const block=at(center(p)),local=block.pose(p)
+    const point=center(p)
+    let block=at(point)
+    // At a junction the cross street can be closer while a bumper still
+    // overlaps the approach. Keep measuring against that curb until clear.
+    if(Math.abs(Math.cos(p.a-block.angle))<.5){
+      const edge=curbZ(-1),width=curbZ(1)-edge
+      for(const b of blocks){
+        if(b.vertical===block.vertical)continue
+        const {x,z}=b.local(point)
+        if(x<b.lo-3||x>b.hi+3||z<edge-3||z>edge+width+3)continue
+        const q=b.pose(p)
+        if(intersects(q,bounds(q),(b.lo+b.hi)/2,edge+width/2,(b.hi-b.lo)/2,width/2)){
+          block=b
+          break
+        }
+      }
+    }
+    const local=block.pose(p)
     return {block,local,gaps:curbGaps(local)}
   }
   function walk(point){

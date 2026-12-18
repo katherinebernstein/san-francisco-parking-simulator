@@ -1,4 +1,5 @@
 import {postedHours,postedDays,stackRules} from './schedule.js'
+import {halfLength} from './drive.js'
 
 const residential=(until,hours=2)=>({color:'green',lines:[hours+' HOUR','PARKING',postedHours({from:8,to:until}),'MON - SAT','EXCEPT VEHICLES WITH','AREA A PERMITS']})
 const permit=residential(21)
@@ -74,7 +75,7 @@ export function stageStacks(blocks,id){
 
 export function parkingSigns(block){
   const signs=[]
-  function add(at,side,offset,kind,boards,post){
+  function add(at,side,offset,kind,boards,post,zone){
     const stack=boards.length>=3
     const height=post?1.775:stack?2.56+(boards.length-3)*.326:2.38
     const width=post ? .48 : stack ? .57 : .47
@@ -84,13 +85,15 @@ export function parkingSigns(block){
     const label=post?['Temporary no parking',post.dates,post.hours,post.name].join(', '):
       boards.map(b=>b.lines.join(', ')).join('. ')
     signs.push({...post,...block.world(at,offset),at,offset,side,kind,boards,stack,label,
+      start:post?.start??zone.x0,end:post?.end??zone.x1,
       width,panelHeight,pitch,angle,yaw:angle-block.angle,base:height,
       height:block.y(at)+height,size:stack?panelHeight+(boards.length-1)*pitch:panelHeight})
   }
   for(const post of block.posts)add(post.x,post.side??1,post.z,'moving',[],post)
   for(const {side,z,zones} of block.sides){
-    const place=(at,kind,boards)=>add(at,side,z+.52*side,kind,boards)
-    for(const {kind,x0,x1,rules} of zones){
+    const place=(at,kind,boards,zone)=>add(at,side,z+.52*side,kind,boards,null,zone)
+    for(const zone of zones){
+      const {kind,x0,x1,rules}=zone
       const span=x1-x0,mid=(x0+x1)/2
       // Set the pole toward the far end so it stays in the windshield
       // on approach instead of disappearing behind the passenger pillar.
@@ -98,18 +101,23 @@ export function parkingSigns(block){
         // On the approach to Nopa keep the doorway visible past the pole.
         const nearDoor=block.index===0&&block.name==='Divisadero'
         const along=nearDoor?x0+1.2:side===1?x1-2.35:x0+2.35
-        place(along,kind,plates(rules))
+        place(along,kind,plates(rules),zone)
       }
-      if((kind==='loading'||kind==='passenger')&&span>=8){
+      if((kind==='loading'||kind==='passenger')&&span>=2*halfLength){
         // Keep the address visible from across Waverly.
         const waverly=block.name==='Waverly'&&block.index===0&&kind==='passenger'
-        place(waverly?x1-2.35:mid,kind,[kind==='loading'?loading:passenger])
+        const count=Math.ceil(span/12)
+        for(let i=0;i<count;i++){
+          const at=waverly&&i===count-1?x1-2.35:x0+(i+.5)*span/count
+          place(at,kind,[kind==='loading'?loading:passenger],zone)
+        }
       }
-      if(kind==='transit'&&block.legacy&&block.index===0)place(mid,kind,[bus])
+      if(kind==='transit'&&block.legacy&&block.index===0)place(mid,kind,[bus],zone)
     }
     // Avoid putting a resident sign in the middle of a driveway or on top
     // of a moving notice. Keep the shorter runs between driveways uncluttered.
-    for(const {kind,x0:start,x1:end} of zones){
+    for(const zone of zones){
+      const {kind,x0:start,x1:end}=zone
       const x0=Math.max(start,block.walks[0].x1),x1=Math.min(end,block.walks[1].x0)
       if(!['permit','general'].includes(kind)||x1-x0<5)continue
       const count=Math.ceil((x1-x0)/40)
@@ -121,7 +129,7 @@ export function parkingSigns(block){
         let at=x0+(i+.5)*span-side*offset
         if(signs.some(k=>k.side===side&&Math.abs(k.at-at)<7))at=x0+(i+1)*span-2.32
         if(signs.some(k=>k.side===side&&Math.abs(k.at-at)<(k.kind==='permit'?28:7)))continue
-        place(at,'permit',[permit])
+        place(at,'permit',[permit],zone)
       }
     }
   }

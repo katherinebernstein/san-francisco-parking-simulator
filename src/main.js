@@ -12,6 +12,7 @@ import {turnGuide,centerLane,travelLane} from './junctions.js'
 import {navigation} from './navigation.js'
 import {fleet} from './fleet.js'
 import {curbView} from './curb-view.js'
+import {nearbySign} from './signs.js'
 import {sense} from './sensors.js'
 import {dashboard} from './dashboard.js'
 import {buildStreet,baseArtJobs,districtArtJobs} from './scene.js'
@@ -397,14 +398,8 @@ function gaze(dt){
   if(phase==='drive'||phase==='walk'){
     const pos=center(p)
     const c=Math.cos(p.a),s=Math.sin(p.a)
-    const chosen=replay?.sign??panel.selectedSign
-    let next=chosen,distance=chosen?Math.hypot(chosen.x-pos.x,chosen.z-pos.z):12
-    if(!chosen)for(const post of road.signs){
-      const dx=post.x-pos.x,dz=post.z-pos.z,d=Math.hypot(dx,dz)
-      if(d<=distance&&dx*c+dz*s>=-.6*Math.abs(dx*s-dz*c)){
-        next=post;distance=d
-      }
-    }
+    const next=replay?.sign??panel.selectedSign??nearbySign(road,p)
+    const distance=next?Math.hypot(next.x-pos.x,next.z-pos.z):Infinity
     $('#sign').classList.toggle('nearby',!!next)
     if(down('KeyF')||look==='sign'||replay?.sign){
       const why=!next||distance>30?'Pull closer to a parking sign.':Math.abs(p.v)>2.4?'Slow down to read a sign.':''

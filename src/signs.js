@@ -1,4 +1,33 @@
 import {Vector3} from 'three'
+import {bounds,center,curbHit} from './drive.js'
+
+// A sign just passed can govern either bumper. Prefer that restriction
+// over a green sign in the next space, even while backing up.
+export function baySign({block,local,gaps}){
+  const b=bounds(local)
+  let best,score=Infinity
+  for(const sign of block.signs){
+    if(sign.side!==gaps.side||!curbHit(local,b,gaps,sign.start,sign.end))continue
+    const d=Math.hypot(sign.at-b.x,sign.offset-b.z)
+    const rank=d+(sign.kind==='permit'?30:0)
+    if(d<=30&&rank<score){best=sign;score=rank}
+  }
+  return best
+}
+
+export function nearbySign(road,p){
+  const bay=baySign(road.frame(p))
+  if(bay)return bay
+  const pos=center(p),c=Math.cos(p.a),s=Math.sin(p.a)
+  let next,distance=12
+  for(const post of road.signs){
+    const dx=post.x-pos.x,dz=post.z-pos.z,d=Math.hypot(dx,dz)
+    if(d<=distance&&dx*c+dz*s>=-.6*Math.abs(dx*s-dz*c)){
+      next=post;distance=d
+    }
+  }
+  return next
+}
 
 // The camera can turn independently of the car. Project the four corners
 // of each nearby sign with the same camera that drew the windshield.

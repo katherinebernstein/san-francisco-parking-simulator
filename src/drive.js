@@ -144,14 +144,18 @@ export function curbGaps(p){
     label:'Front '+inches(front)+' in · Rear '+inches(rear)+' in'}
 }
 
+// The monitor, sign reader and officer all use the same rotated footprint.
+// Only the part inside the eight-foot curb lane counts, excluding tangency.
+const lane=8*.3048
+export function curbHit(p,b,{curb,side},i,j){
+  return intersects(p,b,(i+j)/2,curb-side*lane/2,(j-i)/2,lane/2)
+}
+
 export function inspect(p,data,context={}){
   const {block}=context
   const b=bounds(p),gaps=curbGaps(p)
   const {side,curb,clearance}=gaps
-  // Only the footprint in the 8-foot curb lane can claim (or block) a bay.
-  // Test the rotated corners against each interval, ignoring mere tangency.
-  const lane=8*.3048
-  const hit=(i,j)=>intersects(p,b,(i+j)/2,curb-side*lane/2,(j-i)/2,lane/2)
+  const hit=(i,j)=>curbHit(p,b,gaps,i,j)
   const zones=(block?block.sides.find(k=>k.side===side).zones:curbSections(data,side)).filter(k=>hit(k.x0,k.x1))
   const post=(block?.posts||signs).find(k=>(k.side??1)===side&&hit(k.start,k.end))
   const drives=zones.filter(k=>k.kind==='driveway')

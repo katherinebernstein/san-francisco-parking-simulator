@@ -5,6 +5,7 @@ import {alamoSquare} from './alamo-square.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { curbZ, isRed, clamp } from './drive.js'
+import {streetSupports} from './network.js'
 import { asset } from './asset.js'
 import { std,mesh,box,pole,canvas,panel,quad } from './shapes.js'
 import { metalPlate, movingPlate } from './sign-art.js'
@@ -430,31 +431,29 @@ export function buildStreet(scene,d,road,art) {
         pole(group,black,last,pt,r,r,5);last=pt
       }
     }
-    const poleXs=!legacy?Array.from({length:Math.max(2,Math.ceil(length/45))},(_,i)=>11+(length-22)*i/(Math.max(2,Math.ceil(length/45))-1)):index?[eastDoor?22:11,length*.4,length*.7,length-(dinner?28:11)]:[9,41,75,96.82,133.95]
-    // A support at the exact midpoint would bisect the Waverly storefront.
-    if(id===5&&index===road.destination.block)poleXs[1]=42
-    for(const x of poleXs){
-      for(const s of [-1,1]){
-        if(!legacy&&block.signs.some(k=>k.side===s&&Math.abs(k.at-x)<1))continue
-        if(id===4&&index===0&&s===1&&x===poleXs[0])continue
-        const z=curbZ(s)+s*.54
+    const {entry,anchors}=streetSupports(block,road.destination)
+    for(const span of anchors){
+      for(const [x,,z] of span){
         pole(group,metal,[x,y(x),z],[x,y(x)+8.9,z],.113,.075)
         for(const h of [.28,.34,5.71,6.54,8.64])pole(group,black,[x,y(x)+h,z],[x,y(x)+h+.048,z],.119,.119)
-        if(s<0){
+        if(z<0){
           pole(group,metal,[x,y(x)+8.2,z],[x,y(x)+8.8,z+2.55],.044)
           box(group,metal,.43,.15,.8,x,y(x)+8.74,z+2.6)
           box(group,night?lamp:white,.35,.069,.65,x,y(x)+8.65,z+2.64)
         }
       }
-      wire([x,y(x)+6.55,-7.95],[x,y(x)+6.55,6.64],.47)
+      wire(span[0],span[1],.47)
     }
     // Terminate at a support, or meet the next span over a through street.
-    const anchors=[...poleXs]
-    if(block.lanes[1].continues)anchors.unshift(0)
-    if(block.lanes[0].continues)anchors.push(length)
-    for(const z of [-3.05,-2.47,1.38,1.96,-7.75])for(let i=1;i<anchors.length;i++){
-      const a=anchors[i-1],b=anchors[i],h=z< -6?8.59:6.16
-      wire([a,y(a)+h,z],[b,y(b)+h,z],z< -6?.58:.15,z< -6?.021:.015)
+    for(const z of [-3.05,-2.47,1.38,1.96,curbZ(-1)-.54]){
+      const high=z< -6,h=high?8.59:6.16
+      const along=anchors.map(([a,b])=>{
+        const t=(z-a[2])/(b[2]-a[2])
+        return [a[0]+t*(b[0]-a[0]),high?a[1]+2.04:a[1]+t*(b[1]-a[1])-4*t*(1-t)*.47,z]
+      })
+      if(block.lanes[1].continues)along.unshift([0,y(0)+h,z])
+      if(block.lanes[0].continues)along.push([length,y(length)+h,z])
+      for(let i=1;i<along.length;i++)wire(along[i-1],along[i],high?.58:.15,high?.021:.015)
     }
     function placard(x,z,h,w,height,t,angle){
       const p=new T.Group();p.position.set(x,y(x)+h,z);p.rotation.y=angle;group.add(p)
@@ -492,18 +491,18 @@ export function buildStreet(scene,d,road,art) {
       const [t,g]=canvas(768,200);g.fillStyle='#f5f3e5';g.fillRect(0,0,768,200);g.fillStyle='#242723';g.font='bold 136px Arial';g.textAlign='center';g.fillText(label,384,150,740)
       placard(x+dir*.14,z,3.84,1.57,.401,t,dir*1.57)
     }
-    for(const [i,x] of [[0,poleXs[0]],[1,poleXs.at(-1)]]){
+    for(const [i,site] of [[0,anchors[0]?.[0]],[1,anchors.at(-1)?.[1]]]){
       const node=block.lanes[i].from
       const other=road.blocks.find(b=>b.vertical!==block.vertical&&b.lanes.some(k=>k.from.x===node.x&&k.from.z===node.z))
-      if(other&&(legacy||!block.signs.some(s=>s.side===(i?1:-1)&&Math.abs(s.at-x)<1)))stopBoard(x,curbZ(i?1:-1)+(i?.54:-.54),other.name.toUpperCase(),i?-1:1)
+      if(other&&site)stopBoard(site[0],site[2],other.name.toUpperCase(),i?-1:1)
     }
-    if(block.oneWay){
+    if(block.oneWay&&entry!=null){
       // No entry at the approach opposite the permitted direction.
       const [map,g]=canvas(256,256)
       g.fillStyle='#be2316';g.fillRect(0,0,256,256);g.fillStyle='white';g.fillRect(16,114,224,28)
       g.textAlign='center';g.font='bold 50px Arial'
       g.fillText('DO NOT',128,88);g.fillText('ENTER',128,199)
-      const x=block.oneWay===1?hi-3:lo+3,z=block.oneWay===1?-7.94:6.62
+      const x=entry,z=block.oneWay===1?-7.94:6.62
       pole(group,metal,[x,y(x),z],[x,y(x)+2.72,z],.045)
       placard(x,z,2.3,.92,.92,map,block.oneWay*Math.PI/2)
     }

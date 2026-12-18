@@ -1,4 +1,5 @@
 import {center,clamp,isRed,parkedLength,parkedWidth,halfLength,halfWidth} from './drive.js'
+import {baySign} from './signs.js'
 
 // A car-relative parking monitor. Front is always up. Show physical markings
 // and driveways, leaving signs and the final parking decision to the driver.
@@ -20,7 +21,8 @@ export function curbView(canvas,street,readSign){
     }
   }
   return function draw(player){
-    const {block,local:p,gaps:near}=street.frame(player)
+    const frame=street.frame(player)
+    const {block,local:p,gaps:near}=frame
     const {sides,walks:crosswalks}=block
     const {x,z}=center(p)
     const id=[block.index,x,z,p.a,player.time].join()
@@ -60,12 +62,13 @@ export function curbView(canvas,street,readSign){
       }
     }
     // Buttons use the same world-to-screen transform as the painted curb.
+    const posted=baySign(frame)
+    const m=g.getTransform()
     let count=0
     for(const k of block.signs){
-      if(Math.abs(k.at-x)>8)continue
-      const m=g.getTransform()
       const px=(m.a*k.at+m.c*k.offset+m.e)/W,py=(m.b*k.at+m.d*k.offset+m.f)/H
-      if(px<0||px>1||py<0||py>1)continue
+      // Keep the governing notice tappable even if the pole is offscreen.
+      if(k!==posted&&(px<0||px>1||py<0||py>1))continue
       if(!markers[count]){
         const button=document.createElement('button')
         button.className='mapSign'
@@ -74,7 +77,8 @@ export function curbView(canvas,street,readSign){
         markers.push(button)
       }
       const marker=markers[count++]
-      marker.style.left=px*100+'%';marker.style.top='clamp(13px, '+py*100+'%, 100% - 13px)'
+      marker.style.left='clamp(13px, '+px*100+'%, 100% - 13px)'
+      marker.style.top='clamp(13px, '+py*100+'%, 100% - 13px)'
       if(marker.sign!==k){
         marker.sign=k
         marker.dataset.kind=k.stack?'stack':k.kind

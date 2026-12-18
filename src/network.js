@@ -1,5 +1,43 @@
 export const sidewalkWidth=3.66
 
+// Poles and regulatory signs need intact sidewalk. The closest usable
+// point is either the desired site or the edge of an excluded interval.
+function poleSite(block,side,at,occupied=[]){
+  const {zones}=block.sides.find(k=>k.side===side)
+  const cuts=zones.filter(z=>z.kind==='driveway'||z.kind==='ramp').map(z=>[z.x0-.32,z.x1+.32])
+  for(const sign of block.signs)if(sign.side===side)cuts.push([sign.at-1,sign.at+1])
+  for(const x of occupied)cuts.push([x-1.3,x+1.3])
+  const lo=block.lo+.5,hi=block.hi-.5
+  return [at,lo,hi,...cuts.flat()].filter(x=>x>=lo&&x<=hi&&!cuts.some(([a,b])=>x>a&&x<b))
+    .sort((a,b)=>Math.abs(a-at)-Math.abs(b-at))[0]
+}
+
+export function streetSupports(block,destination){
+  const {oneWay,lo,hi,length,index,legacy}=block
+  const {id}=destination
+  const count=Math.max(2,Math.ceil(length/45))
+  const eastDoor=block.name==='Stockton'&&block.z===0
+  const dinner=legacy&&block.name==='Union'&&block.x+length===destination.corner.x
+  const sites=!legacy?Array.from({length:count},(_,i)=>11+(length-22)*i/(count-1)):
+    index?[eastDoor?22:11,length*.4,length*.7,length-(dinner?28:11)]:[9,41,75,96.82,133.95]
+  // A support at the exact midpoint would bisect the Waverly storefront.
+  if(id===5&&index===destination.block)sites[1]=42
+  const entry=oneWay?poleSite(block,-oneWay,oneWay===1?hi-3:lo+3):undefined
+  const spans=sites.map(()=>[])
+  for(const {side,z} of [...block.sides].sort((a,b)=>a.side-b.side)){
+    const used=oneWay===-side&&entry!=null?[entry]:[]
+    for(const [i,at] of sites.entries()){
+      // Leave the view of the Balboa Cafe corner open.
+      const target=id===4&&block.index===0&&side===1&&!i?at+8:at
+      const x=poleSite(block,side,target,used)
+      if(x==null)continue
+      used.push(x)
+      spans[i].push([x,block.y(x)+6.55,z+side*.54])
+    }
+  }
+  return {entry,anchors:spans.filter(k=>k.length===2)}
+}
+
 // Test the missing arm of a T junction, not the whole street. At a park
 // the crossing street's curb runs straight through the missing arm.
 export function parkCurb(lane,parks){

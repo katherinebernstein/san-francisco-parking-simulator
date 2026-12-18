@@ -1,0 +1,67 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createDistrict} from '../src/district.js'
+import {chapterData} from '../src/destination.js'
+import {streetSupports} from '../src/network.js'
+import {halfLength,spawn} from '../src/drive.js'
+import {baySign,nearbySign} from '../src/signs.js'
+
+const [union,district,chapters]=['union','district','neighborhoods'].map(name=>
+  JSON.parse(readFileSync(new URL('../public/data/'+name+'.json',import.meta.url))))
+const roads=[1,2,3,4,5].map(id=>createDistrict(union,district,chapterData(id,chapters)))
+const hill=roads[4]
+
+test('Sign checks the occupied space before looking ahead, including a notice just off the monitor',()=>{
+  for(const [x,z,a,kind,reason] of [
+    [142.03,128.64,Math.PI/2,'evening','Posted no stopping'],
+    [6.29,64.86,1.5*Math.PI,'passenger','Passenger loading zone'],
+    [-5.07733093445,66.54354969312,4.813618077,'moving','Active moving permit']
+  ]){
+    const p={...spawn(),x,z,a,steer:-.35}
+    const sign=nearbySign(hill,p)
+    assert.equal(sign.kind,kind)
+    assert.equal(baySign(hill.frame(p)),sign)
+    assert.deepEqual(hill.verdict(p).issues,[reason])
+  }
+  const p={...spawn(),x:145.52,z:131.64,a:Math.PI/2} // through lane on Taylor
+  assert.equal(baySign(hill.frame(p)),undefined)
+  assert.equal(nearbySign(hill,p).kind,'permit')
+})
+
+test('Waverly stays the reference curb while the rear bumper is in the driveway and crosswalk',()=>{
+  for(const z of [190.45,190.46]){
+    const p={...spawn(),x:688.29,z,a:Math.PI/2}
+    const {block,gaps}=hill.frame(p)
+    assert.equal(block.name,'Waverly')
+    assert.equal(gaps.label,'Front 9 in · Rear 9 in')
+    assert.deepEqual(hill.verdict(p).issues,['Blocking a driveway','Blocking a crosswalk','Blocking the intersection'])
+  }
+  assert.equal(hill.frame({...spawn(),x:688.29,z:194,a:Math.PI/2}).block.name,'Sacramento')
+})
+
+test('every car-length loading zone has a readable sign, including both ends of long runs',()=>{
+  for(const {blocks} of roads)for(const block of blocks)for(const {side,zones} of block.sides){
+    for(const {kind,x0,x1} of zones){
+      if(!['loading','passenger'].includes(kind)||x1-x0<2*halfLength)continue
+      const posts=block.signs.filter(s=>s.kind===kind&&s.side===side&&s.start===x0&&s.end===x1)
+      assert.ok(posts.length)
+      for(let x=x0;x<=x1;x+=.5)assert.ok(posts.some(s=>Math.abs(x-s.at)<9))
+    }
+  }
+})
+
+test('utility poles and Do Not Enter posts stand clear of every driveway and curb ramp',()=>{
+  for(const road of roads)for(const block of road.blocks){
+    const {entry,anchors}=streetSupports(block,road.destination)
+    assert.ok(anchors.length>=2)
+    const check=(side,x)=>{
+      const {zones}=block.sides.find(s=>s.side===side)
+      assert.ok(Number.isFinite(x)&&x>=block.lo&&x<=block.hi)
+      assert.ok(!zones.some(z=>['driveway','ramp'].includes(z.kind)&&x>=z.x0&&x<=z.x1))
+      assert.ok(!block.signs.some(s=>s.side===side&&Math.abs(s.at-x)<.999))
+    }
+    for(const span of anchors)for(const [x,,z] of span)check(Math.sign(z),x)
+    if(block.oneWay)check(-block.oneWay,entry)
+  }
+})
