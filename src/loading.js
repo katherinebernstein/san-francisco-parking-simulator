@@ -12,7 +12,7 @@ export async function afterPaint(){
 
 // Wait only at a scene boundary. A completed renderer.render() may still
 // leave a large queue of work on the GPU, especially on the first drive.
-export async function waitForStreet(gl){
+async function waitForStreet(gl){
   const sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
   if(sync){
     gl.flush()
@@ -26,6 +26,19 @@ export async function waitForStreet(gl){
     }finally{gl.deleteSync(sync)}
   }else gl.finish()
   if(gl.isContextLost())throw Error('The graphics connection was lost.')
+}
+
+// Resizing can clear the canvas either while the GPU is busy or between
+// dismissing the loader and painting the unobstructed street.
+export async function presentStreet(gl,{render,needsRedraw,reveal,driving}){
+  let revealed=false
+  do{
+    render()
+    await waitForStreet(gl)
+    if(needsRedraw())continue
+    if(!revealed){reveal();revealed=true}
+    if(driving)await afterPaint()
+  }while(needsRedraw())
 }
 
 export function streetLoader(){

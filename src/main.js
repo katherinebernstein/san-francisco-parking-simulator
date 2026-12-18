@@ -15,7 +15,7 @@ import {curbView} from './curb-view.js'
 import {sense} from './sensors.js'
 import {dashboard} from './dashboard.js'
 import {buildStreet,baseArtJobs,districtArtJobs} from './scene.js'
-import {streetLoader,afterPaint,waitForStreet} from './loading.js'
+import {streetLoader,afterPaint,presentStreet} from './loading.js'
 import {makeCar} from './cabin.js'
 import {makeSound} from './audio.js'
 import {asset} from './asset.js'
@@ -204,6 +204,7 @@ function announceArrival(pos){
   caption('“You have arrived.”',2.55)
 }
 function help(){
+  if(!isReady)return
   if(phase==='help'){resume();return}
   if(!['title','drive','knock','walk'].includes(phase))return
   was=phase;$('#heading').textContent=was==='title'?'Controls':'Paused';$('#resume').textContent=was==='title'?'Back':'Resume';show('#home',was!=='title')
@@ -541,14 +542,12 @@ async function loadChapter(id,mode,demo=false){
   reset(mode,demo);resize()
   loading.step(4,'Rendering the first view…')
   await afterPaint()
-  // A resize clears the drawing buffer, even while the GPU is busy.
-  do{
-    shouldDraw=false
-    draw(true)
-    await waitForStreet(renderer.getContext())
-  }while(shouldDraw)
-  loading.end()
-  if(mode==='drive')await afterPaint()
+  await presentStreet(renderer.getContext(),{
+    render(){shouldDraw=false;draw(true)},
+    needsRedraw:()=>shouldDraw,
+    reveal:loading.end,
+    driving:mode==='drive'
+  })
   prev=performance.now()
   isReady=true
   if(mode==='drive'&&!demo)announceArrival(center(p))
