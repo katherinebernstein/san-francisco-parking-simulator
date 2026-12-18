@@ -45,6 +45,16 @@ export function turnGuide(district){
     chosen=option;path=bend(lane,chosen)
     return true
   }
+  function signal(p,dir,assist){
+    // A late blinker must not contradict the committed turn or silently
+    // choose a route one junction later. Manual and parking signals toggle.
+    if(assist&&p.gear===1&&!p.parking){
+      if(locked)return false
+      if(select(dir)){setSignal(p,dir);return true}
+    }
+    setSignal(p,p.signal===dir?0:dir)
+    return true
+  }
   function update(p,input,assist,dt=1/60){
     // Read the driver's hands before a turn or lane guide writes to input.
     if(assist)parkingSteering(district,p,input,dt)
@@ -84,7 +94,9 @@ export function turnGuide(district){
     }
     // A driver can take over even in the last few metres of a guided turn.
     if(input.steer||input.driverSteering&&p.steer!==0){
-      if(!locked)clear()
+      // Yield the wheel without losing the selected exit on a small trim.
+      // Straight ahead has no blinker from which to restore the choice.
+      if(!locked&&(Math.abs(p.steer)>.28||travelLane(district,p)?.lane!==lane))clear()
       return
     }
     if(!locked){
@@ -120,7 +132,7 @@ export function turnGuide(district){
     }
     return Infinity
   }
-  return {clear,update,select,cruiseLimit,get lane(){return lane},get choice(){return chosen},get locked(){return locked}}
+  return {clear,update,select,signal,cruiseLimit,get lane(){return lane},get choice(){return chosen},get locked(){return locked}}
 }
 
 // Only capture a travel lane. Deliberate moves at the curb, reversing,

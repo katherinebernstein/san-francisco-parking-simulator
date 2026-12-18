@@ -292,3 +292,36 @@ test('a driver can pull in, straighten and park legally while assist stays on',(
   assert.ok(p.parking)
   assert.equal(road.verdict(p).title,'Parked.')
 })
+
+test('a late signal cannot contradict a guided turn or choose the following exit',()=>{
+  const road=district(),guide=turnGuide(road),p={...spawn(destination.startX),cruise:15}
+  for(let i=0;i<280;i++)assistedTick(p,guide,road)
+  assert.equal(guide.locked,true)
+  assert.equal(guide.choice.lane.block.name,'Stockton')
+  assert.equal(p.signal,1)
+  assert.equal(guide.signal(p,-1,true),false)
+  assert.equal(guide.signal(p,1,true),false)
+  assert.equal(p.signal,1)
+  while(guide.locked&&p.time<14)assistedTick(p,guide,road)
+  assert.equal(p.signal,0)
+  while(!guide.lane&&p.time<40)assistedTick(p,guide,road)
+  assert.equal(guide.choice.lane.block.name,'Green')
+  assert.equal(guide.choice.lane.dir,-1)
+  assert.equal(guide.signal(p,-1,true),true)
+  assert.equal(guide.choice.lane.dir,1)
+  assert.equal(p.signal,-1)
+  assert.equal(guide.signal(p,-1,false),true)
+  assert.equal(p.signal,0)
+})
+
+test('a brief steering correction keeps an explicitly selected straight exit',()=>{
+  const road=district(),guide=turnGuide(road),p={...spawn(destination.startX),cruise:15}
+  for(let i=0;i<135;i++)assistedTick(p,guide,road)
+  assert.equal(guide.select(0),true)
+  for(let i=135;i<540;i++){
+    assistedTick(p,guide,road,{steer:i>=180&&i<183?-1:0})
+    if(i===183)assert.equal(guide.choice.turn,0)
+  }
+  assert.equal(road.at(p).name,'Union')
+  assert.ok(p.x>460&&Math.abs(p.z-1.48)<.1)
+})

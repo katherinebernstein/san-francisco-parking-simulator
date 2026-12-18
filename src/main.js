@@ -369,8 +369,12 @@ function chooseRoute(dir){
   setSignal(p,dir);sigAt=p.time
 }
 function signal(dir){
-  if(!automatic&&assisted&&guide.select(dir))chooseRoute(dir)
-  else chooseRoute(p.signal===dir?0:dir)
+  if(automatic)return
+  if(guide.signal(p,dir,assisted))sigAt=p.time
+  else committedRoute()
+}
+function committedRoute(){
+  caption('Following '+guide.choice.lane.block.label+' through this intersection.',1.6)
 }
 function gaze(dt){
   let yaw=-.14,pitch=phase==='drive'?-.18:-.104,zoom=false
@@ -676,6 +680,10 @@ window.addEventListener('keydown',e=>{
   if(!mirrorKeys[e.code]&&!action.match(/^(ArrowUp|ArrowDown|Space|Key[WASDCQERF])$/))return
   e.preventDefault()
   if(automatic)return
+  if(e.code==='KeyC'&&assisted&&guide.locked&&p.gear===1&&!p.parking){
+    if(!e.repeat)committedRoute()
+    return
+  }
   if(e.code==='KeyS'&&p.cruise)cancelCruise()
   keys.add(e.code)
   if(e.code==='ArrowUp'){panel.closeLook();drag=null}
