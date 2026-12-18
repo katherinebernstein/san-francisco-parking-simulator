@@ -1,0 +1,19 @@
+{
+  "name": "san-francisco-parking-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "pages": "npm test && node tools/pages.mjs",
+    "portable": "npm run build && node tools/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}

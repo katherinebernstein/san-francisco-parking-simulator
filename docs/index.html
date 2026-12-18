@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#1b2428"/>
+  <meta name="description" content="Your friends got a table. Find a legal spot for 90 minutes in five San Francisco neighborhoods. A free 3D parking game for your browser."/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f97436'/%3E%3Cpath d='M9 27V5h9a7.5 7.5 0 0 1 0 15h-4v7zm5-12h4a2.5 2.5 0 0 0 0-5h-4z' fill='%23fff3d7' fill-rule='evenodd'/%3E%3C/svg%3E"/>
+  <title>San Francisco Parking Simulator</title>
+  <script type="module" crossorigin src="./assets/index-DrDPFEPJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CTzuh29I.css">
+</head>
+<body>
+<main>
+  <canvas id="street" aria-label="Driver's view on Union Street in San Francisco"></canvas>
+  <div id="vignette"></div>
+  <section id="start" hidden>
+    <div class="left">
+      <div class="eyebrow">FIVE ROUTES &nbsp; / &nbsp; ONE RESERVATION</div>
+      <h1>San Francisco <em>Parking Simulator</em></h1>
+      <p>Your friends got a table.<br>Find a legal spot nearby for 90 minutes.</p>
+      <div id="load">Loading streets…</div>
+      <div id="actions" hidden>
+        <button id="play" class="mainBtn">Drive <span>→</span></button>
+        <button id="demo">Watch a park</button>
+      </div>
+    </div>
+    <div class="menuBar">
+      <button data-controls>Controls</button>
+      <button class="assist">Driving assist <span>On</span> <kbd>H</kbd></button>
+      <button class="sound">Sound on</button>
+    </div>
+    <button id="radio" hidden aria-pressed="false" title="One More Block · Title music">
+      <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><small>Curbside FM</small><b>Play radio</b></span>
+    </button>
+  </section>
+  <aside id="chapter" hidden>
+    <div class="eyebrow"><span class="route">01</span> <span id="area"></span></div>
+    <strong id="chapterName"></strong>
+    <b id="restaurant"></b><br><span id="address"></span><span id="localTime"></span>
+  </aside>
+  <div id="mirrors" hidden>
+    <button data-mirror="left" aria-label="Left mirror" aria-keyshortcuts="ArrowLeft" title="Enlarge left mirror · ←"><span>←</span></button>
+    <button data-mirror="middle" aria-label="Rearview mirror" aria-keyshortcuts="V" title="Enlarge rearview mirror · Hold V or click"><span>V</span></button>
+    <button data-mirror="right" aria-label="Right mirror" aria-keyshortcuts="ArrowRight" title="Enlarge right mirror · →"><span>→</span></button>
+  </div>
+  <button id="pickNeighborhood" hidden title="Pick a neighborhood" aria-label="Pick a neighborhood" aria-haspopup="dialog" aria-controls="neighborhoods">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m2 6 6.5-3 7 3L22 3v15l-6.5 3-7-3L2 21ZM8.5 3v15m7-12v15"/>
+    </svg>
+    <span>Neighborhoods</span>
+  </button>
+  <div id="tools" hidden>
+    <button id="driveAssist" class="assist" aria-describedby="assistStatus" hidden>
+      Driving assist <span>On</span> <kbd>H</kbd>
+      <small id="assistStatus" role="status">Lane &amp; turn guidance</small>
+    </button>
+    <button id="pause" aria-label="Pause and show controls" title="Pause · Esc"><i>Ⅱ</i> Controls</button>
+  </div>
+  <aside id="curbMonitor" hidden>
+    <div id="destinationInfo"><span></span><strong id="walkDistance"></strong></div>
+    <div id="curbScreen"><canvas id="curbViewMap" width="360" height="432" aria-label="Parking camera. Dashed lines mark your bumpers. Amber marks driveway cuts and ramps." hidden></canvas></div>
+    <button id="toggleMap" aria-expanded="true" aria-controls="curbViewMap" aria-keyshortcuts="M" title="Show or hide the overhead parking view · M">Curb view <kbd>M</kbd></button>
+  </aside>
+  <div id="driveInfo">
+  <div id="cruise" hidden>
+    <small id="cruiseLabel">Cruise · Off</small>
+    <div>
+      <button data-speed="5" aria-keyshortcuts="1" aria-label="Cruise at 5 mph" title="Cruise at 5 mph · 1">5 <kbd>1</kbd></button>
+      <button data-speed="10" aria-keyshortcuts="2" aria-label="Cruise at 10 mph" title="Cruise at 10 mph · 2">10 <kbd>2</kbd></button>
+      <button data-speed="15" aria-keyshortcuts="3" aria-label="Cruise at 15 mph" title="Cruise at 15 mph · 3">15 <kbd>3</kbd></button>
+    </div>
+    <span id="cruiseTip">Choose a speed (mph)</span>
+  </div>
+  <div id="sensors" hidden>
+    <svg viewBox="0 0 72 92" aria-hidden="true" fill="none" stroke-linecap="round">
+      <g stroke="#485052" stroke-width="3.4">
+        <path data-zone="front" d="M26 6Q36 3 46 6"/>
+        <path data-zone="front left" d="M10 22Q11 12 20 8"/>
+        <path data-zone="front right" d="M52 8Q61 12 62 22"/>
+        <path data-zone="left" d="M9 30V62"/>
+        <path data-zone="right" d="M63 30V62"/>
+        <path data-zone="rear left" d="M10 70Q11 80 20 84"/>
+        <path data-zone="rear right" d="M52 84Q61 80 62 70"/>
+        <path data-zone="rear" d="M26 86Q36 89 46 86"/>
+      </g>
+      <rect x="20" y="13" width="32" height="66" rx="10" fill="#bcc5c7" stroke="#f6f4ea" stroke-width="1.5"/>
+      <path fill="#344044" d="M24 30Q36 26 48 30L45 39H27ZM24 35L27 43V58L24 63ZM48 35L45 43V58L48 63ZM27 61H45L48 67Q36 71 24 67Z"/>
+      <path stroke="#fffbe3" stroke-width="3" d="M24 20L29 17M43 17L48 20"/>
+      <path stroke="#d9553e" stroke-width="3" d="M24 73L29 75M43 75L48 73"/>
+    </svg>
+    <div><small id="zone">Sensors</small><strong id="gap">Clear</strong><span id="other"></span></div>
+  </div>
+  </div>
+  <div id="turns" aria-label="Intersection directions" hidden><small></small><div></div></div>
+  <div id="tip" role="tooltip" hidden></div>
+  <aside id="firstDrive" hidden aria-live="polite">
+    <span>Driving assist is on</span>
+    <b>Hold Gas or <kbd>W</kbd> to go. Release to stop.</b>
+    The car steers for you. Signal <kbd>Q</kbd> or <kbd>E</kbd> to choose a turn. You steer to park.
+    <button aria-label="Dismiss driving tip">×</button>
+  </aside>
+  <div id="deck" hidden>
+    <div class="cluster" id="signals">
+      <small>Signal</small>
+      <div><button id="signalL" title="Signal left · Q" aria-label="Signal left">⬅</button><button id="signalR" title="Signal right · E" aria-label="Signal right">➡</button></div>
+    </div>
+    <div class="cluster" id="steering">
+      <small id="steerStatus">Steer · Straight</small>
+      <div>
+        <button id="turnL" title="Steer left · A" aria-label="Steer left">‹</button>
+        <button id="wheel" title="Drag to steer or click to straighten · C" aria-label="Straighten wheels">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7"><circle cx="16" cy="16" r="13"/><path d="M3 14Q16 10 29 14M4 16Q15 17 15 29M28 16Q17 17 17 29"/><circle cx="16" cy="16" r="2"/><path d="M13 3H19" stroke="#ffc269"/></svg>
+        </button>
+        <button id="turnR" title="Steer right · D" aria-label="Steer right">›</button>
+      </div>
+    </div>
+    <div class="cluster" id="pedals">
+      <small id="hold">Brake hold</small>
+      <div><button id="brake" title="Stop and hold · S">Brake</button><button id="gas" title="Hold to accelerate, drag sideways to steer · W">Gas</button></div>
+    </div>
+    <div class="cluster" id="gears">
+      <small id="shiftKeys">Shift</small>
+      <div><button id="drive" title="Switch gears at a stop · S + R" aria-label="Drive gear">D<span>rive</span></button><button id="reverse" title="Switch gears at a stop · S + R" aria-label="Reverse gear">R<span>everse</span></button></div>
+    </div>
+    <div class="cluster" id="views">
+      <small>Look</small>
+      <div><button id="dash" title="Zoom in on the dashboard · ↓">Dash</button><button id="sign" title="Read a nearby parking sign · F">Sign</button></div>
+    </div>
+    <div class="cluster" id="parking">
+      <small id="stopHint">Stopped</small>
+      <div><button id="exit" title="Step outside and check the car · X">Get out</button><button class="commit" title="Finish at a stop · Hold S + Space">Park</button></div>
+    </div>
+  </div>
+  <div id="walk" hidden>
+    <div class="cluster"><small>Check position · Drag to look around</small><div>
+      <button id="frontView">Front</button><button id="curbView">Curb</button><button id="rearView">Rear</button>
+    </div></div>
+    <div class="cluster"><small id="clearance"></small><div>
+      <button id="enter">Get back in</button><button class="commit" title="Finish parking · Hold S + Space">Park</button>
+    </div></div>
+  </div>
+  <button id="lookLeft" hidden>← &nbsp; Look left</button>
+  <section id="help" aria-labelledby="heading" hidden>
+    <div class="card">
+      <article id="neighborPost" aria-label="Neighborhood post" hidden>
+        <header class="byline">
+          <img id="neighborAvatar" alt="" width="46" height="46">
+          <div>
+            <strong>Barbara W.</strong>
+            <small><span id="postArea">Russian Hill</span> · <span id="postAge">Just now</span></small>
+          </div>
+          <span class="network">NeighborNet</span>
+        </header>
+        <h3>Does anyone recognize this vehicle?</h3>
+        <p id="postText"></p>
+        <div class="evidence">
+          <canvas id="streetPhoto" width="840" height="500" aria-label="A neighbor’s photo of your car on Union Street"></canvas>
+          <svg viewBox="0 0 420 250" aria-hidden="true" fill="none" stroke="#ff3a26" stroke-width="4" stroke-linecap="round">
+            <path d="M289 49C230 15 92 29 68 102C44 179 130 222 208 219C298 216 367 185 355 117C347 67 291 29 203 34C155 37 118 49 97 70"/>
+          </svg>
+        </div>
+        <div class="postStats">
+          <button id="react" aria-label="Like this post" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M12 21C10 19 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8Q22 13 12 21Z"/>
+            </svg>
+            <span id="likes">14</span>
+          </button>
+          <button id="comments" aria-expanded="false" aria-controls="moreReplies">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3C6 3 2 7 2 12C2 15 3 17 5 18L4 22L10 20C17 21 22 17 22 12C22 7 18 3 12 3Z"/>
+            </svg>
+            <span><span id="commentCount">38</span> comments</span>
+            <svg class="chevron" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+        <div class="discussion" aria-label="Top comments" role="region">
+          <div class="threadLabel" hidden>Top comments</div>
+          <div class="reply"><span aria-hidden="true">GP</span><div><b>G. Patterson</b>Can you ask if they’re leaving?</div></div>
+          <div id="moreReplies" hidden>
+            <div class="reply"><span aria-hidden="true">JM</span><div><b>Janet M.</b>How long have they been there?</div></div>
+            <div class="reply"><span aria-hidden="true">BW</span><div><b>Barbara W. <em>Author</em></b>Since I posted this.</div></div>
+            <div class="reply"><span aria-hidden="true">DL</span><div><b>Dave L.</b>That used to be two spots.</div></div>
+            <div class="reply"><span aria-hidden="true">RN</span><div><b>Ray N.</b>G. Patterson, are you STILL moving?</div></div>
+            <div class="reply"><span aria-hidden="true">SF</span><div><b>Sandy F.</b>Unrelated but did anyone else hear that boom near Filbert?</div></div>
+          </div>
+          <div class="typing"><span aria-hidden="true"><i></i><i></i><i></i></span><span id="typingCount">6</span> neighbors are typing</div>
+        </div>
+      </article>
+      <header class="shelter">
+        <div class="stop">
+          <svg aria-hidden="true" viewBox="0 0 34 38" width="32" height="36" fill="currentColor">
+            <path stroke="currentColor" stroke-width="2" d="M12 9 5 1m17 8-7-8"/>
+            <path fill-rule="evenodd" d="M3 13Q3 7 17 7T31 13V31Q31 34 28 34V36A2 2 0 0 1 26 38H24A2 2 0 0 1 22 36V34H12V36A2 2 0 0 1 10 38H8A2 2 0 0 1 6 36V34Q3 34 3 31ZM10 10V12H24V10ZM6 14V24H16V14ZM18 14V24H28V14ZM7 29a2 2 0 1 0 4 0 2 2 0 1 0-4 0M23 29a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/>
+          </svg>
+          <b>Muni</b>
+          <span>Union St &amp; Mason St</span>
+          <small>Stop ID<strong>16774</strong></small>
+        </div>
+        <div class="arrivalBoard">
+          <svg role="img" aria-label="45 Union/Stockton, 1 minute" viewBox="0 0 464 52" preserveAspectRatio="none">
+            <defs>
+              <pattern id="diodes" width="3" height="3" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1.34" fill="white"/>
+              </pattern>
+              <mask id="led"><rect width="100%" height="100%" fill="url(#diodes)"/></mask>
+            </defs>
+            <rect width="100%" height="100%" fill="#292820" mask="url(#led)"/>
+            <g class="prediction">
+              <text x="12" y="37" mask="url(#led)" textLength="438" lengthAdjust="spacingAndGlyphs">45 UNION/STOCKTON  1 MIN</text>
+            </g>
+          </svg>
+        </div>
+        <div class="riderNote">
+          <span>It’s been “1 min” for <span id="riderMinutes">12</span> minutes.</span>
+          <svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 22Q20 22 22 3M14 11 22 2 27 13"/>
+          </svg>
+        </div>
+      </header>
+      <div class="guide">
+        <div class="guideTitle">
+          <h2 id="heading">Controls</h2>
+          <button class="assist">Driving assist <span>On</span> <kbd>H</kbd></button>
+        </div>
+        <p id="handling"></p>
+        <div class="keys">
+          <b>Show or hide curb view</b><kbd>M</kbd>
+          <b id="cruiseHelp">Cruise at 5 / 10 / 15 mph</b><kbd id="cruiseKeys">1 / 2 / 3</kbd>
+          <b>Gas / brake</b><kbd>W / S</kbd>
+          <b>Steer left / straighten / right</b><kbd>A / C / D</kbd>
+          <b>Signal or turn left / right</b><kbd>Q / E</kbd>
+          <b>Shift D ↔ R at a stop</b><kbd id="shiftHelp">R</kbd>
+          <b>Look around</b><kbd>Drag mouse</kbd>
+          <b>Left / rearview / right mirror</b><kbd>Hold ← V →</kbd>
+          <b>Road ahead / dashboard</b><kbd>↑ / ↓</kbd>
+          <b>GPS north up / heading up</b><kbd>N</kbd>
+          <b>Click a sign or read at a crawl</b><kbd>Hold F</kbd>
+          <b>Get out / back in at a stop</b><kbd>X</kbd>
+          <b>Outside · Front / curb / rear</b><kbd>1 / 2 / 3</kbd>
+          <b>Park at a stop</b><kbd id="parkHelp">Hold Space</kbd>
+          <b>Restart / pause</b><kbd>T / Esc</kbd>
+        </div>
+        <p class="hint">Click a mirror to enlarge it. In Curb view, dashes mark your bumpers. Amber marks driveways and ramps.</p>
+        <p class="hint">Keep both curbside tires within 18 inches of the curb. Turn your wheels toward it downhill and away uphill. Check signs for your 90-minute stay.</p>
+        <small id="photoCredit" hidden><a href="https://commons.wikimedia.org/wiki/File:Harding_Theater_-_Emporium,_June_2022_-1.jpg" target="_blank" rel="noopener">Harding Theater reference</a> by HaeB · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
+      </div>
+      <div class="links"><button class="mainBtn" id="resume">Back</button><button id="pauseSwitch">Controls</button><button id="home">Title screen</button><button class="sound">Sound on</button></div>
+    </div>
+  </section>
+  <button class="caption" id="signTime" hidden title="Back to road"><span></span> <b>Close ×</b></button>
+  <div class="caption" id="caption" role="status" hidden></div>
+  <section id="finish" hidden>
+    <div class="ending">
+      <div id="paper"></div>
+      <div id="tourStatus" hidden>
+        <span id="tourStops" aria-hidden="true"></span>
+        <span id="tourCount"></span>
+      </div>
+      <div class="links">
+        <button id="nextChapter" class="mainBtn">Next chapter →</button>
+        <button id="retry">Retry</button>
+        <button id="return">Title screen</button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="neighborhoods" aria-labelledby="tourHeading" aria-describedby="tourCaption">
+  <div class="postcards">
+    <header>
+      <div class="tourKicker">5 of 5 explored / Officially a local</div>
+      <h2 id="tourHeading">You can just call it <em>the City</em> now.</h2>
+      <p id="tourCaption">Pick a neighborhood to park in again. <small>(or maybe just take Muni next time)</small></p>
+    </header>
+    <div id="routes"></div>
+    <button id="closeTour">← &nbsp; Back</button>
+    <div id="tourLoading" role="status" hidden>Loading streets…</div>
+  </div>
+</dialog>
+</body>
+</html>

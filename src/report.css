@@ -1,0 +1,100 @@
+/* Each ending is an object from the evening. Keep the game buttons off the paper. */
+#finish{overflow:auto;align-items:safe center;padding:22px clamp(14px,5vw,95px);background:linear-gradient(90deg,#0d151ab0,transparent 80%);touch-action:pan-y}
+.ending{width:min(382px,100%);color:#22221f;padding:6px 3px 0}
+#paper{
+  --pad:24px;--stock:#faf9ed;--ink:#242421;--accent:#b33824;
+  position:relative;padding:22px var(--pad);color:var(--ink);
+  background:linear-gradient(102deg,#ffffff17 18%,#6147280a 74%,transparent),repeating-linear-gradient(0deg,#59462204 0 1px,transparent 1px 3px),var(--stock);
+  box-shadow:0 2px 2px #100a0352,0 9px 29px #120e0861;
+  font:500 13px/1.4 'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  transform:rotate(-1.2deg);isolation:isolate
+}
+#paper .kicker,.copy,.rule,.meta,.stub,.tagHead,.tear,#paper header span,#mealTime{text-transform:uppercase}
+#paper header,.meta,.stub,.tagHead,.tear,.item,.agency{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#paper header{margin:13px 0 15px;gap:10px}
+#paper h2{font:900 30px/.98 'Arial Narrow',Helvetica,sans-serif;letter-spacing:-.055em;margin:0;text-transform:uppercase}
+#paper header span{font-size:12px;font-weight:700;letter-spacing:.02em;text-align:right}
+#paper .meta{font-size:12px;line-height:1.55;letter-spacing:-.025em}
+#paper .rule{background:var(--ink);color:var(--stock);font:bold 12px/1.2 Arial;letter-spacing:.105em;padding:5px 6px;text-align:center;margin:13px 0 8px}
+#paper #detail{margin:10px 0 12px;padding:0;font-size:13px;font-weight:600}
+#paper ol{list-style:none;counter-reset:reason}
+#paper li{display:block;position:relative;padding-left:25px;text-wrap:balance;margin:4px 0;line-height:1.32;counter-increment:reason}
+#paper li::before{position:absolute;left:0;top:2px;content:counter(reason,decimal-leading-zero);font-size:11px;font-weight:bold;opacity:.75}
+#paper #dinner{border-top:1px dashed;margin-top:12px;padding-top:11px}
+#paper #mealTime{font-size:11px;letter-spacing:.035em}
+#paper #meal{font:500 16px/1.32 Georgia,serif;letter-spacing:-.012em;margin:5px 0 0}
+.copy,.kicker{text-align:center;font-size:10px;letter-spacing:.08em;font-weight:700}
+.ending .links{margin-top:23px;justify-content:center;gap:9px}
+.ending .links button{padding:12px 14px;font-size:15px}
+.ending .links .mainBtn{min-width:0;padding-inline:18px}
+.ending .links button:disabled{cursor:wait}
+.ending .links button:not(.mainBtn){color:white;text-shadow:0 1px 6px #000;background:#111a20a8;border-radius:50px}
+.ending .links button:not(.mainBtn):hover{background:#10181f}
+
+/* Citation and the corner of the return envelope */
+#finish[data-kind=citation] .ending{position:relative;isolation:isolate}
+#finish[data-kind=citation] .ending::before{content:'';position:absolute;inset:14px -4px 76px 5px;background:linear-gradient(30deg,#e3c590 40%,#b6925b 40.25%,#ecd4ae 40.6%);transform:rotate(3deg);box-shadow:0 8px 22px #21100955}
+.agency{gap:9px;justify-content:center;color:#222321}
+.agency svg{width:24%;height:auto}
+.agency>div{font:bold 21px/.98 Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.045em}
+.agency small{display:block;font-size:10.5px;letter-spacing:.016em;margin-top:4px}
+[data-kind=citation] #paper{border-top:5px double #1d211e;border-bottom:2px dashed #a09884}
+[data-kind=citation] #paper .subrule{background:none;color:inherit;border-block:1.5px solid;text-align:left;padding-left:0;font-size:10.5px}
+[data-kind=citation] #paper h2{color:#a33322}
+.stub{margin:15px 0 9px;border-top:1px dashed;padding-top:12px}
+.bars{height:26px;width:56%;background:repeating-linear-gradient(90deg,#202220 0 2px,transparent 2px 5px,#202220 5px 6px,transparent 6px 8px,#202220 8px 12px,transparent 12px 14px,#202220 14px 15px,transparent 15px 19px,#202220 19px 22px,transparent 22px 23px,#202220 23px 25px,transparent 25px 28px)}
+
+/* Impound lot claim tag */
+[data-kind=impound] #paper{--stock:#f3c66e;--ink:#2c2319;transform:rotate(1.35deg);padding-bottom:0;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px)}
+.tagHead{font:900 14px/1.05 Helvetica,Arial,sans-serif;letter-spacing:-.02em;padding-bottom:13px;border-bottom:2px solid}
+.tagHead b,.tear span{font:bold 15px/1.1 'Courier New',monospace;letter-spacing:-.06em}
+.tagHead i{height:28px;width:28px;flex-shrink:0;box-sizing:border-box;background:#403328;border:7px solid #c49347;border-radius:50%;box-shadow:inset 0 1px 4px #110904,0 0 0 1px #a57331}
+[data-kind=impound] #paper h2,[data-kind=receipt] #paper h2{transform:rotate(-4deg);color:#973825;border:3px double;padding:3px 8px;border-radius:4px;letter-spacing:.04em;font-size:26px}
+.tear{margin:16px calc(0px - var(--pad)) 0;border-top:2px dashed;padding:14px var(--pad) 19px;background:repeating-linear-gradient(120deg,#342719 0 8px,transparent 8px 16px) bottom / 100% 7px no-repeat}
+.tear b{font:900 14px Arial;letter-spacing:.06em}
+.tear span{font-size:19px}
+
+/* Dinner check */
+[data-kind=receipt] #paper{--stock:#fffdf5;--ink:#282826;transform:rotate(-.9deg);padding-block:16px 12px}
+[data-kind=receipt] #paper::after,[data-kind=receipt] #paper::before{content:'';position:absolute;inset:auto 0 -5px;height:6px;background:linear-gradient(135deg,var(--stock) 50%,transparent 51%) 0 0/10px 6px,linear-gradient(-135deg,var(--stock) 50%,transparent 51%) 0 0/10px 6px}
+[data-kind=receipt] #paper::before{top:-5px;transform:rotate(180deg)}
+.checks{height:12px;background:repeating-conic-gradient(#ad4134 0 25%,transparent 0 50%) 0 0/12px 12px}
+.ristorante,.thanks{text-align:center;font:italic bold 36px/1.2 Georgia,serif;letter-spacing:-.064em;margin:8px auto 2px;color:#943127}
+[data-kind=receipt] #paper h2{font-size:19px;color:#2b644f}
+[data-kind=receipt] #paper header{padding-bottom:11px;border-bottom:1px dashed;margin:10px 0}
+.item i{flex:1;border-bottom:2px dotted #52473869;margin-top:6px}
+.item{line-height:1.65}
+.total{border-top:3px double;padding-top:5px;font-size:18px;text-transform:uppercase;font-weight:900}
+#bonus{color:#2b644f;font-size:12px;margin-top:9px}
+.thanks{font-size:21px;letter-spacing:-.035em}
+
+/* Collision report, driver's carbon copy */
+[data-kind=incident] #paper{--stock:#d3e4ee;--ink:#193a55;padding-top:31px;background-image:repeating-linear-gradient(0deg,#29537413 0 1px,transparent 1px 21px)}
+.clip{position:absolute;top:-11px;left:34%;width:32%;height:25px;border:1px solid #586371;border-radius:5px;background:linear-gradient(#818886,#edf1ef 24%,#919699 78%,#d0d6d6);box-shadow:0 2px 3px #1f314f60}
+[data-kind=incident] .copy{border-top:1px solid;margin-top:14px;padding-top:10px}
+@media(max-height:650px),(max-width:410px){
+  #finish{padding-block:9px}
+  #paper .copy{font-size:9px}
+  #paper{--pad:17px;padding-top:14px;padding-bottom:12px}
+  #paper header{margin:8px 0 11px}
+  #paper h2{font-size:25px}
+  #paper .rule{margin:8px 0 5px;padding-block:4px}
+  #paper #detail{font-size:12px;margin:8px 0}
+  #paper #meal{font-size:15px}
+  #paper .meta,#paper header span{font-size:11px}
+  #paper #dinner,.stub{margin-top:9px;padding-top:8px}
+  .ending .links{margin-top:18px;gap:6px}
+  .ending .links button,.ending .links .mainBtn{font-size:clamp(13px,3.8vw,14px);padding:12px clamp(9px,3vw,14px)}
+  .ristorante{font-size:30px}
+  .agency>div{font-size:18px}
+  .agency small{font-size:9px}
+  .tagHead b,.tear span{font-size:13px}
+}
+#paper #meal{text-wrap:pretty}
+
+@media(max-height:550px){
+  .ending{padding-top:0}
+  #paper li{margin:2px 0}
+  #paper #meal{font-size:14px}
+  .ending .links{margin-top:13px}
+}

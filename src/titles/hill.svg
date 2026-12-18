@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 456">
+<title>San Francisco Parking Simulator</title>
+<defs>
+  <!-- A wagon on the grade, drawn at the same angle as the street. -->
+  <g id="wagon" fill="#ffe9bc" stroke="#13242b" stroke-width="4">
+    <path d="M6 63V36L16 30 21 14Q23 9 30 9L118 8Q131 8 141 15L169 35 200 42 209 54V65H5Z"/>
+    <path d="M39 7V2H108V7" fill="none" stroke="#ffe9bc" stroke-width="3"/>
+    <path fill="#182731" stroke="none" d="M25 15H61V33H20ZM67 15H102V33H67ZM109 15H119Q127 15 134 20L153 34H109Z"/>
+    <path stroke-width="2.5" fill="none" d="M106 36V58M64 36V58M51 41H60M92 41H101M59 58H151"/>
+    <path d="M5 43H14V52H5Z" stroke="none" fill="#cd4627"/>
+    <path d="M191 45H202L207 53H194Z" stroke="none" fill="#13242b"/>
+    <g fill="#12252f">
+      <circle cx="40" cy="63" r="15"/><circle cx="169" cy="63" r="15"/>
+      <path d="M181 66H210M1 66H22"/>
+    </g>
+    <g fill="#ffe9bc"><circle cx="40" cy="63" r="9"/><circle cx="169" cy="63" r="9"/></g>
+  </g>
+  <!-- Tight, square-cut lettering with rounded counters. -->
+  <path id="hillParking" fill-rule="evenodd" d="
+    M4 0H68Q116 0 116 46V82Q116 128 71 128H51V201H4Z M51 37V91H59Q70 91 70 77V51Q70 37 59 37Z
+    M143 0H212L239 201H188L185 164H164L161 201H113Z M175 37L167 125H182Z
+    M247 0H315Q360 0 360 47V68Q360 96 337 101Q360 106 360 135V179Q360 195 364 201H315Q312 198 312 181V132Q312 119 302 119H294V201H247Z M294 36V84H302Q313 84 313 71V49Q313 36 302 36Z
+    M373 0H420V75L447 0H496L459 94L497 201H446L420 119V201H373Z
+    M505 0H553V201H505Z
+    M568 0H619L651 108L647 0H691V201H642L609 89L613 201H568Z
+    M822 74H775V48Q775 34 764 34Q753 34 753 48V153Q753 167 764 167Q776 167 776 151V125H763V89H823V201H794L789 184Q779 205 750 205Q705 205 705 153V53Q705 -4 764 -4Q822 -4 822 50Z"/>
+  <g id="word">
+    <text x="4" y="76" font-size="82" letter-spacing="2" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="950" textLength="818" lengthAdjust="spacingAndGlyphs">SAN FRANCISCO</text>
+    <use href="#hillParking" y="105"/>
+    <text x="5" y="399" font-size="90" letter-spacing="6" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="950" textLength="555" lengthAdjust="spacingAndGlyphs">SIMULATOR</text>
+  </g>
+</defs>
+<g transform="translate(4 40) skewY(-2.6)">
+  <g stroke-linejoin="round" stroke-width="7">
+    <use href="#word" x="13" y="15" fill="#101d23" stroke="#101d23"/>
+    <use href="#word" x="10" y="11" fill="#b3321c" stroke="#b3321c"/>
+    <use href="#word" x="7" y="7" fill="#e95822" stroke="#e95822"/>
+    <use href="#word" x="3" y="3" fill="#fdad39" stroke="#fdad39"/>
+  </g>
+  <use href="#word" fill="#fff1ce"/>
+  <g transform="translate(568 334)">
+    <path d="M0 65H76L263 1M0 81H76L263 17M0 97H76L263 33" fill="none" stroke="#132128" stroke-width="18"/>
+    <path d="M0 65H76L263 1" fill="none" stroke="#ffb63e" stroke-width="13"/>
+    <path d="M0 81H76L263 17" fill="none" stroke="#f16626" stroke-width="13"/>
+    <path d="M0 97H76L263 33" fill="none" stroke="#b83223" stroke-width="13"/>
+    <use href="#wagon" transform="translate(77 16) rotate(-19) scale(.53)"/>
+  </g>
+</g>
+</svg>

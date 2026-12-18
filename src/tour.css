@@ -1,0 +1,160 @@
+#pickNeighborhood{
+  position:absolute;top:var(--edge);left:calc(2 * var(--edge) + var(--mirror));
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:#131619df;border:1px solid #ffffff50;border-radius:22px;
+  color:#fff;height:36px;padding:0 13px;font-size:13px
+}
+#pickNeighborhood svg{color:var(--amber)}
+#pickNeighborhood:hover{color:var(--amber);border-color:var(--amber)}
+main:has(#mirrors[hidden]) #pickNeighborhood{left:var(--edge);top:var(--edge)}
+@media(max-width:790px){
+  #pickNeighborhood{left:var(--edge);top:calc(var(--edge) + var(--mirror)/1.68 + 12px);width:40px;height:40px;padding:0}
+  #pickNeighborhood span{display:none}
+}
+@media(min-width:540px) and (max-width:790px) and (max-height:480px){
+  #pickNeighborhood{left:calc(2 * var(--edge) + var(--mirror));top:var(--edge)}
+}
+
+/* The paper is the parking outcome. The strip below tracks the tour. */
+#tourStatus {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:11px;
+  width:max-content;max-width:100%;margin:21px auto 0;padding:7px 13px;
+  background:#10181ee3;border:1px solid #fff1d936;border-radius:18px;
+  color:#fff6e7;font-size:13px;font-weight:550;letter-spacing:.005em
+}
+#tourStops {display:flex;gap:4px}
+#tourStops i {display:block;width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff7df96}
+#tourStops i.explored{background:#ffbc55;box-shadow:none}
+#tourStatus:not([hidden])+.links{margin-top:9px}
+#finish[data-kind=citation] .ending:has(#tourStatus:not([hidden]))::before{bottom:119px}
+@media(max-width:380px),(max-height:560px){
+  #tourStatus{margin-top:15px;gap:7px;padding:6px 10px;font-size:12px}
+  #tourStops{gap:3px}
+}
+@media(max-width:329px){#tourStops{display:none}}
+
+#neighborhoods {
+  background:transparent;border:0;margin:0;padding:0;max-width:none;max-height:none;
+  width:100%;height:100%;overflow:auto;overscroll-behavior:contain;
+  color:#fff6e2;touch-action:pan-y;outline:none
+}
+#neighborhoods::backdrop{
+  background:radial-gradient(ellipse at center,#121b23cc,#0b141bed 86%);
+  backdrop-filter:blur(12px) saturate(.72)
+}
+.postcards {
+  width:min(100%,1510px);min-height:100%;margin:auto;padding:clamp(28px,5.6vh,72px) 4.5%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(28px,6.2vh,72px);text-align:center
+}
+.tourKicker,.postcardChapter,.reservation>span{
+  text-transform:uppercase;font:700 12px/1.3 ui-monospace,"SFMono-Regular",Consolas,monospace;
+  letter-spacing:.115em
+}
+.tourKicker{display:flex;align-items:center;justify-content:center;gap:15px;color:#ffc16a}
+.tourKicker::before,.tourKicker::after{
+  content:"";height:6px;width:clamp(20px,4.3vw,64px);
+  background:linear-gradient(#ffc061 33%,#f97436 33% 66%,#c74928 66%)
+}
+.postcards h2{font:bold clamp(34px,4.7vw,77px)/1.05 Georgia,serif;letter-spacing:-.052em;margin:15px auto 0;text-wrap:balance}
+.postcards h2 em{font-weight:normal}
+.postcards header p{margin:13px auto 0;color:#f4efdfd9;font-size:clamp(15px,1.26vw,20px)}
+#tourCaption small{display:block;margin-top:3px;color:#f4efdfbf;font-size:.89em;font-style:italic}
+#routes{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.4vw,23px);width:100%}
+.postcard{
+  --angle:-2.3deg;--ink:#a83a21;
+  position:relative;flex:1 1 0;min-width:0;padding:clamp(6px,.6vw,10px);
+  color:#192a31;background:linear-gradient(112deg,#fffcf0,#f6efdc);
+  box-shadow:0 2px 1px #130e0561,0 11px 23px #07090c80;
+  border-radius:3px;text-align:left;white-space:normal;
+  transform:rotate(var(--angle));transition:transform .2s,box-shadow .2s,opacity .2s
+}
+.postcard:nth-child(2){--angle:1.65deg;--ink:#1a644f}
+.postcard:nth-child(3){--angle:-1deg;--ink:#405983}
+.postcard:nth-child(4){--angle:2.4deg;--ink:#954454}
+.postcard:nth-child(5){--angle:-1.6deg;--ink:#774e28}
+.postcard img {display:block;width:100%;height:auto;aspect-ratio:1.38;object-fit:cover}
+.postcardBody {display:block;padding:clamp(10px,1.25vw,18px) clamp(5px,.62vw,10px) 5px}
+.postcardChapter{display:block;color:var(--ink);font-size:clamp(10px,.87vw,14px);letter-spacing:.058em}
+.postcard strong{display:block;font:700 clamp(20px,1.86vw,31px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:8px 0 14px}
+.postcard strong em{font-weight:400}
+.reservation{display:flex;flex-direction:column;gap:4px;padding:11px 0 0;border-top:1px dashed #72634a69}
+.reservation b{font-size:clamp(13px,1.06vw,17px);letter-spacing:-.025em}
+.reservation>span{font-size:clamp(10px,.9vw,14px);letter-spacing:.03em;color:#5a5347}
+.postcardArrow{
+  position:absolute;bottom:clamp(13px,1.4vw,23px);right:clamp(11px,1.2vw,20px);
+  color:var(--ink);font-size:23px;line-height:1
+}
+.postcard:hover,.postcard:focus-visible,.postcard.chosen{
+  z-index:1;color:#192a31;transform:translateY(-8px) rotate(0);box-shadow:0 0 0 3px #ffb74c,0 16px 25px #0408078a
+}
+.postcard:focus-visible{outline-offset:5px}
+#neighborhoods[aria-busy=true] .postcard:not(.chosen){opacity:.55}
+#neighborhoods[aria-busy=true] .postcard{cursor:wait;pointer-events:none}
+#tourLoading,#closeTour{font-size:15px;line-height:20px;padding:11px 22px;border:1px solid #fffae256;border-radius:30px}
+#closeTour:hover{background:#ffffff10}
+@media(max-width:990px) and (min-height:780px){
+  .postcards{padding-inline:4%;gap:26px}
+  #routes{gap:20px 15px}
+  .postcard{flex:0 0 min(29%,212px)}
+  .postcard img{aspect-ratio:1.85}
+  .postcard strong{margin:6px 0 9px;font-size:clamp(19px,2.58vw,24px)}
+  .postcardBody{padding:10px 6px 4px}
+  .postcardArrow{bottom:12px;right:13px}
+  .reservation{padding-top:9px}
+}
+@media(max-width:629px), (min-height:780px) and (max-width:680px){
+  .postcards{padding:26px 5vw;gap:19px}
+  .postcards h2{font-size:clamp(29px,7vw,39px);margin-top:10px}
+  .tourKicker{font-size:10px;gap:10px;letter-spacing:.075em}
+  .postcards header p{font-size:14px;margin-top:9px}
+  #routes{gap:10px;width:min(100%,445px)}
+  .postcard{flex:1 1 100%;display:flex;align-items:center;padding:5px}
+  .postcard img{width:33%;height:85px;aspect-ratio:auto}
+  .postcardBody{padding:4px 3px 4px 12px}
+  .postcard strong{margin:3px 0 5px;font-size:19px}
+  .reservation{border:0;flex-direction:row;align-items:baseline;gap:6px;padding:0}
+  .reservation b{font-size:12px}
+  .reservation>span{font-size:10px}
+  .postcardArrow{top:40%;right:11px;font-size:19px}
+  .postcard,.postcard:hover,.postcard:focus-visible,.postcard.chosen{transform:none}
+}
+@media (max-width:350px){
+  .tourKicker{gap:6px;letter-spacing:.04em}
+  .tourKicker::before,.tourKicker::after{width:12px}
+  .postcardArrow{display:none}.postcardBody{padding-left:8px}.postcard img{width:29%}
+}
+@media(max-width:629px) and (max-height:775px){
+  .postcards{padding-block:8px;gap:9px}
+  .postcards header p{margin-top:6px;font-size:13px}
+  .postcards h2{font-size:26px}
+  #routes{gap:6px}
+  .postcard img{height:clamp(68px,10.7vh,82px)}
+  .postcardBody{padding-block:0}
+  .postcard strong{font-size:17px}
+  #closeTour{padding:7px 16px}
+}
+@media(min-width:630px) and (max-width:990px) and (max-height:779px){
+  .postcards{padding-inline:2.5vw}
+  #routes{gap:1.2vw}
+  .postcard{padding:.6vw}
+  .postcardBody{padding:1.4vw .55vw .7vw}
+  .postcardChapter{font-size:1.16vw;letter-spacing:.025em}
+  .postcard strong{font-size:2.05vw;margin:6px 0 9px}
+  .reservation{padding-top:7px}
+  .reservation b{font-size:1.52vw}
+  .reservation>span{font-size:1.24vw}
+  .postcardArrow{font-size:15px;right:1.2vw;bottom:1.25vw}
+}
+@media(min-width:630px) and (max-height:550px){
+  .postcards{padding-block:8px;gap:clamp(10px,3.2vh,18px)}
+  .postcards h2{font-size:min(5vw,8.5vh);margin-top:7px}
+  .tourKicker{font-size:10px}
+  .postcards header p{font-size:14px;margin-top:6px}
+  .postcard img{height:24vh}
+  .postcardBody{padding-block:7px 4px}
+  .postcard strong{font-size:min(2.05vw,4.4vh);margin:4px 0 8px}
+  .reservation{padding-top:6px;gap:2px}
+  #closeTour,#tourLoading{padding:7px 16px}
+}
+@media (prefers-reduced-motion:reduce){.postcard{transition:none}}

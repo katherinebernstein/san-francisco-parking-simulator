@@ -1,0 +1,70 @@
+#start[data-art]{
+  --mark:min(43vw,74vh,740px);
+  --offset:clamp(28px,6.2vw,144px);
+  padding:0 var(--offset) 4vh;
+  background:linear-gradient(90deg,#080e12a6,#0d121688 25%,#1517180a 70%),
+    linear-gradient(0deg,#090d12de,transparent 38%);
+}
+#start[data-art] .left{width:var(--mark);filter:none}
+#start[data-art] h1{font-size:1rem;line-height:0;margin:0}
+#start[data-art] h1 svg{width:100%;height:auto;overflow:visible}
+#start[data-art=plate] h1 svg{transform:rotate(-3deg);filter:drop-shadow(-2px 7px 4px #0006) drop-shadow(1px 14px 24px #0a0a0d6b)}
+#start[data-art] .eyebrow{margin-bottom:clamp(20px,4vh,46px);font-size:clamp(11px,1.02vw,16px);text-shadow:0 2px 6px #0009}
+#start[data-art] p{margin:clamp(22px,4.5vh,56px) 0 0;font-size:clamp(16px,1.39vw,24px);text-shadow:0 2px 6px #000b}
+#start[data-art] #actions,#start[data-art] #load{margin-top:clamp(10px,3.4vh,40px)}
+#start[data-art] .menuBar{left:calc(var(--offset) - 6px);bottom:2.8vh}
+#start[data-art] #play{font-weight:700;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+#start[data-art] #demo{display:flex;gap:.55em;align-items:center;text-shadow:0 1px 5px #0009}
+#start[data-art] #demo::before{content:'';border:.36em solid transparent;border-right:none;border-left:.56em solid;display:block}
+@media(max-width:940px) and (min-height:520px){
+  #start[data-art]{--mark:min(53vw,69vh)}
+}
+@media(max-aspect-ratio:1/1){
+  #start[data-art]{--mark:min(83vw,56vh);--offset:7vw}
+  #start[data-art] .menuBar{right:var(--offset);gap:0 12px;line-height:1.3;font-size:13px}
+}
+@media(max-width:540px){
+  #start[data-art]{--mark:min(85vw,57vh);--offset:7.5vw}
+  #start[data-art] p{font-size:clamp(14px,4vw,18px)}
+  #start[data-art] .menuBar{gap:0 6px;font-size:12px}
+  #start[data-art] #actions{gap:15px;font-size:15px}
+}
+@media(max-width:460px){
+  #start[data-art] #actions{flex-wrap:wrap;gap:6px 12px}
+  #start[data-art] #play{padding-inline:15px}
+}
+@media(max-height:580px){
+  #start[data-art]{padding-bottom:7vh;--mark:min(50vw,68vh)}
+  #start[data-art] .left{width:auto}
+  #start[data-art] h1{width:var(--mark)}
+  #start[data-art] .eyebrow{margin-bottom:16px;font-size:10px}
+  #start[data-art] p{font-size:14px;margin-top:17px;line-height:1.3}
+  #start[data-art] #actions,#start[data-art] #load{margin-top:10px;min-height:38px;gap:14px;font-size:14px}
+  #start[data-art] #play{min-width:108px;padding:11px 15px}
+  #start[data-art] .menuBar{bottom:1vh;font-size:12px}
+}
+@media(max-height:405px){
+  #start[data-art]{--mark:min(41vw,66vh)}
+  #start[data-art] .eyebrow{margin-bottom:14px}
+  #start[data-art] p{margin-top:14px}
+}
+#start[data-art=hill] h1 svg{filter:drop-shadow(2px 5px 6px #0b10199c)}
+#start[data-art=hill] #play{background:#ffb13e;border-radius:4px}
+#start[data-art=hill] #play:hover{background:#ffcd6f}
+
+#radio{position:absolute;right:var(--offset,5.3vw);bottom:2.8vh;display:flex;align-items:center;gap:11px;padding:8px 14px;border:1px solid #f2d1a344;background:#101617bd;border-radius:9px;line-height:1.25;text-align:left}
+#radio small{display:block;font:700 10px/1.25 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#ffca78}
+#radio b{font-size:14px;font-weight:550}
+#radio span:first-child{width:19px;height:20px;display:flex;align-items:center;gap:2px}
+#radio[aria-pressed=false] span:first-child::before{content:"";margin-left:5px;border-block:6px solid transparent;border-left:10px solid #ffca78}
+#radio[aria-pressed=true] i{background:#ffca78;width:3px;height:16px;border-radius:2px;animation:meter .6s ease-in-out infinite alternate}
+#radio i:nth-child(2){animation-delay:-.4s;animation-duration:.42s}
+#radio i:nth-child(3){animation-delay:-.26s}
+#radio i:nth-child(4){animation-delay:-.6s;animation-duration:.47s}
+@keyframes meter{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#radio[aria-pressed=true] i{animation:none}#radio i:nth-child(odd){height:9px}}
+@media(max-width:790px),(max-height:490px){
+  #radio{right:4vw;top:3.5vh;bottom:auto;padding:7px 10px;font-size:12px;gap:6px}
+  #radio small{display:none}#radio b{font-size:12px}
+}
+@media(max-width:540px) and (min-height:600px){#radio small{display:block}}

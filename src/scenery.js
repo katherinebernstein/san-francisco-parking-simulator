@@ -1,0 +1,261 @@
+import {cowStreet} from './cow-streets.js'
+import {missionStreet} from './mission-streets.js'
+import {chinatownStreet} from './chinatown-streets.js'
+import {sceneryBatch} from './scenery-mesh.js'
+import {finishes} from './scenery-finishes.js'
+import {building} from './scenery-fronts.js'
+import {frontages} from './divisadero.js'
+import {footprintRow,lotPlan,roofHeight} from './lot-plan.js'
+import {harding} from './harding.js'
+import {market} from './market.js'
+import {bakery} from './mill.js'
+import {boundaryPark,buildPark,furniture,lanterns} from './scenery-garden.js'
+import {sidewalkWidth as setbacks} from './network.js'
+
+const custom={2:missionStreet,4:cowStreet,5:chinatownStreet}
+const shopping={
+  1:['Grant','Stockton','Columbus','Union'],
+  2:['Mission','Valencia','24th','Castro'],
+  3:['Divisadero','Hayes','Fillmore','Gough'],
+  4:['Fillmore','Chestnut','Union','Lombard'],
+  5:['Waverly','Grant','Stockton','Washington','Clay','Sacramento']
+}
+
+function perpendicular(road,block,side,end) {
+  const joint=block.world(end?block.length:0)
+  const forward=block.vertical ? side<0 : side>0
+  return road.blocks.find(b=>{
+    if (b.vertical===block.vertical) return false
+    const q=b.local(joint)
+    return Math.abs(q.z)<.01 && Math.abs(q.x-(forward?0:b.length))<.01
+  })
+}
+
+// Vertical streets own both returns of a corner building. On short alleys
+// two returns may meet back to back, leaving no unusable sliver between.
+function depthOn(street) {
+  const width=street.hi-street.lo-2*setbacks
+  return width<25.4?width/2:9.49
+}
+function returnDepth(road,block,end,cross) {
+  if (!cross || cross.legacy) return 0
+  const d=road.destination
+  if (cross.index===d.block && d.side===(end?1:-1) &&
+      d.at-d.width/2<cross.lo+setbacks+.1 && cross.z===block.z) return 11
+  return depthOn(block)
+}
+
+function apron(p,block,side,start,end) {
+  for (let a=start;a<end;a+=2) {
+    const b=Math.min(end,a+2)
+    const x=-side*a,r=-side*b, y=block.y(a)+.144,h=block.y(b)+.144
+    p.face('ground',0xbcb2a4,[x,y,.124],[r,h,.124],[r,h,-10],[x,y,-10],[a/4,0,b/4,2.5])
+  }
+}
+
+function garageAt(zones,a,b,side) {
+  const mid=(a+b)/2
+  let widest=1.178, position=null
+  for(const zone of zones) {
+    if (zone.kind!=='driveway') continue
+    const left=Math.max(a,zone.x0), right=Math.min(b,zone.x1)
+    if(right-left>widest) {
+      widest=right-left
+      position=side*(mid-(left+right)/2)
+    }
+  }
+  return position
+}
+
+function neighborhood(id,name,x,z) {
+  const nearby=id===5 && (x>540 || ['Waverly','Grant','Stockton','Spofford'].includes(name))
+  const avenue=shopping[id].includes(name) && (id!==5 || nearby)
+  const painted=id===3 && name==='Steiner' && z<210
+  const source=['','edwardian','mission','hayes','cow','chinatown'][id]
+  const chance=painted?1:nearby?.91:id===5?0:id===2&&x<600?.41:id===3?.81:.72
+  return {avenue,painted,source,chance}
+}
+
+// Called once for each nearby side and re-created deterministically when
+// revisiting. Geometry is already in world space, ready for block culling.
+export function buildStreetscape(parent,road,block,side,art) {
+  const id=road.chapter.id
+  const mats=finishes(art,id)
+  const {world,finish}=sceneryBatch(parent,mats)
+  const {index,angle,vertical,lo,hi,length,name}=block
+  let state=13+id*45943+(index+1)*5879+(side+1)*2099
+  const random=()=>{ state=state*16807%2147483647; return state/2147483647 }
+  const {z,zones}=block.sides.find(s=>s.side===side)
+  const front=Math.abs(z)+setbacks
+  const origin=block.world(0,front*side)
+  const p=world.local(origin.x,0,origin.z,-angle+(side===1?Math.PI:0))
+  if(side===1) closedEnds(world,road,block,random,mats)
+  const park=boundaryPark(road,block,side)
+  if(park) {
+    if(park.name!=='Alamo Square')buildPark(p,road,block,side,park,random)
+    finish()
+    return
+  }
+  const district=neighborhood(id,name,block.x,block.z)
+  const surveyed=id===3 && name==='Divisadero'
+  const footprints=footprintRow(id,index,side)
+  const d=road.destination
+  const reserve=d.block===index && d.side===side?d:null
+  const left=perpendicular(road,block,side,false), right=perpendicular(road,block,side,true)
+  const start=lo+setbacks+(vertical?0:returnDepth(road,block,false,left))
+  const end=hi-setbacks-(vertical?0:returnDepth(road,block,true,right))
+  apron(p,block,side,lo+setbacks-.08,hi-setbacks+.08)
+
+  let previous=-1
+  function lots(startAt,endAt) {
+    const span=endAt-startAt
+    if (span<4.76) return
+    const plan=surveyed?frontages(block,side,startAt,endAt):
+      district.painted?null:lotPlan(footprints,startAt,endAt)
+    const count=plan?.length??Math.max(1,Math.round(span/(district.avenue?9.42:8.47)))
+    const average=span/count
+    let a=startAt
+    for(let i=0;i<count;i++) {
+      const b=plan?plan[i].b:i===count-1?endAt:startAt+average*(i+1)+(random()-.5)*1.084
+      const address=plan?.[i].address
+      const center=(a+b)/2, width=b-a-.026
+      const grade=x=>block.y(center-side*x)+.154
+      const cross=vertical?(a===start?left:b===end?right:null):null
+      const depth=cross?depthOn(cross):9.7+random()*3.3
+      const outside=a===start?side:-side
+      const set=cross||surveyed||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
+      const corner=cross&&!cross.legacy?{
+        side:outside,
+        grade:x=>{
+          const distance=front+depth/2+outside*x
+          return cross.y(side>0?cross.length-distance:distance)+.154
+        }
+      }:null
+      const seed=Math.floor(random()*100003)
+      const source=random()<district.chance && mats[district.source]?district.source:
+        random()<(id===4?.74:.48)?'marina':'edwardian'
+      let slot=district.painted?i%4:Math.floor(random()*4)
+      if (previous===slot) slot=(slot+1)%4
+      previous=slot
+      const driveway=garageAt(zones,a,b,side)
+      const shop=!district.painted && driveway==null &&
+        (surveyed?address!==undefined:random()<(district.avenue?.83:corner?.36:.061))
+      const lot=p.local(-side*center,0,-set)
+      if(address===616) harding(lot,width,grade)
+      else if(address===550) market(lot,width,grade)
+      else if(address===736) bakery(lot,width,grade)
+      else {
+        const millNeighbor=surveyed&&side===-1&&block.z===0&&(b===43.3||address===728)
+        const height=district.painted?undefined:roofHeight(footprints,a,b)
+        const ctx={block,side,a,b,center,width,depth,grade,corner,seed,id,source,slot,shop,driveway,address,height,millNeighbor,road}
+        if(!custom[id]?.(lot,ctx))building(lot,ctx)
+      }
+      a=b
+    }
+  }
+  if (reserve) {
+    lots(start,reserve.at-reserve.width/2)
+    lots(reserve.at+reserve.width/2,end)
+  } else lots(start,end)
+
+  const theater=surveyed && block.z===105 && side===-1
+  const mill=surveyed && block.z===0 && side===-1
+  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:reserve
+  furniture(p,block,side,random,id,clear,district.avenue)
+  if (id===5 && side===-1 && ['Waverly','Grant'].includes(name)) {
+    const along=world.local(block.x,0,block.z,-angle)
+    lanterns(along,block,random)
+  }
+  finish()
+}
+
+// A street may end against a continuous row on the cross street. Fill the
+// gap behind the detour barrier once, from the approaching street's chunk.
+// At park approaches the same landing meets a stone stair in the lawn.
+function closedEnds(world,road,block,random,mats) {
+  for(const lane of block.lanes) {
+    if (lane.continues || lane.parkCurb) continue
+    const {dir,to}=lane
+    const edge=block.vertical?road.zs:road.xs
+    if ((block.vertical?to.z:to.x)===(dir>0?edge.at(-1):edge[0])) continue
+    const index=dir>0?block.length:0
+    const y=block.y(index)
+    const {x,z}=block.world(index+dir*15.7,-.66)
+    const p=world.local(x,y,z,-block.angle-dir*Math.PI/2)
+    const park=road.chapter.parks?.find(k=>x>k.x0&&x<k.x1&&z>k.z0&&z<k.z1)
+    p.face('ground',0xb5ad9e,[-10.47,.147,3.21],[10.47,.147,3.21],[10.47,.147,-3.77],[-10.47,.147,-3.77],[0,0,6,2])
+    if (park) {
+      parkEntrance(p)
+      continue
+    }
+    const id=road.chapter.id
+    // Only the north portal lies inside this slice of the district.
+    if (id===5 && block.name==='Stockton' && dir===1 && block.toStreet==='Sacramento') {
+      tunnel(p)
+      continue
+    }
+    const hood=neighborhood(id,block.name,x,z)
+    for(const s of [-1,1]) {
+      const seed=Math.floor(random()*100003)
+      const source=mats[hood.source] && random()<hood.chance?hood.source:'edwardian'
+      building(p.local(s*5.214,0,0),{width:10.413,depth:6.86,grade:()=>.154,corner:null,
+        seed,id,source,slot:(block.index+(s>0?1:0))%4,shop:hood.avenue&&random()<.64,driveway:null})
+    }
+  }
+}
+
+function parkEntrance(p) {
+  const stone=0xaa9b86, trim=0xe0ccac, iron=0x25302e
+  for (const s of [-1,1]) {
+    p.box(stone,8.86,1.37,.69,s*6.129,.239,1.26)
+    p.box(trim,8.98,.121,.781,s*6.129,.936,1.26)
+    for (const x of [1.913,9.98]) {
+      p.box(stone,.559,1.77,.83,x*s,.472,1.26)
+      p.box(trim,.687,.15,.96,x*s,1.341,1.26)
+    }
+    p.rod(iron,[s*1.913,1.38,1.26],[s*1.913,3.02,1.26],.06)
+    p.rod(iron,[s*1.913,3,1.26],[s*1.913,3.13,1.26],.186)
+    p.globe(0xffe6b8,s*1.913,3.327,1.26,.225,.246,.225)
+    p.rod(iron,[s*1.422,1.12,2.11],[s*1.422,1.653,.201],.039)
+    for(let i=0;i<4;i++) p.rod(iron,[s*1.422,.109,2.11-i*.64],[s*1.422,1.12+i*.178,2.11-i*.64],.026)
+  }
+  for(let i=0;i<5;i++) {
+    p.box(stone,3.43,1.321,.44,0,-.37+i*.129,2.109-i*.409)
+    p.box(trim,3.47,.057,.448,0,.308+i*.129,2.117-i*.409)
+  }
+}
+
+function tunnel(p) {
+  const pier=0x958776, belt=0xc6b7a3
+  p.box(0x16171b,21,11.04,.47,0,5.338,-2.163)
+  p.panel('stone',0x312e2b,0,3.994,-1.917,13.81,8.13,[0,0,4,2],.14)
+  for (let i=-10;i<=10;i++) p.box(0x303337,.114,5.8,.158,i*.601,2.816,-1.459)
+  for (const y of [.245,1.11,1.391,2.71,3.25,4.43]) p.box(0x262725,12.416,.12,.19,0,y,-1.344)
+  for (const s of [-1,1]) {
+    p.box(pier,4.24,10.92,2.218,s*8.308,5.348,-.9)
+    const pillar=p.local(s*8.17,0,.29)
+    for (let j=0;j<12;j++) {
+      pillar.box(j%3===0?0xa8967f:0xb3a48e,1.811,.776,.492,0,.427+.791*j,0)
+    }
+    for (const y of [.42,1.154,8.663,9.417]) pillar.box(belt,2.089,.234,.791,0,y,0)
+    pillar.box(0x302e2b,.403,1.236,.294,0,5.2,.37)
+    pillar.globe(0xffd290,0,5.3,.618,.251,.481,.211)
+    for (let j=0;j<6;j++) p.box(belt,.76,.531,.72,s*6.398,.266+j*.55,.211)
+  }
+  const arch=(angle,radius,z)=>[Math.cos(angle)*6*radius,3.296+Math.sin(angle)*4.44*radius,z]
+  for (let i=0;i<27;i++) {
+    const a=Math.PI*i/27,b=Math.PI*(i+1)/27
+    const l=arch(a,1,0), r=arch(b,1,0)
+    p.face('stone',pier,l,r,[r[0],10.24,0],[l[0],10.24,0])
+    p.face('stone',0x63594f,l,r,arch(b,1,-1.93),arch(a,1,-1.93))
+    const v=i===13?1.21:1.147
+    p.face('stone',i%2===0?belt:0xb6a894,arch(a+.002,1,.562),arch(b-.002,1,.562),arch(b-.002,v,.562),arch(a+.002,v,.562))
+    p.face('stone',0x998d80,l,r,arch(b,1,.562),arch(a,1,.562))
+  }
+  p.box(pier,21,1.314,2.37,0,10.127,-.915)
+  p.box(belt,21.16,.335,2.8,0,10.672,-.811)
+  p.box(belt,21.16,.234,2.7,0,10.274,-.815)
+  p.box(0x403938,9.2,1,.24,0,9.308,.225)
+  p.panel('closure',0xffffff,0,9.308,.355,9.1,.92,[.005,.505,.995,.995])
+  p.panel('closure',0xffffff,0,2.314,-1.19,4.19,.541,[.005,.005,.995,.495])
+}

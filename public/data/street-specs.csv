@@ -1,0 +1,456 @@
+chapter,neighborhood,block_index,street,from_street,to_street,distance_m,grade_heading,mean_grade_pct,signed_peak_grade_pct,from_sfcd_m,to_sfcd_m,from_source,to_source,grade_source,centerline_direction,game_direction,closure_change,centerline_ids
+1,North Beach / Russian Hill,0,Union St,Taylor St,Mason St,147,East,-10.44,-15.95,47.116,31.774,LiDAR node,LiDAR node,Estimated from nodes and contour crossings,Two-way,Two-way,,12852000
+1,North Beach / Russian Hill,1,Filbert St,Taylor St,Mason St,147,East,-4.62,-5.29,29.134,22.338,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5507000
+1,North Beach / Russian Hill,2,Green St,Taylor St,Mason St,147,East,-13.78,-15.76,66.691,46.437,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6458000
+1,North Beach / Russian Hill,3,Taylor St,Filbert St,Union St,105,South,17.13,20.79,29.134,47.116,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12454000 12455000
+1,North Beach / Russian Hill,4,Taylor St,Union St,Green St,105,South,18.64,22.64,47.116,66.691,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12452000 12453000
+1,North Beach / Russian Hill,5,Mason St,Filbert St,Union St,105,South,8.99,10.91,22.338,31.774,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8827000 8828000
+1,North Beach / Russian Hill,6,Mason St,Union St,Green St,105,South,13.96,16.96,31.774,46.437,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8824000 8825000 8826000
+1,North Beach / Russian Hill,7,Union St,Mason St,Powell St,147,East,-6.95,-7.95,31.774,21.557,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12850000 12851000
+1,North Beach / Russian Hill,8,Union St,Powell St,Stockton St,147,East,-0.06,-0.07,21.557,21.466,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12848000 12849000
+1,North Beach / Russian Hill,9,Union St,Stockton St,Grant Ave,147,East,6.60,7.55,21.466,31.171,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12843000 12844000 12845000 12846000 12847000
+1,North Beach / Russian Hill,10,Green St,Mason St,Powell St,147,East,-13.43,-15.37,46.437,26.691,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6455000 6456000 6457000
+1,North Beach / Russian Hill,11,Green St,Powell St,Stockton St,147,East,-1.02,-1.16,26.691,25.195,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6454000
+1,North Beach / Russian Hill,12,Green St,Stockton St,Grant Ave,147,East,2.61,2.99,25.195,29.038,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Eastbound,Westbound closed in game,6451000 6452000 6453000
+1,North Beach / Russian Hill,13,Powell St,Union St,Green St,105,South,4.89,5.94,21.557,26.691,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10695000
+1,North Beach / Russian Hill,14,Stockton St,Union St,Green St,105,South,3.55,4.31,21.466,25.195,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12213000
+1,North Beach / Russian Hill,15,Grant Ave,Green St,Union St,105,North,2.03,2.47,29.038,31.171,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6404000
+1,North Beach / Russian Hill,16,Filbert St,Mason St,Powell St,147,East,-3.31,-3.79,22.338,17.471,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5504000 5505000 5506000
+1,North Beach / Russian Hill,17,Filbert St,Powell St,Stockton St,147,East,4.74,5.43,17.471,24.445,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5503000
+1,North Beach / Russian Hill,18,Filbert St,Grant Ave,Stockton St,147,West,-6.27,-7.17,33.660,24.445,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Westbound,Eastbound closed in game,5499000 5500000 5501000 5502000
+1,North Beach / Russian Hill,19,Stockton St,Filbert St,Union St,105,South,-2.84,-3.44,24.445,21.466,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12214000
+1,North Beach / Russian Hill,20,Grant Ave,Union St,Filbert St,105,North,2.37,2.88,31.171,33.660,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6405000 6406000
+1,North Beach / Russian Hill,21,Hyde St,Chestnut St,Lombard St,105,South,14.54,21.69,67.155,82.425,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,7145000
+1,North Beach / Russian Hill,22,Hyde St,Lombard St,Greenwich St,105,South,4.59,5.58,82.425,87.249,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7144000
+1,North Beach / Russian Hill,23,Hyde St,Greenwich St,Filbert St,105,South,-1.66,-2.02,87.249,85.501,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7143000
+1,North Beach / Russian Hill,24,Hyde St,Filbert St,Union St,105,South,-8.80,-10.68,85.501,76.264,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7140000 7141000 7142000
+1,North Beach / Russian Hill,25,Hyde St,Union St,Green St,105,South,-6.91,-8.39,76.264,69.011,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7136000 7137000 7138000 7139000
+1,North Beach / Russian Hill,26,Leavenworth St,Chestnut St,Lombard St,105,South,7.66,9.31,41.554,49.601,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8269000
+1,North Beach / Russian Hill,27,Leavenworth St,Lombard St,Greenwich St,105,South,5.67,6.89,49.601,55.558,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8267000 8268000
+1,North Beach / Russian Hill,28,Leavenworth St,Greenwich St,Filbert St,105,South,6.80,8.25,55.558,62.694,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8266000
+1,North Beach / Russian Hill,29,Leavenworth St,Filbert St,Union St,105,South,17.66,24.76,62.694,81.242,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,8264000 8265000
+1,North Beach / Russian Hill,30,Leavenworth St,Union St,Green St,105,South,8.61,10.46,81.242,90.285,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8262000 8263000
+1,North Beach / Russian Hill,31,Jones St,Chestnut St,Lombard St,105,South,0.65,0.79,22.441,23.120,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7595000
+1,North Beach / Russian Hill,32,Jones St,Lombard St,Greenwich St,105,South,5.72,6.95,23.120,29.127,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7594000
+1,North Beach / Russian Hill,33,Jones St,Greenwich St,Valparaiso St,53,South,9.77,15.02,29.127,34.306,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7593000
+1,North Beach / Russian Hill,34,Jones St,Valparaiso St,Filbert St,52,South,10.70,15.95,34.306,39.872,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,7592000
+1,North Beach / Russian Hill,35,Jones St,Filbert St,Union St,105,South,23.00,31.32,39.872,64.019,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,7591000
+1,North Beach / Russian Hill,36,Jones St,Union St,Green St,105,South,21.27,29.16,64.019,86.350,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,7589000 7590000
+1,North Beach / Russian Hill,37,Roach St,Greenwich St,Valparaiso St,53,South,11.22,20.18,19.673,25.619,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,11090000
+1,North Beach / Russian Hill,38,Taylor St,Chestnut St,Lombard St,105,South,1.37,1.67,5.450,6.893,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12459000
+1,North Beach / Russian Hill,39,Taylor St,Lombard St,Greenwich St,105,South,9.42,11.43,6.893,16.780,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12458000
+1,North Beach / Russian Hill,40,Taylor St,Greenwich St,Valparaiso St,53,South,11.30,18.66,16.780,22.771,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12457000
+1,North Beach / Russian Hill,41,Taylor St,Valparaiso St,Filbert St,52,South,12.24,17.74,22.771,29.134,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12456000
+1,North Beach / Russian Hill,42,Jansen St,Lombard St,Greenwich St,105,South,8.81,10.69,5.262,14.508,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,7436000
+1,North Beach / Russian Hill,43,Mason St,Chestnut St,Lombard St,105,South,3.44,4.17,2.442,6.050,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8833000
+1,North Beach / Russian Hill,44,Mason St,Greenwich St,Valparaiso St,53,South,9.51,14.62,12.169,17.210,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8830000
+1,North Beach / Russian Hill,45,Mason St,Valparaiso St,Filbert St,52,South,9.86,15.32,17.210,22.338,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8829000
+1,North Beach / Russian Hill,46,Powell St,Chestnut St,Lombard St,105,South,5.84,7.08,3.161,9.288,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10700000
+1,North Beach / Russian Hill,47,Powell St,Lombard St,Greenwich St,105,South,2.11,2.56,9.288,11.502,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10699000
+1,North Beach / Russian Hill,48,Powell St,Greenwich St,Filbert St,105,South,5.68,6.90,11.502,17.471,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10698000
+1,North Beach / Russian Hill,49,Stockton St,Chestnut St,Lombard St,105,South,8.57,10.40,18.562,27.556,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12217000 12218000
+1,North Beach / Russian Hill,50,Stockton St,Lombard St,Greenwich St,105,South,1.48,1.80,27.556,29.115,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12216000
+1,North Beach / Russian Hill,51,Stockton St,Greenwich St,Filbert St,105,South,-4.45,-5.40,29.115,24.445,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12215000
+1,North Beach / Russian Hill,52,Grant Ave,Lombard St,Chestnut St,105,North,-9.88,-12.00,44.043,33.668,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6413000 6414000
+1,North Beach / Russian Hill,53,Grant Ave,Greenwich St,Lombard St,105,North,-2.71,-3.29,46.888,44.043,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6410000 6411000 6412000
+1,North Beach / Russian Hill,54,Grant Ave,Filbert St,Greenwich St,105,North,12.60,17.49,33.660,46.888,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Northbound,Northbound,,6407000 6408000 6409000
+1,North Beach / Russian Hill,55,Chestnut St,Hyde St,Leavenworth St,147,East,-17.42,-22.85,67.155,41.554,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3962000 3963000
+1,North Beach / Russian Hill,56,Chestnut St,Leavenworth St,Jones St,147,East,-13.00,-16.47,41.554,22.441,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3961000
+1,North Beach / Russian Hill,57,Chestnut St,Jones St,Taylor St,147,East,-11.56,-15.60,22.441,5.450,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3960000
+1,North Beach / Russian Hill,58,Chestnut St,Taylor St,Mason St,147,East,-2.05,-2.34,5.450,2.442,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3959000
+1,North Beach / Russian Hill,59,Chestnut St,Mason St,Powell St,147,East,0.49,0.56,2.442,3.161,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3957000 3958000
+1,North Beach / Russian Hill,60,Chestnut St,Powell St,Stockton St,147,East,10.48,12.75,3.161,18.562,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3956000
+1,North Beach / Russian Hill,61,Chestnut St,Grant Ave,Stockton St,147,West,-10.28,-13.02,33.668,18.562,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Westbound,Eastbound closed in game,3954000 3955000
+1,North Beach / Russian Hill,62,Lombard St,Hyde St,Leavenworth St,147,East,-22.33,-25.55,82.425,49.601,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,8448000 8449000
+1,North Beach / Russian Hill,63,Lombard St,Leavenworth St,Jones St,147,East,-18.01,-22.32,49.601,23.120,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,8447000
+1,North Beach / Russian Hill,64,Lombard St,Jones St,Taylor St,147,East,-11.04,-14.05,23.120,6.893,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,8446000
+1,North Beach / Russian Hill,65,Lombard St,Taylor St,Jansen St,73,East,-2.23,-2.99,6.893,5.262,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8445000
+1,North Beach / Russian Hill,66,Lombard St,Jansen St,Mason St,74,East,1.06,1.42,5.262,6.050,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8442000 8443000 8444000
+1,North Beach / Russian Hill,67,Lombard St,Mason St,Powell St,147,East,2.20,2.52,6.050,9.288,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8441000
+1,North Beach / Russian Hill,68,Lombard St,Powell St,Stockton St,147,East,12.43,16.91,9.288,27.556,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,8439000 8440000
+1,North Beach / Russian Hill,69,Lombard St,Stockton St,Grant Ave,147,East,11.22,14.37,27.556,44.043,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,8438000
+1,North Beach / Russian Hill,70,Greenwich St,Leavenworth St,Jones St,147,East,-17.98,-23.94,55.558,29.127,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6503000
+1,North Beach / Russian Hill,71,Greenwich St,Jones St,Roach St,106,East,-8.92,-10.81,29.127,19.673,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6502000
+1,North Beach / Russian Hill,72,Greenwich St,Roach St,Taylor St,41,East,-7.06,-12.87,19.673,16.780,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6501000
+1,North Beach / Russian Hill,73,Greenwich St,Taylor St,Jansen St,73,East,-3.11,-4.17,16.780,14.508,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6500000
+1,North Beach / Russian Hill,74,Greenwich St,Jansen St,Mason St,74,East,-3.16,-4.22,14.508,12.169,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6499000
+1,North Beach / Russian Hill,75,Greenwich St,Powell St,Stockton St,147,East,11.98,16.12,11.502,29.115,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6494000 6495000
+1,North Beach / Russian Hill,76,Greenwich St,Stockton St,Grant Ave,147,East,12.09,15.55,29.115,46.888,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6492000 6493000
+1,North Beach / Russian Hill,77,Valparaiso St,Jones St,Roach St,106,East,-8.20,-9.93,34.306,25.619,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13136000
+1,North Beach / Russian Hill,78,Valparaiso St,Taylor St,Mason St,147,East,-3.78,-4.33,22.771,17.210,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13135000
+1,North Beach / Russian Hill,79,Filbert St,Hyde St,Leavenworth St,147,East,-15.51,-34.64,85.501,62.694,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,5511000
+1,North Beach / Russian Hill,80,Filbert St,Leavenworth St,Jones St,147,East,-15.53,-19.59,62.694,39.872,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,5510001 5510002
+1,North Beach / Russian Hill,81,Filbert St,Jones St,Taylor St,147,East,-7.30,-8.36,39.872,29.134,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5508000 5509000
+1,North Beach / Russian Hill,82,Union St,Hyde St,Leavenworth St,147,East,3.39,3.87,76.264,81.242,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12857000 12858000
+1,North Beach / Russian Hill,83,Union St,Leavenworth St,Jones St,147,East,-11.72,-14.35,81.242,64.019,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12855000 12856000
+1,North Beach / Russian Hill,84,Union St,Jones St,Taylor St,147,East,-11.50,-13.87,64.019,47.116,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12853000 12854000
+1,North Beach / Russian Hill,85,Green St,Hyde St,Leavenworth St,147,East,14.47,18.46,69.011,90.285,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6462000 6463000
+1,North Beach / Russian Hill,86,Green St,Leavenworth St,Jones St,147,East,-2.68,-3.06,90.285,86.350,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6461000
+2,Mission / Noe Valley,0,Mission St,21st St,22nd St,178,South,1.70,1.90,15.535,18.566,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9123000
+2,Mission / Noe Valley,1,Castro St,21st St,Hill St,89,South,13.56,21.33,82.609,94.674,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3795000
+2,Mission / Noe Valley,2,Castro St,Hill St,22nd St,89,South,1.04,1.31,94.674,95.600,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3796000
+2,Mission / Noe Valley,3,Castro St,22nd St,Alvarado St,89,South,-1.00,-1.26,95.600,94.714,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3797000
+2,Mission / Noe Valley,4,Castro St,Alvarado St,23rd St,89,South,-14.93,-21.05,94.714,81.422,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3798000
+2,Mission / Noe Valley,5,Castro St,23rd St,Elizabeth St,89,South,-14.59,-20.47,81.422,68.435,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3799000
+2,Mission / Noe Valley,6,Castro St,Elizabeth St,24th St,89,South,-13.32,-18.09,68.435,56.582,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3800000
+2,Mission / Noe Valley,7,Noe St,21st St,Hill St,89,South,-7.95,-10.04,103.257,96.179,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9622000
+2,Mission / Noe Valley,8,Noe St,Hill St,22nd St,89,South,-8.52,-10.76,96.179,88.594,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9623000
+2,Mission / Noe Valley,9,Noe St,22nd St,Alvarado St,89,South,-13.60,-20.17,88.594,76.490,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,9624000
+2,Mission / Noe Valley,10,Noe St,Alvarado St,23rd St,89,South,-12.28,-16.87,76.490,65.563,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,9625000
+2,Mission / Noe Valley,11,Noe St,23rd St,Elizabeth St,89,South,-9.29,-11.73,65.563,57.293,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9626000
+2,Mission / Noe Valley,12,Noe St,Elizabeth St,24th St,89,South,-5.92,-7.47,57.293,52.025,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9627000
+2,Mission / Noe Valley,13,Sanchez St,21st St,Hill St,89,South,-4.36,-5.51,109.258,105.376,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11523000
+2,Mission / Noe Valley,14,Sanchez St,Hill St,22nd St,89,South,-20.51,-28.05,105.376,87.124,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,11524000
+2,Mission / Noe Valley,15,Sanchez St,22nd St,Alvarado St,89,South,-14.24,-19.36,87.124,74.454,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,11525000
+2,Mission / Noe Valley,16,Sanchez St,Alvarado St,23rd St,89,South,-12.89,-17.16,74.454,62.983,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,11526000
+2,Mission / Noe Valley,17,Sanchez St,23rd St,Elizabeth St,89,South,-6.45,-8.14,62.983,57.246,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11527000
+2,Mission / Noe Valley,18,Sanchez St,Elizabeth St,24th St,89,South,-6.85,-8.65,57.246,51.150,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11528000
+2,Mission / Noe Valley,19,Blanche St,23rd St,Elizabeth St,89,South,-6.30,-7.95,61.719,56.114,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,2985000
+2,Mission / Noe Valley,20,Vicksburg St,22nd St,23rd St,178,South,-8.91,-9.94,76.398,60.540,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13275000
+2,Mission / Noe Valley,21,Vicksburg St,23rd St,Elizabeth St,89,South,-6.00,-7.58,60.540,55.201,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13276000
+2,Mission / Noe Valley,22,Vicksburg St,Elizabeth St,24th St,89,South,-5.33,-6.73,55.201,50.457,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13277000
+2,Mission / Noe Valley,23,Nellie St,23rd St,Elizabeth St,89,South,-5.27,-6.66,58.938,54.245,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9529000
+2,Mission / Noe Valley,24,Church St,21st St,Hill St,89,South,-9.93,-12.54,69.606,60.769,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4022000
+2,Mission / Noe Valley,25,Church St,Hill St,22nd St,89,South,-9.72,-12.27,60.769,52.120,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4023000
+2,Mission / Noe Valley,26,Church St,22nd St,23rd St,178,South,2.99,3.33,52.120,57.435,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4024000
+2,Mission / Noe Valley,27,Church St,23rd St,Elizabeth St,89,South,-4.50,-5.68,57.435,53.433,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4025000
+2,Mission / Noe Valley,28,Church St,Elizabeth St,24th St,89,South,-3.67,-4.63,53.433,50.169,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4026000
+2,Mission / Noe Valley,29,Chattanooga St,21st St,22nd St,178,South,-8.29,-9.25,55.838,41.081,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3909000
+2,Mission / Noe Valley,30,Chattanooga St,22nd St,23rd St,178,South,-0.01,-0.01,41.081,41.059,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3910000
+2,Mission / Noe Valley,31,Chattanooga St,23rd St,24th St,178,South,5.67,6.33,41.059,51.148,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3911000
+2,Mission / Noe Valley,32,Dolores St,21st St,22nd St,178,South,-10.96,-16.12,53.994,34.493,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,4875101 4875201
+2,Mission / Noe Valley,33,Dolores St,22nd St,23rd St,178,South,-1.18,-1.32,34.493,32.387,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4876101 4876201
+2,Mission / Noe Valley,34,Dolores St,23rd St,24th St,178,South,10.28,15.09,32.387,50.693,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,4877101 4877201
+2,Mission / Noe Valley,35,Quane St,21st St,22nd St,178,South,-12.15,-29.09,53.632,32.004,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,10803000
+2,Mission / Noe Valley,36,Quane St,22nd St,23rd St,178,South,-0.34,-0.39,32.004,31.390,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10804000
+2,Mission / Noe Valley,37,Quane St,23rd St,24th St,178,South,7.92,8.84,31.390,45.493,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10805000
+2,Mission / Noe Valley,38,Fair Oaks St,21st St,22nd St,178,South,-13.11,-20.24,53.444,30.102,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,5381000
+2,Mission / Noe Valley,39,Fair Oaks St,22nd St,23rd St,178,South,0.37,0.41,30.102,30.763,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5382000
+2,Mission / Noe Valley,40,Fair Oaks St,23rd St,24th St,178,South,5.46,6.09,30.763,40.475,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5383000
+2,Mission / Noe Valley,41,Ames St,21st St,22nd St,178,South,-9.83,-10.97,46.262,28.766,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,2258000
+2,Mission / Noe Valley,42,Ames St,22nd St,23rd St,178,South,0.48,0.54,28.766,29.624,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,2259000
+2,Mission / Noe Valley,43,Guerrero St,21st St,Hill St,89,South,-6.81,-8.60,39.519,33.461,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6583101 6583201
+2,Mission / Noe Valley,44,Guerrero St,Hill St,22nd St,89,South,-6.47,-8.17,33.461,27.704,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6583102 6583201
+2,Mission / Noe Valley,45,Guerrero St,22nd St,Alvarado St,89,South,0.35,0.44,27.704,28.015,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6584101 6584201
+2,Mission / Noe Valley,46,Guerrero St,Alvarado St,23rd St,89,South,0.64,0.80,28.015,28.582,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6584102 6584201
+2,Mission / Noe Valley,47,Guerrero St,23rd St,Elizabeth St,89,South,2.65,3.34,28.582,30.939,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6585101 6585201
+2,Mission / Noe Valley,48,Guerrero St,Elizabeth St,24th St,89,South,2.84,3.59,30.939,33.467,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6585102 6585201
+2,Mission / Noe Valley,49,San Jose Ave,22nd St,Alvarado St,89,South,1.16,1.46,22.452,23.480,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11426000
+2,Mission / Noe Valley,50,San Jose Ave,Alvarado St,23rd St,89,South,1.07,1.35,23.480,24.431,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11427000
+2,Mission / Noe Valley,51,San Jose Ave,23rd St,Elizabeth St,89,South,1.93,2.44,24.431,26.150,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11428000
+2,Mission / Noe Valley,52,San Jose Ave,Elizabeth St,24th St,89,South,1.63,2.06,26.150,27.605,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11429000
+2,Mission / Noe Valley,53,Valencia St,21st St,Hill St,89,South,1.57,1.98,18.686,20.084,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13069000
+2,Mission / Noe Valley,54,Valencia St,Hill St,22nd St,89,South,1.71,2.16,20.084,21.608,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13070000
+2,Mission / Noe Valley,55,Valencia St,22nd St,23rd St,178,South,0.72,0.81,21.608,22.896,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13071000
+2,Mission / Noe Valley,56,Valencia St,23rd St,24th St,178,South,0.52,0.58,22.896,23.818,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13072000
+2,Mission / Noe Valley,57,Bartlett St,22nd St,21st St,178,North,-1.79,-2.00,19.925,16.740,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,2742000
+2,Mission / Noe Valley,58,Bartlett St,23rd St,22nd St,178,North,-0.21,-0.24,20.301,19.925,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,2743000
+2,Mission / Noe Valley,59,Bartlett St,24th St,23rd St,178,North,-0.40,-0.44,21.010,20.301,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,2744000
+2,Mission / Noe Valley,60,Mission St,22nd St,23rd St,178,South,-0.04,-0.04,18.566,18.497,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9124000
+2,Mission / Noe Valley,61,Mission St,23rd St,24th St,178,South,0.31,0.35,18.497,19.050,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9125000
+2,Mission / Noe Valley,62,21st St,Castro St,Noe St,196,East,10.53,14.29,82.609,103.257,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1123000
+2,Mission / Noe Valley,63,21st St,Noe St,Sanchez St,196,East,3.06,3.38,103.257,109.258,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1121000 1122000
+2,Mission / Noe Valley,64,21st St,Sanchez St,Church St,196,East,-20.23,-26.64,109.258,69.606,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1120000
+2,Mission / Noe Valley,65,21st St,Church St,Chattanooga St,98,East,-14.05,-20.31,69.606,55.838,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1119000
+2,Mission / Noe Valley,66,21st St,Chattanooga St,Dolores St,104,East,-1.77,-2.16,55.838,53.994,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1118000
+2,Mission / Noe Valley,67,21st St,Dolores St,Quane St,56,East,-0.65,-0.97,53.994,53.632,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1117000
+2,Mission / Noe Valley,68,21st St,Quane St,Fair Oaks St,47,East,-0.40,-0.66,53.632,53.444,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1116000
+2,Mission / Noe Valley,69,21st St,Fair Oaks St,Ames St,47,East,-15.28,-24.15,53.444,46.262,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1115000
+2,Mission / Noe Valley,70,21st St,Ames St,Guerrero St,51,East,-13.22,-23.19,46.262,39.519,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1114000
+2,Mission / Noe Valley,71,21st St,Guerrero St,Valencia St,196,East,-10.63,-13.88,39.519,18.686,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1113000
+2,Mission / Noe Valley,72,21st St,Valencia St,Bartlett St,98,East,-1.99,-2.45,18.686,16.740,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1111000 1112000
+2,Mission / Noe Valley,73,21st St,Bartlett St,Mission St,98,East,-1.23,-1.52,16.740,15.535,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1109000 1110000
+2,Mission / Noe Valley,74,Hill St,Castro St,Noe St,196,East,0.77,0.85,94.674,96.179,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6923000
+2,Mission / Noe Valley,75,Hill St,Noe St,Sanchez St,196,East,4.69,5.18,96.179,105.376,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6922000
+2,Mission / Noe Valley,76,Hill St,Sanchez St,Church St,196,East,-22.76,-28.75,105.376,60.769,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6921000
+2,Mission / Noe Valley,77,Hill St,Guerrero St,Valencia St,196,East,-6.82,-7.54,33.461,20.084,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6920000
+2,Mission / Noe Valley,78,22nd St,Castro St,Noe St,196,East,-3.57,-3.95,95.600,88.594,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1204000
+2,Mission / Noe Valley,79,22nd St,Noe St,Sanchez St,196,East,-0.75,-0.83,88.594,87.124,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1203000
+2,Mission / Noe Valley,80,22nd St,Sanchez St,Vicksburg St,98,East,-10.94,-23.75,87.124,76.398,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,1202000
+2,Mission / Noe Valley,81,22nd St,Vicksburg St,Church St,98,East,-24.77,-34.53,76.398,52.120,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,1201000
+2,Mission / Noe Valley,82,22nd St,Church St,Chattanooga St,98,East,-11.26,-16.58,52.120,41.081,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1200000
+2,Mission / Noe Valley,83,22nd St,Chattanooga St,Dolores St,104,East,-6.33,-7.71,41.081,34.493,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1199000
+2,Mission / Noe Valley,84,22nd St,Dolores St,Quane St,56,East,-4.44,-6.64,34.493,32.004,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1198000
+2,Mission / Noe Valley,85,22nd St,Quane St,Fair Oaks St,47,East,-4.05,-6.68,32.004,30.102,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1197000
+2,Mission / Noe Valley,86,22nd St,Fair Oaks St,Ames St,47,East,-2.84,-4.69,30.102,28.766,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1196000
+2,Mission / Noe Valley,87,22nd St,Ames St,Guerrero St,51,East,-2.08,-3.27,28.766,27.704,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1195000
+2,Mission / Noe Valley,88,22nd St,Guerrero St,San Jose Ave,133,East,-3.95,-4.59,27.704,22.452,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1194000
+2,Mission / Noe Valley,89,22nd St,San Jose Ave,Valencia St,63,East,-1.34,-1.90,22.452,21.608,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1193000
+2,Mission / Noe Valley,90,22nd St,Valencia St,Bartlett St,98,East,-1.72,-2.12,21.608,19.925,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1192000
+2,Mission / Noe Valley,91,22nd St,Bartlett St,Mission St,98,East,-1.39,-1.71,19.925,18.566,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1191000
+2,Mission / Noe Valley,92,Alvarado St,Castro St,Noe St,196,East,-9.30,-10.27,94.714,76.490,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,2228000
+2,Mission / Noe Valley,93,Alvarado St,Noe St,Sanchez St,196,East,-1.04,-1.15,76.490,74.454,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,2227000
+2,Mission / Noe Valley,94,Alvarado St,Guerrero St,San Jose Ave,133,East,-3.41,-3.96,28.015,23.480,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,2226000
+2,Mission / Noe Valley,95,23rd St,Castro St,Noe St,196,East,-8.09,-8.94,81.422,65.563,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1282000
+2,Mission / Noe Valley,96,23rd St,Noe St,Sanchez St,196,East,-1.32,-1.45,65.563,62.983,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1281000
+2,Mission / Noe Valley,97,23rd St,Sanchez St,Blanche St,50,East,-2.53,-4.02,62.983,61.719,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1280000
+2,Mission / Noe Valley,98,23rd St,Blanche St,Vicksburg St,48,East,-2.46,-4.00,61.719,60.540,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1279000
+2,Mission / Noe Valley,99,23rd St,Vicksburg St,Nellie St,47,East,-3.41,-5.63,60.540,58.938,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1278000
+2,Mission / Noe Valley,100,23rd St,Nellie St,Church St,51,East,-2.95,-4.63,58.938,57.435,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1277000
+2,Mission / Noe Valley,101,23rd St,Church St,Chattanooga St,98,East,-16.71,-22.84,57.435,41.059,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,1275000 1276000
+2,Mission / Noe Valley,102,23rd St,Chattanooga St,Dolores St,104,East,-8.34,-10.15,41.059,32.387,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1273000 1274000
+2,Mission / Noe Valley,103,23rd St,Dolores St,Quane St,56,East,-1.78,-2.66,32.387,31.390,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1272000
+2,Mission / Noe Valley,104,23rd St,Quane St,Fair Oaks St,47,East,-1.33,-2.20,31.390,30.763,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1271000
+2,Mission / Noe Valley,105,23rd St,Fair Oaks St,Ames St,47,East,-2.42,-4.00,30.763,29.624,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1270000
+2,Mission / Noe Valley,106,23rd St,Ames St,Guerrero St,51,East,-2.04,-3.21,29.624,28.582,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1269000
+2,Mission / Noe Valley,107,23rd St,Guerrero St,San Jose Ave,133,East,-3.12,-3.63,28.582,24.431,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1268000
+2,Mission / Noe Valley,108,23rd St,San Jose Ave,Valencia St,63,East,-2.44,-3.45,24.431,22.896,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1267000
+2,Mission / Noe Valley,109,23rd St,Valencia St,Bartlett St,98,East,-2.65,-3.26,22.896,20.301,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1266000
+2,Mission / Noe Valley,110,23rd St,Bartlett St,Mission St,98,East,-1.84,-2.27,20.301,18.497,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1265000
+2,Mission / Noe Valley,111,Elizabeth St,Castro St,Noe St,196,East,-5.68,-6.28,68.435,57.293,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5147000
+2,Mission / Noe Valley,112,Elizabeth St,Noe St,Sanchez St,196,East,-0.02,-0.03,57.293,57.246,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5146000
+2,Mission / Noe Valley,113,Elizabeth St,Sanchez St,Blanche St,50,East,-2.26,-3.60,57.246,56.114,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,5145000
+2,Mission / Noe Valley,114,Elizabeth St,Blanche St,Vicksburg St,48,East,-1.90,-3.10,56.114,55.201,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,5144000
+2,Mission / Noe Valley,115,Elizabeth St,Vicksburg St,Nellie St,47,East,-2.03,-3.36,55.201,54.245,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,5143000
+2,Mission / Noe Valley,116,Elizabeth St,Nellie St,Church St,51,East,-1.59,-2.50,54.245,53.433,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,5142000
+2,Mission / Noe Valley,117,Elizabeth St,Guerrero St,San Jose Ave,133,East,-3.60,-4.18,30.939,26.150,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5141000
+2,Mission / Noe Valley,118,24th St,Castro St,Noe St,196,East,-2.33,-2.57,56.582,52.025,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1362000
+2,Mission / Noe Valley,119,24th St,Noe St,Sanchez St,196,East,-0.45,-0.49,52.025,51.150,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1361000
+2,Mission / Noe Valley,120,24th St,Sanchez St,Vicksburg St,98,East,-0.71,-0.87,51.150,50.457,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1360000
+2,Mission / Noe Valley,121,24th St,Vicksburg St,Church St,98,East,-0.29,-0.36,50.457,50.169,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1359000
+2,Mission / Noe Valley,122,24th St,Church St,Chattanooga St,98,East,1.00,1.23,50.169,51.148,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1358000
+2,Mission / Noe Valley,123,24th St,Chattanooga St,Dolores St,104,East,-0.44,-0.53,51.148,50.693,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1356000 1357000
+2,Mission / Noe Valley,124,24th St,Dolores St,Quane St,56,East,-9.29,-13.87,50.693,45.493,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1355000
+2,Mission / Noe Valley,125,24th St,Quane St,Fair Oaks St,47,East,-10.68,-16.10,45.493,40.475,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,1354000
+2,Mission / Noe Valley,126,24th St,Fair Oaks St,Guerrero St,98,East,-7.15,-8.82,40.475,33.467,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1353000
+2,Mission / Noe Valley,127,24th St,Guerrero St,San Jose Ave,133,East,-4.41,-5.12,33.467,27.605,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1352000
+2,Mission / Noe Valley,128,24th St,San Jose Ave,Valencia St,63,East,-6.01,-8.51,27.605,23.818,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1350000 1351000
+2,Mission / Noe Valley,129,24th St,Valencia St,Bartlett St,98,East,-2.87,-3.53,23.818,21.010,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1348000 1349000
+2,Mission / Noe Valley,130,24th St,Bartlett St,Mission St,98,East,-2.00,-2.47,21.010,19.050,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,1346000 1347000
+3,Alamo Square / Hayes Valley,0,Divisadero St,Fell St,Hayes St,105,North,1.41,1.71,54.011,55.492,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Northbound,Southbound closed in game,4802101 4802201
+3,Alamo Square / Hayes Valley,1,Divisadero St,Fulton St,Grove St,105,South,-1.38,-1.68,58.387,56.938,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4804101 4804201
+3,Alamo Square / Hayes Valley,2,Divisadero St,Grove St,Hayes St,105,South,-1.38,-1.67,56.938,55.492,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4803101 4803201
+3,Alamo Square / Hayes Valley,3,Scott St,Fulton St,Grove St,105,South,-3.06,-3.72,67.450,64.232,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11689000
+3,Alamo Square / Hayes Valley,4,Scott St,Grove St,Hayes St,105,South,-2.85,-3.46,64.232,61.240,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11688000
+3,Alamo Square / Hayes Valley,5,Scott St,Hayes St,Fell St,105,South,-7.03,-8.54,61.240,53.856,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,11687000
+3,Alamo Square / Hayes Valley,6,Pierce St,Hayes St,Fell St,105,South,-7.68,-9.33,75.324,67.259,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10422000
+3,Alamo Square / Hayes Valley,7,Steiner St,Fulton St,Grove St,105,South,11.34,19.46,46.073,57.982,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12126000
+3,Alamo Square / Hayes Valley,8,Steiner St,Grove St,Hayes St,105,South,7.55,9.16,57.982,65.906,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12125000
+3,Alamo Square / Hayes Valley,9,Steiner St,Hayes St,Fell St,105,South,7.33,8.89,65.906,73.598,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12124000
+3,Alamo Square / Hayes Valley,10,Fillmore St,Fulton St,Grove St,105,South,9.28,11.26,33.226,42.965,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5539000
+3,Alamo Square / Hayes Valley,11,Fillmore St,Grove St,Hayes St,105,South,8.39,10.18,42.965,51.772,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5538000
+3,Alamo Square / Hayes Valley,12,Fillmore St,Hayes St,Fell St,105,South,7.58,9.21,51.772,59.734,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5537000
+3,Alamo Square / Hayes Valley,13,Webster St,Fulton St,Grove St,105,South,2.47,3.00,28.111,30.708,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13531101 13531201
+3,Alamo Square / Hayes Valley,14,Webster St,Grove St,Ivy St,52,South,7.08,10.99,30.708,34.387,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13530101 13530201
+3,Alamo Square / Hayes Valley,15,Webster St,Ivy St,Hayes St,53,South,6.99,10.74,34.387,38.091,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13529000
+3,Alamo Square / Hayes Valley,16,Webster St,Hayes St,Linden St,52,South,8.93,13.87,38.091,42.736,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13528002
+3,Alamo Square / Hayes Valley,17,Webster St,Linden St,Fell St,53,South,8.64,13.28,42.736,47.315,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13528001
+3,Alamo Square / Hayes Valley,18,Buchanan St,Grove St,Ivy St,52,South,1.35,2.10,26.572,27.276,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3333000
+3,Alamo Square / Hayes Valley,19,Buchanan St,Ivy St,Hayes St,53,South,1.91,2.94,27.276,28.288,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3332000
+3,Alamo Square / Hayes Valley,20,Buchanan St,Hayes St,Linden St,52,South,4.75,7.38,28.288,30.758,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3331000
+3,Alamo Square / Hayes Valley,21,Buchanan St,Linden St,Fell St,53,South,4.72,7.26,30.758,33.262,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3330000
+3,Alamo Square / Hayes Valley,22,Laguna St,Fulton St,Birch St,52,South,-1.49,-2.31,22.732,21.958,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7953000
+3,Alamo Square / Hayes Valley,23,Laguna St,Birch St,Grove St,53,South,-0.95,-1.46,21.958,21.454,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7952000
+3,Alamo Square / Hayes Valley,24,Laguna St,Grove St,Ivy St,52,South,-1.42,-2.20,21.454,20.717,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7951000
+3,Alamo Square / Hayes Valley,25,Laguna St,Ivy St,Hayes St,53,South,-0.58,-0.89,20.717,20.409,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7950000
+3,Alamo Square / Hayes Valley,26,Laguna St,Hayes St,Linden St,52,South,0.83,1.29,20.409,20.842,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7949000
+3,Alamo Square / Hayes Valley,27,Laguna St,Linden St,Fell St,53,South,0.82,1.26,20.842,21.277,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7948000
+3,Alamo Square / Hayes Valley,28,Octavia St,Fulton St,Birch St,52,South,-1.52,-2.36,20.745,19.955,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9887000
+3,Alamo Square / Hayes Valley,29,Octavia St,Birch St,Grove St,53,South,-1.31,-2.01,19.955,19.262,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9886000
+3,Alamo Square / Hayes Valley,30,Octavia St,Grove St,Ivy St,52,South,-0.78,-1.21,19.262,18.856,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9885000
+3,Alamo Square / Hayes Valley,31,Octavia St,Ivy St,Hayes St,53,South,-0.69,-1.06,18.856,18.492,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9884000
+3,Alamo Square / Hayes Valley,32,Octavia St,Fell St,Linden St,53,North,0.96,1.48,17.362,17.871,LiDAR node,Mean of 2 LiDAR nodes,Estimated between nodes,Two-way,Northbound,Southbound closed in game,9882101 9882201
+3,Alamo Square / Hayes Valley,33,Gough St,Fulton St,Grove St,105,South,-0.80,-0.97,18.810,17.967,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,6321000
+3,Alamo Square / Hayes Valley,34,Gough St,Grove St,Ivy St,52,South,-1.00,-1.56,17.967,17.446,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,6320000
+3,Alamo Square / Hayes Valley,35,Gough St,Ivy St,Hayes St,53,South,-0.76,-1.17,17.446,17.043,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,6319000
+3,Alamo Square / Hayes Valley,36,Gough St,Hayes St,Linden St,52,South,-0.95,-1.48,17.043,16.549,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,6318000
+3,Alamo Square / Hayes Valley,37,Gough St,Linden St,Fell St,53,South,-0.83,-1.28,16.549,16.108,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,6317000
+3,Alamo Square / Hayes Valley,38,Franklin St,Grove St,Fulton St,105,North,0.91,1.11,16.656,17.612,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,5804000
+3,Alamo Square / Hayes Valley,39,Franklin St,Ivy St,Grove St,52,North,0.95,1.48,16.162,16.656,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,5803000
+3,Alamo Square / Hayes Valley,40,Franklin St,Hayes St,Ivy St,53,North,0.76,1.17,15.759,16.162,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,5802000
+3,Alamo Square / Hayes Valley,41,Franklin St,Linden St,Hayes St,52,North,0.71,1.10,15.391,15.759,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,5801000
+3,Alamo Square / Hayes Valley,42,Franklin St,Fell St,Linden St,53,North,0.41,0.63,15.174,15.391,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,5800000
+3,Alamo Square / Hayes Valley,43,Fulton St,Divisadero St,Scott St,149,East,6.08,6.95,58.387,67.450,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5890000
+3,Alamo Square / Hayes Valley,44,Fulton St,Scott St,Steiner St,293,East,-7.30,-7.79,67.450,46.073,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5888000 5889000
+3,Alamo Square / Hayes Valley,45,Fulton St,Steiner St,Fillmore St,147,East,-8.74,-10.00,46.073,33.226,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5887000
+3,Alamo Square / Hayes Valley,46,Fulton St,Fillmore St,Webster St,150,East,-3.41,-3.89,33.226,28.111,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5886001 5886002
+3,Alamo Square / Hayes Valley,47,Fulton St,Webster St,Laguna St,290,East,-1.85,-1.98,28.111,22.732,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5885001 5885002
+3,Alamo Square / Hayes Valley,48,Fulton St,Laguna St,Octavia St,151,East,-1.32,-1.50,22.732,20.745,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5884000
+3,Alamo Square / Hayes Valley,49,Fulton St,Octavia St,Gough St,143,East,-1.35,-1.55,20.745,18.810,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5883000
+3,Alamo Square / Hayes Valley,50,Fulton St,Franklin St,Gough St,146,West,0.82,0.94,17.612,18.810,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Westbound,Eastbound closed in game,5882000
+3,Alamo Square / Hayes Valley,51,Birch St,Laguna St,Octavia St,151,East,-1.33,-1.51,21.958,19.955,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,2971000
+3,Alamo Square / Hayes Valley,52,Grove St,Divisadero St,Scott St,149,East,4.90,5.59,56.938,64.232,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6563000
+3,Alamo Square / Hayes Valley,53,Grove St,Steiner St,Fillmore St,147,East,-10.22,-13.65,57.982,42.965,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,6562000
+3,Alamo Square / Hayes Valley,54,Grove St,Fillmore St,Webster St,150,East,-8.17,-9.32,42.965,30.708,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6561000
+3,Alamo Square / Hayes Valley,55,Grove St,Webster St,Buchanan St,143,East,-2.89,-3.32,30.708,26.572,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6560001 6560002
+3,Alamo Square / Hayes Valley,56,Grove St,Buchanan St,Laguna St,147,East,-3.48,-3.98,26.572,21.454,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6559000
+3,Alamo Square / Hayes Valley,57,Grove St,Laguna St,Octavia St,151,East,-1.45,-1.65,21.454,19.262,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6558000
+3,Alamo Square / Hayes Valley,58,Grove St,Octavia St,Gough St,143,East,-0.91,-1.04,19.262,17.967,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6557000
+3,Alamo Square / Hayes Valley,59,Grove St,Gough St,Franklin St,146,East,-0.90,-1.03,17.967,16.656,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6556000
+3,Alamo Square / Hayes Valley,60,Ivy St,Buchanan St,Webster St,143,West,4.97,5.71,27.276,34.387,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,7353000
+3,Alamo Square / Hayes Valley,61,Ivy St,Laguna St,Buchanan St,147,West,4.46,5.11,20.717,27.276,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,7352000
+3,Alamo Square / Hayes Valley,62,Ivy St,Octavia St,Laguna St,151,West,1.23,1.40,18.856,20.717,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,7351000
+3,Alamo Square / Hayes Valley,63,Ivy St,Gough St,Octavia St,143,West,0.99,1.13,17.446,18.856,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,7350000
+3,Alamo Square / Hayes Valley,64,Ivy St,Franklin St,Gough St,146,West,0.88,1.01,16.162,17.446,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,7349000
+3,Alamo Square / Hayes Valley,65,Hayes St,Divisadero St,Scott St,149,East,3.86,4.41,55.492,61.240,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6824000
+3,Alamo Square / Hayes Valley,66,Hayes St,Scott St,Pierce St,147,East,9.58,10.96,61.240,75.324,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6823000
+3,Alamo Square / Hayes Valley,67,Hayes St,Pierce St,Steiner St,146,East,-6.45,-7.39,75.324,65.906,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6822000
+3,Alamo Square / Hayes Valley,68,Hayes St,Steiner St,Fillmore St,147,East,-9.61,-11.00,65.906,51.772,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6821000
+3,Alamo Square / Hayes Valley,69,Hayes St,Fillmore St,Webster St,150,East,-9.12,-10.41,51.772,38.091,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6820000
+3,Alamo Square / Hayes Valley,70,Hayes St,Webster St,Buchanan St,143,East,-6.86,-7.88,38.091,28.288,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6819000
+3,Alamo Square / Hayes Valley,71,Hayes St,Buchanan St,Laguna St,147,East,-5.36,-6.13,28.288,20.409,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6818000
+3,Alamo Square / Hayes Valley,72,Hayes St,Laguna St,Octavia St,151,East,-1.27,-1.45,20.409,18.492,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6817000
+3,Alamo Square / Hayes Valley,73,Hayes St,Octavia St,Gough St,143,East,-1.01,-1.16,18.492,17.043,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6816000
+3,Alamo Square / Hayes Valley,74,Hayes St,Gough St,Franklin St,146,East,-0.88,-1.01,17.043,15.759,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6815000
+3,Alamo Square / Hayes Valley,75,Linden St,Buchanan St,Webster St,143,West,8.38,9.62,30.758,42.736,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,8396001
+3,Alamo Square / Hayes Valley,76,Linden St,Buchanan St,Laguna St,147,East,-6.75,-7.72,30.758,20.842,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8395000
+3,Alamo Square / Hayes Valley,77,Linden St,Octavia St,Laguna St,151,West,1.97,2.24,17.871,20.842,Mean of 2 LiDAR nodes,LiDAR node,Estimated between nodes,Westbound,Westbound,,8394000
+3,Alamo Square / Hayes Valley,78,Linden St,Octavia St,Gough St,143,East,-0.92,-1.06,17.871,16.549,Mean of 2 LiDAR nodes,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,8393001
+3,Alamo Square / Hayes Valley,79,Linden St,Gough St,Franklin St,146,East,-0.79,-0.91,16.549,15.391,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,8392000
+3,Alamo Square / Hayes Valley,80,Fell St,Scott St,Divisadero St,149,West,0.10,0.12,53.856,54.011,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5450000
+3,Alamo Square / Hayes Valley,81,Fell St,Pierce St,Scott St,147,West,-9.12,-10.43,67.259,53.856,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5449000
+3,Alamo Square / Hayes Valley,82,Fell St,Steiner St,Pierce St,146,West,-4.34,-4.97,73.598,67.259,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5448000
+3,Alamo Square / Hayes Valley,83,Fell St,Fillmore St,Steiner St,147,West,9.43,10.79,59.734,73.598,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5447000
+3,Alamo Square / Hayes Valley,84,Fell St,Webster St,Fillmore St,150,West,8.28,9.45,47.315,59.734,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5446000
+3,Alamo Square / Hayes Valley,85,Fell St,Buchanan St,Webster St,143,West,9.83,11.29,33.262,47.315,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5445000
+3,Alamo Square / Hayes Valley,86,Fell St,Laguna St,Buchanan St,147,West,8.15,9.33,21.277,33.262,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5444000
+3,Alamo Square / Hayes Valley,87,Fell St,Octavia St,Laguna St,151,West,2.59,2.96,17.362,21.277,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5443000
+3,Alamo Square / Hayes Valley,88,Fell St,Gough St,Octavia St,143,West,0.88,1.01,16.108,17.362,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,5442000
+3,Alamo Square / Hayes Valley,89,Fell St,Gough St,Franklin St,146,East,-0.64,-0.73,16.108,15.174,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Eastbound,Westbound closed in game,5441000
+4,Cow Hollow / Marina,0,Fillmore St,Greenwich St,Pixley St,52,South,2.87,4.46,8.489,9.981,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5564000
+4,Cow Hollow / Marina,1,Steiner St,Chestnut St,Lombard St,110,South,2.05,2.47,5.191,7.446,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12156000
+4,Cow Hollow / Marina,2,Steiner St,Lombard St,Moulton St,47,South,0.83,1.37,7.446,7.835,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12155000
+4,Cow Hollow / Marina,3,Steiner St,Moulton St,Greenwich St,53,South,0.93,1.43,7.835,8.329,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12153000 12154000
+4,Cow Hollow / Marina,4,Steiner St,Greenwich St,Pixley St,52,South,1.73,2.69,8.329,9.231,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12152000
+4,Cow Hollow / Marina,5,Steiner St,Pixley St,Filbert St,52,South,2.24,3.48,9.231,10.396,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12151000
+4,Cow Hollow / Marina,6,Steiner St,Filbert St,Union St,105,South,3.41,4.14,10.396,13.973,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12150000
+4,Cow Hollow / Marina,7,Steiner St,Union St,Green St,105,South,9.01,10.94,13.973,23.438,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12149000
+4,Cow Hollow / Marina,8,Steiner St,Green St,Vallejo St,105,South,14.22,19.25,23.438,38.370,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12148000
+4,Cow Hollow / Marina,9,Steiner St,Vallejo St,Broadway,108,South,13.84,19.89,38.370,53.321,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12147000
+4,Cow Hollow / Marina,10,Steiner St,Broadway,Pacific Ave,103,South,14.25,20.20,53.321,67.995,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,12146000
+4,Cow Hollow / Marina,11,Fillmore St,Chestnut St,Lombard St,110,South,0.89,1.07,6.480,7.457,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5567000
+4,Cow Hollow / Marina,12,Fillmore St,Lombard St,Moulton St,47,South,0.97,1.61,7.457,7.915,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5566000
+4,Cow Hollow / Marina,13,Fillmore St,Moulton St,Greenwich St,53,South,1.08,1.66,7.915,8.489,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5565000
+4,Cow Hollow / Marina,14,Fillmore St,Pixley St,Filbert St,52,South,3.05,4.74,9.981,11.569,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5563000
+4,Cow Hollow / Marina,15,Fillmore St,Filbert St,Union St,105,South,6.57,7.98,11.569,18.468,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5562000
+4,Cow Hollow / Marina,16,Fillmore St,Union St,Green St,105,South,11.82,15.55,18.468,30.883,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,5561000
+4,Cow Hollow / Marina,17,Fillmore St,Green St,Vallejo St,105,South,20.18,26.49,30.883,52.070,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,5560000
+4,Cow Hollow / Marina,18,Fillmore St,Vallejo St,Broadway,108,South,18.73,25.02,52.070,72.301,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,5559000
+4,Cow Hollow / Marina,19,Fillmore St,Broadway,Pacific Ave,103,South,1.59,1.94,72.301,73.943,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5558000
+4,Cow Hollow / Marina,20,Webster St,Chestnut St,Magnolia St,52,South,1.46,2.27,7.741,8.501,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13561000
+4,Cow Hollow / Marina,21,Webster St,Magnolia St,Lombard St,58,South,1.41,2.08,8.501,9.321,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13560000
+4,Cow Hollow / Marina,22,Webster St,Lombard St,Moulton St,47,South,0.60,0.99,9.321,9.604,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13559000
+4,Cow Hollow / Marina,23,Webster St,Moulton St,Greenwich St,53,South,0.84,1.29,9.604,10.049,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13558000
+4,Cow Hollow / Marina,24,Webster St,Greenwich St,Pixley St,52,South,3.33,5.17,10.049,11.779,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13557000
+4,Cow Hollow / Marina,25,Webster St,Pixley St,Filbert St,52,South,3.43,5.33,11.779,13.564,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13556000
+4,Cow Hollow / Marina,26,Webster St,Filbert St,Union St,105,South,6.45,7.83,13.564,20.338,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13555000
+4,Cow Hollow / Marina,27,Webster St,Union St,Green St,105,South,13.92,18.07,20.338,34.955,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,13554000
+4,Cow Hollow / Marina,28,Webster St,Green St,Vallejo St,105,South,17.61,23.14,34.955,53.447,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,13553000
+4,Cow Hollow / Marina,29,Webster St,Vallejo St,Broadway,108,South,20.27,27.62,53.447,75.341,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,13552000
+4,Cow Hollow / Marina,30,Webster St,Broadway,Pacific Ave,103,South,2.96,3.61,75.341,78.393,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13551000
+4,Cow Hollow / Marina,31,Buchanan St,Chestnut St,Magnolia St,52,South,1.33,2.06,8.769,9.458,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3355000
+4,Cow Hollow / Marina,32,Buchanan St,Magnolia St,Lombard St,58,South,1.32,1.94,9.458,10.224,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3354000
+4,Cow Hollow / Marina,33,Buchanan St,Lombard St,Moulton St,47,South,0.91,1.50,10.224,10.652,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3353000
+4,Cow Hollow / Marina,34,Buchanan St,Moulton St,Greenwich St,53,South,1.18,1.82,10.652,11.280,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3352000
+4,Cow Hollow / Marina,35,Buchanan St,Greenwich St,Pixley St,52,South,1.86,2.89,11.280,12.248,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3351000
+4,Cow Hollow / Marina,36,Buchanan St,Pixley St,Filbert St,52,South,2.61,4.06,12.248,13.607,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3350000
+4,Cow Hollow / Marina,37,Buchanan St,Filbert St,Union St,105,South,4.68,5.68,13.607,18.520,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3349000
+4,Cow Hollow / Marina,38,Buchanan St,Union St,Green St,105,South,11.50,15.58,18.520,30.593,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3348000
+4,Cow Hollow / Marina,39,Buchanan St,Green St,Vallejo St,105,South,17.73,24.86,30.593,49.211,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3347000
+4,Cow Hollow / Marina,40,Buchanan St,Vallejo St,Broadway,108,South,16.90,23.92,49.211,67.463,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3346000
+4,Cow Hollow / Marina,41,Buchanan St,Broadway,Pacific Ave,103,South,8.92,10.87,67.463,76.648,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3345000
+4,Cow Hollow / Marina,42,Chestnut St,Steiner St,Fillmore St,147,East,0.88,1.00,5.191,6.480,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3977000 3978000
+4,Cow Hollow / Marina,43,Chestnut St,Fillmore St,Webster St,146,East,0.86,0.99,6.480,7.741,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3976000
+4,Cow Hollow / Marina,44,Chestnut St,Webster St,Buchanan St,147,East,0.70,0.80,7.741,8.769,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3975000
+4,Cow Hollow / Marina,45,Magnolia St,Webster St,Buchanan St,147,East,0.65,0.74,8.501,9.458,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8624000
+4,Cow Hollow / Marina,46,Lombard St,Steiner St,Fillmore St,147,East,0.01,0.01,7.446,7.457,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8460101 8460201
+4,Cow Hollow / Marina,47,Lombard St,Fillmore St,Webster St,146,East,1.28,1.46,7.457,9.321,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8459101 8459201
+4,Cow Hollow / Marina,48,Lombard St,Webster St,Buchanan St,147,East,0.61,0.70,9.321,10.224,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8458101 8458201
+4,Cow Hollow / Marina,49,Moulton St,Steiner St,Fillmore St,147,East,0.05,0.06,7.835,7.915,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9409000
+4,Cow Hollow / Marina,50,Moulton St,Fillmore St,Webster St,146,East,1.16,1.32,7.915,9.604,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9408000
+4,Cow Hollow / Marina,51,Moulton St,Webster St,Buchanan St,147,East,0.71,0.82,9.604,10.652,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,9407000
+4,Cow Hollow / Marina,52,Greenwich St,Steiner St,Fillmore St,147,East,0.11,0.12,8.329,8.489,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6519000
+4,Cow Hollow / Marina,53,Greenwich St,Fillmore St,Webster St,146,East,1.07,1.22,8.489,10.049,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6518000
+4,Cow Hollow / Marina,54,Greenwich St,Webster St,Buchanan St,147,East,0.84,0.96,10.049,11.280,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6517000
+4,Cow Hollow / Marina,55,Pixley St,Steiner St,Fillmore St,147,East,0.51,0.58,9.231,9.981,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,10505000
+4,Cow Hollow / Marina,56,Pixley St,Webster St,Fillmore St,146,West,-1.23,-1.41,11.779,9.981,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,10504000
+4,Cow Hollow / Marina,57,Pixley St,Webster St,Buchanan St,147,East,0.32,0.37,11.779,12.248,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10503000
+4,Cow Hollow / Marina,58,Filbert St,Steiner St,Fillmore St,147,East,0.80,0.91,10.396,11.569,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5522000
+4,Cow Hollow / Marina,59,Filbert St,Fillmore St,Webster St,146,East,1.37,1.56,11.569,13.564,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5521000
+4,Cow Hollow / Marina,60,Filbert St,Webster St,Buchanan St,147,East,0.03,0.03,13.564,13.607,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,5520000
+4,Cow Hollow / Marina,61,Union St,Steiner St,Fillmore St,147,East,3.06,3.50,13.973,18.468,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12872000
+4,Cow Hollow / Marina,62,Union St,Fillmore St,Webster St,146,East,1.28,1.47,18.468,20.338,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12871000
+4,Cow Hollow / Marina,63,Union St,Webster St,Buchanan St,147,East,-1.24,-1.42,20.338,18.520,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12870000
+4,Cow Hollow / Marina,64,Green St,Steiner St,Fillmore St,147,East,5.06,5.79,23.438,30.883,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6475000
+4,Cow Hollow / Marina,65,Green St,Fillmore St,Webster St,146,East,2.79,3.19,30.883,34.955,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6474000
+4,Cow Hollow / Marina,66,Green St,Webster St,Buchanan St,147,East,-2.97,-3.40,34.955,30.593,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,6473000
+4,Cow Hollow / Marina,67,Vallejo St,Steiner St,Fillmore St,147,East,9.32,10.66,38.370,52.070,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13116000
+4,Cow Hollow / Marina,68,Vallejo St,Fillmore St,Webster St,146,East,0.94,1.08,52.070,53.447,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13115000
+4,Cow Hollow / Marina,69,Vallejo St,Webster St,Buchanan St,147,East,-2.88,-3.30,53.447,49.211,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,13114000
+4,Cow Hollow / Marina,70,Broadway,Steiner St,Fillmore St,147,East,12.91,17.04,53.321,72.301,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3178000
+4,Cow Hollow / Marina,71,Broadway,Fillmore St,Webster St,146,East,2.08,2.38,72.301,75.341,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3177000
+4,Cow Hollow / Marina,72,Broadway,Webster St,Buchanan St,147,East,-5.36,-6.13,75.341,67.463,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3176000
+4,Cow Hollow / Marina,73,Pacific Ave,Steiner St,Fillmore St,147,East,4.05,4.63,67.995,73.943,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10155000
+4,Cow Hollow / Marina,74,Pacific Ave,Fillmore St,Webster St,146,East,3.05,3.49,73.943,78.393,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10154000
+4,Cow Hollow / Marina,75,Pacific Ave,Webster St,Buchanan St,147,East,-1.19,-1.36,78.393,76.648,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10153000
+5,Chinatown / Nob Hill,0,Waverly Pl,Clay St,Sacramento St,99,South,-0.11,-0.14,26.524,26.411,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,13464000
+5,Chinatown / Nob Hill,1,Jones St,Clay St,Washington St,99,North,-1.09,-1.35,102.419,101.336,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Northbound,Southbound closed in game,7581000
+5,Chinatown / Nob Hill,2,Jones St,Pleasant St,Clay St,50,North,-0.64,-1.02,102.741,102.419,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Northbound,Southbound closed in game,7580000
+5,Chinatown / Nob Hill,3,Jones St,Pleasant St,Sacramento St,49,South,1.26,2.03,102.741,103.360,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7579000
+5,Chinatown / Nob Hill,4,Jones St,Sacramento St,California St,105,South,-11.24,-14.96,103.360,91.555,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,7578000
+5,Chinatown / Nob Hill,5,Taylor St,Washington St,Clay St,99,South,4.59,5.64,77.316,81.856,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12444000
+5,Chinatown / Nob Hill,6,Taylor St,Clay St,Pleasant St,50,South,3.39,5.39,81.856,83.553,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12443000
+5,Chinatown / Nob Hill,7,Taylor St,Pleasant St,Sacramento St,49,South,4.34,6.97,83.553,85.678,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12442000
+5,Chinatown / Nob Hill,8,Taylor St,Sacramento St,California St,105,South,-0.77,-0.94,85.678,84.866,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12441000
+5,Chinatown / Nob Hill,9,Taylor St,Pine St,California St,107,North,18.50,27.20,65.074,84.866,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Northbound,Northbound,,12440000
+5,Chinatown / Nob Hill,10,Sproule Ln,Clay St,Cushman St / Sacramento St,99,South,9.90,12.18,75.132,84.933,LiDAR node,Mean of 2 LiDAR nodes,Estimated between nodes,Southbound,Southbound,,12056000
+5,Chinatown / Nob Hill,11,Cushman St,Sacramento St / Sproule Ln,California St,105,South,-0.46,-0.56,84.933,84.445,Mean of 2 LiDAR nodes,LiDAR node,Estimated between nodes,Southbound,Southbound,,4556000
+5,Chinatown / Nob Hill,12,Mason St,Clay St,Washington St,99,North,-11.54,-14.94,67.053,55.628,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Northbound,Northbound,,8816000 8817000
+5,Chinatown / Nob Hill,13,Mason St,Sacramento St,Clay St,99,North,-17.43,-22.64,84.305,67.053,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Northbound,Northbound,,8813000 8814000 8815000
+5,Chinatown / Nob Hill,14,Mason St,Sacramento St,California St,105,South,-0.33,-0.40,84.305,83.957,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,8812000
+5,Chinatown / Nob Hill,15,Mason St,California St,Pine St,107,South,-17.31,-23.21,83.957,65.435,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Southbound,Southbound,,8810000 8811000
+5,Chinatown / Nob Hill,16,Wetmore St,Washington St,Clay St,99,South,12.75,17.77,50.884,63.510,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,13593000
+5,Chinatown / Nob Hill,17,Codman Pl,Washington St,Clay St,99,South,9.91,12.19,47.956,57.765,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,4226000
+5,Chinatown / Nob Hill,18,Powell St,Washington St,Clay St,99,South,8.51,10.47,46.507,54.933,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Southbound,Northbound closed in game,10687000
+5,Chinatown / Nob Hill,19,Powell St,Clay St,Sacramento St,99,South,7.75,9.53,54.933,62.604,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10686000
+5,Chinatown / Nob Hill,20,Powell St,Sacramento St,California St,105,South,6.67,8.10,62.604,69.611,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,10685000
+5,Chinatown / Nob Hill,21,Powell St,California St,Pine St,107,South,-13.09,-18.72,69.611,55.605,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,10684000
+5,Chinatown / Nob Hill,22,Joice St,Clay St,Sacramento St,99,South,5.40,6.64,45.349,50.694,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,7561000
+5,Chinatown / Nob Hill,23,Joice St,Sacramento St,California St,105,South,8.36,10.15,50.694,59.471,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,7560000
+5,Chinatown / Nob Hill,24,Stockton St,Washington St,Clay St,99,South,4.93,6.07,31.199,36.082,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12205000
+5,Chinatown / Nob Hill,25,Stockton St,Clay St,Sacramento St,99,South,3.00,3.69,36.082,39.055,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,12204000
+5,Chinatown / Nob Hill,26,Stockton St,California St,Pine St,107,South,-0.31,-0.37,48.923,48.592,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Southbound,Northbound closed in game,12202000
+5,Chinatown / Nob Hill,27,Spofford St,Clay St,Washington St,99,North,-3.74,-4.61,31.099,27.392,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,12050000
+5,Chinatown / Nob Hill,28,Waverly Pl,Washington St,Clay St,99,South,2.87,3.53,23.687,26.524,LiDAR node,LiDAR node,Estimated between nodes,Southbound,Southbound,,13465000
+5,Chinatown / Nob Hill,29,Grant Ave,Clay St,Washington St,99,North,-2.76,-3.40,22.344,19.608,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6395000
+5,Chinatown / Nob Hill,30,Grant Ave,Sacramento St,Clay St,99,North,1.45,1.78,20.913,22.344,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6393000 6394000
+5,Chinatown / Nob Hill,31,Grant Ave,California St,Sacramento St,105,North,-5.15,-6.25,26.320,20.913,LiDAR node,LiDAR node,Estimated between nodes,Northbound,Northbound,,6392000
+5,Chinatown / Nob Hill,32,Washington St,Jones St,Taylor St,147,East,-16.34,-20.43,101.336,77.316,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,13425000
+5,Chinatown / Nob Hill,33,Washington St,Taylor St,Mason St,146,East,-14.85,-19.12,77.316,55.628,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,13424000
+5,Chinatown / Nob Hill,34,Washington St,Mason St,Wetmore St,73,East,-6.50,-8.71,55.628,50.884,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,13423000
+5,Chinatown / Nob Hill,35,Washington St,Wetmore St,Codman Pl,40,East,-7.32,-13.63,50.884,47.956,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,13422000
+5,Chinatown / Nob Hill,36,Washington St,Codman Pl,Powell St,34,East,-4.26,-9.36,47.956,46.507,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,13421000
+5,Chinatown / Nob Hill,37,Washington St,Stockton St,Powell St,147,West,10.41,13.41,31.199,46.507,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,13418000 13419000 13420000
+5,Chinatown / Nob Hill,38,Washington St,Spofford St,Stockton St,53,West,7.18,11.04,27.392,31.199,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,13417000
+5,Chinatown / Nob Hill,39,Washington St,Waverly Pl,Spofford St,42,West,8.82,15.78,23.687,27.392,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,13415000 13416000
+5,Chinatown / Nob Hill,40,Washington St,Grant Ave,Waverly Pl,47,West,8.68,14.32,19.608,23.687,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,13414000
+5,Chinatown / Nob Hill,41,Clay St,Jones St,Taylor St,147,East,-13.99,-17.04,102.419,81.856,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4101000
+5,Chinatown / Nob Hill,42,Clay St,Taylor St,Sproule Ln,65,East,-10.34,-15.10,81.856,75.132,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4100000
+5,Chinatown / Nob Hill,43,Clay St,Sproule Ln,Mason St,81,East,-9.97,-12.93,75.132,67.053,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,4099000
+5,Chinatown / Nob Hill,44,Clay St,Mason St,Wetmore St,73,East,-4.85,-6.50,67.053,63.510,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,4098000
+5,Chinatown / Nob Hill,45,Clay St,Wetmore St,Codman Pl,40,East,-14.36,-23.25,63.510,57.765,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4096000 4097000
+5,Chinatown / Nob Hill,46,Clay St,Codman Pl,Powell St,34,East,-8.33,-18.29,57.765,54.933,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,4095000
+5,Chinatown / Nob Hill,47,Clay St,Powell St,Joice St,73,East,-13.13,-17.16,54.933,45.349,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4093000 4094000
+5,Chinatown / Nob Hill,48,Clay St,Joice St,Stockton St,74,East,-12.52,-17.50,45.349,36.082,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4092000
+5,Chinatown / Nob Hill,49,Clay St,Stockton St,Spofford St,53,East,-9.40,-14.45,36.082,31.099,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,4091001 4091002
+5,Chinatown / Nob Hill,50,Clay St,Spofford St,Waverly Pl,42,East,-10.89,-17.30,31.099,26.524,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Eastbound,Eastbound,,4090000
+5,Chinatown / Nob Hill,51,Clay St,Waverly Pl,Grant Ave,47,East,-8.89,-14.68,26.524,22.344,LiDAR node,LiDAR node,Estimated between nodes,Eastbound,Eastbound,,4089000
+5,Chinatown / Nob Hill,52,Pleasant St,Taylor St,Jones St,147,West,13.05,15.95,83.553,102.741,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,10509000
+5,Chinatown / Nob Hill,53,Sacramento St,Taylor St,Jones St,147,West,12.03,15.50,85.678,103.360,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11240000
+5,Chinatown / Nob Hill,54,Sacramento St,Cushman St / Sproule Ln,Taylor St,65,West,1.15,1.60,84.933,85.678,Mean of 2 LiDAR nodes,LiDAR node,Estimated between nodes,Westbound,Westbound,,11239000
+5,Chinatown / Nob Hill,55,Sacramento St,Mason St,Cushman St / Sproule Ln,81,West,0.78,1.01,84.305,84.933,LiDAR node,Mean of 2 LiDAR nodes,Estimated between nodes,Westbound,Westbound,,11237000
+5,Chinatown / Nob Hill,56,Sacramento St,Powell St,Mason St,147,West,14.76,18.63,62.604,84.305,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11236000
+5,Chinatown / Nob Hill,57,Sacramento St,Joice St,Powell St,73,West,16.32,22.60,50.694,62.604,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11234000 11235000
+5,Chinatown / Nob Hill,58,Sacramento St,Stockton St,Joice St,74,West,15.73,23.63,39.055,50.694,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11233000
+5,Chinatown / Nob Hill,59,Sacramento St,Waverly Pl,Stockton St,95,West,13.31,17.05,26.411,39.055,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11230000 11231000 11232000
+5,Chinatown / Nob Hill,60,Sacramento St,Grant Ave,Waverly Pl,47,West,11.70,19.66,20.913,26.411,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Westbound,Westbound,,11229000
+5,Chinatown / Nob Hill,61,California St,Jones St,Taylor St,147,East,-4.55,-5.21,91.555,84.866,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3543000
+5,Chinatown / Nob Hill,62,California St,Taylor St,Cushman St,65,East,-0.65,-0.91,84.866,84.445,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3542000
+5,Chinatown / Nob Hill,63,California St,Cushman St,Mason St,81,East,-0.60,-0.78,84.445,83.957,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3541000
+5,Chinatown / Nob Hill,64,California St,Mason St,Powell St,147,East,-9.76,-11.17,83.957,69.611,LiDAR node,LiDAR node,Estimated between nodes,Two-way,Two-way,,3540000
+5,Chinatown / Nob Hill,65,California St,Powell St,Joice St,73,East,-13.89,-19.10,69.611,59.471,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Two-way,,3538000 3539000
+5,Chinatown / Nob Hill,66,California St,Joice St,Stockton St,74,East,-14.25,-21.50,59.471,48.923,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Eastbound,Westbound closed in game,3536000 3537000
+5,Chinatown / Nob Hill,67,California St,Stockton St,Grant Ave,142,East,-15.92,-21.00,48.923,26.320,LiDAR node,LiDAR node,Estimated from nodes and smoothed contours,Two-way,Eastbound,Westbound closed in game,3534000 3535000
+5,Chinatown / Nob Hill,68,Pine St,Mason St,Taylor St,146,West,-0.25,-0.28,65.435,65.074,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,10469000 10470000
+5,Chinatown / Nob Hill,69,Pine St,Powell St,Mason St,147,West,6.69,7.65,55.605,65.435,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,10468000
+5,Chinatown / Nob Hill,70,Pine St,Stockton St,Powell St,147,West,4.77,5.46,48.592,55.605,LiDAR node,LiDAR node,Estimated between nodes,Westbound,Westbound,,10466000 10467000

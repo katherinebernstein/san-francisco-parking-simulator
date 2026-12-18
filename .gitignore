@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.DS_Store
+.vite/
+
+.cache/
+__pycache__/
+.codex/
+.env
+.env.*
+
+# Offline builds, reference material and local production notes.
+/release/
+/concepts/*
+!/concepts/gameplay/
+/First-pass.md
+/public/audio/sources.json
+/tools/*.py
+!/tools/*_data.py
+/tools/*.html
+/tools/*.json
+/tests/test_street_photos.py

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 474" font-family="'Helvetica Neue', Arial, sans-serif">
+<title>San Francisco Parking Simulator</title>
+<defs>
+  <linearGradient id="rim" x1=".09" x2=".9" y1="0" y2="1">
+    <stop stop-color="#acb0ad"/><stop offset=".08" stop-color="#404648"/><stop offset=".3" stop-color="#171c20"/>
+    <stop offset=".55" stop-color="#777874"/><stop offset=".72" stop-color="#181a1b"/><stop offset="1" stop-color="#646259"/>
+  </linearGradient>
+  <linearGradient id="case" x2=".14" y2="1">
+    <stop stop-color="#474c50"/><stop offset=".05" stop-color="#202429"/><stop offset=".58" stop-color="#10141b"/>
+    <stop offset=".87" stop-color="#242528"/><stop offset="1" stop-color="#131418"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".75" y2="1">
+    <stop stop-color="#c5cacf"/><stop offset=".26" stop-color="#f9f8ee"/><stop offset=".52" stop-color="#eeece5"/>
+    <stop offset=".85" stop-color="#e2e2dc"/><stop offset="1" stop-color="#c2c3c0"/>
+  </linearGradient>
+  <linearGradient id="side" x2="0" y2="1">
+    <stop stop-color="#151a1d"/><stop offset=".68" stop-color="#fbfbf6"/><stop offset="1" stop-color="#858480"/>
+  </linearGradient>
+  <radialGradient id="screw" cx=".33" cy=".26" r=".7">
+    <stop stop-color="#fcfcf4"/><stop offset=".4" stop-color="#c4c7c3"/><stop offset=".7" stop-color="#888687"/><stop offset=".94" stop-color="#4b4d4a"/><stop offset="1" stop-color="#797a76"/>
+  </radialGradient>
+  <linearGradient id="blue" x2=".05" y2="1">
+    <stop stop-color="#143869"/><stop offset=".37" stop-color="#143162"/><stop offset="1" stop-color="#0b2040"/>
+  </linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <filter id="blur" x="-.1" y="-.2" width="1.2" height="1.5"><feGaussianBlur stdDeviation="3"/></filter>
+  <g id="bolt">
+    <rect x="-28" y="-11" width="56" height="21" rx="10" fill="#535456" stroke="#fbf9eb" stroke-width="2"/>
+    <rect x="-26" y="-10" width="52" height="16" rx="8" fill="#141719"/>
+    <circle cy="3" r="18" fill="#16171b" opacity=".5" filter="url(#blur)"/>
+    <circle r="17" fill="url(#side)" stroke="#55504a" stroke-width="2"/>
+    <circle r="13" fill="url(#screw)" stroke="#454445"/>
+    <path d="M-8-2h6v-6h4v6h6v4h-6v6h-4v-6h-6Z" fill="#343636"/>
+  </g>
+  <!-- Drawn brush lettering. Downstrokes taper into the following letter. -->
+  <path id="a" fill-rule="evenodd" d="M24 38Q21 32 15 34C5 36-1 49 0 60Q2 78 18 63L22 58Q19 80 41 53L40 50Q24 68 30 49L34 34L26 35ZM22 43C22 36 16 35 11 48C6 63 10 67 18 55Q22 49 22 43Z"/>
+  <path id="n" d="M0 68L6 35L15 34L11 51Q26 25 33 37C36 43 24 62 30 61Q35 61 43 49L45 52C33 71 16 75 20 58L25 42Q17 44 9 67Z"/>
+  <path id="c" d="M25 47C39 27 9 28 2 49C-5 74 19 74 38 51L37 48C18 67 5 67 13 46C19 32 26 35 20 46Q21 49 25 47Z"/>
+  <g id="city" fill="#bc2e28" transform="translate(220 39) skewX(-17) scale(1.24 1.08)">
+    <path d="M52 25C79 -2 24 -3 12 23C1 45 60 48 41 62C26 73 -1 61 13 48C-3 48 -5 67 16 71C46 77 71 57 39 40C28 33 13 29 23 19C40 2 67 5 46 24Q47 28 52 25Z"/>
+    <use href="#a" x="53"/><use href="#n" x="88"/>
+    <path d="M136 26C116 -5 204 13 223 0C218 18 136 7 140 24ZM173 16Q159 78 137 77Q158 72 161 17ZM195 34Q146 34 142 47Q169 39 191 40Z"/>
+    <path d="M170 56Q183 42 184 35Q191 22 194 35L192 40L209 34L209 39C193 62 199 69 216 49L218 52C202 75 182 74 196 45L189 46L172 59Z"/>
+    <use href="#a" x="210"/><use href="#n" x="245"/>
+    <use href="#c" x="283"/>
+    <path d="M320 35L329 34C321 63 319 73 345 42L346 46C328 74 310 76 314 56Z"/>
+    <ellipse cx="328" cy="22" rx="5.1" ry="6.2"/>
+    <path d="M344 43C350 23 360 30 351 39C352 52 370 59 340 70L333 65C351 61 345 54 346 46L337 56L335 53ZM345 67Q363 59 369 47L371 50Q361 65 345 67Z"/>
+    <use href="#c" x="363"/>
+    <path fill-rule="evenodd" d="M427 45C429 30 404 27 398 51C392 78 422 73 426 50Q438 54 448 40Q436 47 427 45ZM419 44L422 49C412 76 398 65 414 42Q420 34 419 44Z"/>
+    <path d="M40 88C153 67 295 73 419 79Q281 78 173 84C128 86 77 90 38 96Q20 95 40 88Z"/>
+  </g>
+  <!-- Seven independently spaced, stamped characters. -->
+  <path id="registration" fill="none" stroke-linecap="round" stroke-linejoin="round" d="
+    M82 309V160H133Q151 160 151 180V211Q151 232 133 232H82
+    M197 309L226 160H239L267 309M208 259H254
+    M318 309V160H367Q386 160 386 179V211Q386 232 368 232H318M353 233L389 309
+    M441 160V309M441 250L506 160M466 217L510 309
+    M569 160V309
+    M628 309V160L697 309V160
+    M818 192V180Q818 160 796 160H769Q747 160 747 181V288Q747 309 769 309H796Q818 309 818 288V242H790"/>
+</defs>
+<rect x="4" y="7" width="892" height="462" rx="42" fill="#101015" stroke="url(#rim)" stroke-width="6"/>
+<rect x="5" y="4" width="890" height="456" rx="40" fill="url(#case)" stroke="url(#rim)" stroke-width="5"/>
+<rect x="18" y="18" width="864" height="399" rx="28" fill="url(#side)"/>
+<rect x="22" y="22" width="856" height="390" rx="24" fill="url(#metal)" stroke="#111415" stroke-width="3"/>
+<rect x="35" y="34" width="830" height="366" rx="21" stroke="url(#side)" stroke-opacity=".43" stroke-width="5" fill="none"/>
+<g transform="translate(57 53) rotate(-1)">
+  <rect width="90" height="54" rx="3" fill="#244376"/>
+  <text x="45" y="40" font-weight="800" font-size="36" text-anchor="middle" fill="#fafaff">SEP</text>
+</g>
+<g transform="translate(751 54) rotate(1)">
+  <rect x="-2" y="1" width="97" height="57" rx="3" fill="#8c979f"/>
+  <rect width="96" height="56" rx="2" fill="#f4bc2d" stroke="#d39609"/>
+  <text x="48" y="37" font-size="32" text-anchor="middle" font-weight="900" fill="#211e1c">2026</text>
+  <text x="48" y="50" font-size="10" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#463511">SF 0912 0652</text>
+</g>
+<use href="#city" transform="translate(46 3) scale(.879 .97)"/>
+<use href="#registration" y="5" x="1.8" stroke="#151519" stroke-width="29" opacity=".5" filter="url(#blur)"/>
+<use href="#registration" y="-2" stroke="#fff" stroke-width="32"/>
+<use href="#registration" y="1" stroke="#c2c6c8" stroke-width="29"/>
+<use href="#registration" stroke="#3b4659" stroke-width="25"/>
+<use href="#registration" y="-1" stroke="url(#blue)" stroke-width="23"/>
+<text x="457" y="382" text-anchor="middle" font-size="43" font-weight="800" textLength="401" lengthAdjust="spacingAndGlyphs" letter-spacing="12" fill="#1d3657">SIMULATOR</text>
+<use href="#bolt" transform="translate(195 55) rotate(15)"/>
+<use href="#bolt" transform="translate(705 55) rotate(-19)"/>
+<use href="#bolt" transform="translate(195 374) rotate(24)"/>
+<use href="#bolt" transform="translate(705 374) rotate(-9)"/>
+<text x="452" y="448" text-anchor="middle" textLength="594" lengthAdjust="spacingAndGlyphs" font-size="26" font-weight="700" letter-spacing="2" fill="#eeeae2">MY OTHER CAR IS THE 30 STOCKTON</text>
+<rect x="6" y="6" width="888" height="458" rx="39" filter="url(#grain)" opacity=".133" style="mix-blend-mode:multiply"/>
+</svg>
