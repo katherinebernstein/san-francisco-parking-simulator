@@ -332,6 +332,12 @@ def compile_map(n, spec, heights, addresses):
                           length=size, heights=[height[start], height[end]], cnn=ids,
                           oneWay=sum(legal), fromStreet=label(h0), toStreet=label(h1),
                           curbs=curblines(ids, curbs, local, size / length, size))
+            # The single CNN is bidirectional, but the two-way approach from
+            # Webster ends at the garage apron. Signs at Fillmore prohibit
+            # entering from the west. Only westbound traffic can go through.
+            if n == 4 and ids == [9408000]:
+                record['oneWay'] = -1
+                record['oneWayEnd'] = 92.49
             if len(nodes[start]) > 1 or len(nodes[end]) > 1:
                 record['nodeCounts'] = [len(nodes[start]), len(nodes[end])]
             if not record['curbs']:

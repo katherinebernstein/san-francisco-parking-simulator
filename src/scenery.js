@@ -1,4 +1,5 @@
 import {cowStreet} from './cow-streets.js'
+import {moultonPlan} from './moulton.js'
 import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
 import {patriciasGreen} from './patricias-green.js'
@@ -115,7 +116,7 @@ export function buildStreetscape(parent,road,block,side,art) {
   const taylor=id===5&&name==='Taylor'&&index===6
   const linden=id===3&&index===78
   const plaza=id===3&&side===1&&[72,73].includes(index)
-  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)||id===3&&name==='Linden'
+  const residential=id===1&&[33,34,37,40,41,44,45,71,72,77,78].includes(index)||id===3&&name==='Linden'||id===4&&name==='Moulton'
   const footprints=footprintRow(id,index,side)
   const d=road.destination
   const reserve=d.block===index && d.side===side?d:null
@@ -130,8 +131,9 @@ export function buildStreetscape(parent,road,block,side,art) {
   function lots(startAt,endAt) {
     const span=endAt-startAt
     if (span<4.76) return
-    const plan=surveyed?frontages(block,side,startAt,endAt):
+    let plan=surveyed?frontages(block,side,startAt,endAt):
       district.painted?null:lotPlan(footprints,startAt,endAt)
+    if(id===4)plan=moultonPlan(plan,index,side,startAt,endAt)
     if(linden||plaza)lindenPlan(plan,index,side)
     // Plain Jane and the salon share a continuous upper story. Preserve
     // the wide corner footprint instead of splitting it into two houses.
@@ -156,7 +158,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       const school=id===1&&index===41&&side===1&&a===start
       const onGreen=plaza&&(index===72?b===end:a===start)||id===3&&b===end&&(index===77||index===87&&side===-1)
       const onGough=id===3&&(index===36||index===79&&side===-1&&b<=34.61)
-      const set=cross||surveyed||school||linden||onGreen||onGough||(id===4&&[0,11,12,13,14,15].includes(index))?0:random()*.449
+      const set=cross||surveyed||school||linden||onGreen||onGough||(id===4&&[0,11,12,13,14,15,22,23,47,49,50,51,53].includes(index))?0:random()*.449
       const corner=cross&&!cross.legacy?{
         side:outside,
         grade:x=>{
@@ -200,7 +202,8 @@ export function buildStreetscape(parent,road,block,side,art) {
 
   const theater=surveyed && block.z===105 && side===-1
   const mill=surveyed && block.z===0 && side===-1
-  const clear=theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
+  const postOffice=id===4&&index===47&&side===1
+  const clear=postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
   if(linden)lindenGarden(p,block,side,random)
   else furniture(p,block,side,random,id,clear,district.avenue)

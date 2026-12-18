@@ -170,6 +170,7 @@ export function buildStreet(scene,d,road,art) {
   const pave=std(0xc6bcaf,{map:art.concrete_pavement_02,normalMap:art['concrete_pavement_02-n'],normalScale:new T.Vector2(.42,.42),side:T.DoubleSide})
   const concrete=std(0xc8c3b9,{map:art.brushed_concrete,side:T.DoubleSide}), red=std(0xe44738,{map:art.brushed_concrete,side:T.DoubleSide})
   const stripe=std(0xffc34d,{side:T.DoubleSide}),cw=std(0xefeade,{side:T.DoubleSide}),tar=std(0x514d49,{side:T.DoubleSide})
+  let stopPaint
   const orangeCone=std(0xed7627)
   const colors={loading:stripe,accessible:std(0x3477d8,{side:T.DoubleSide}),passenger:cw,special:red}
   const asphalt=std(0xc5c6c9,{map:art.asphalt_02,normalMap:art['asphalt_02-n'],normalScale:new T.Vector2(.37,.37),roughness:.94,side:T.DoubleSide})
@@ -225,15 +226,47 @@ export function buildStreet(scene,d,road,art) {
     for(const walk of block.walks){
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,cw,.012)
     }
-    const alley=block.name==='Valparaiso'||block.name==='Roach'||block.name==='Linden'
+    const alley=['Valparaiso','Roach','Linden','Moulton'].includes(block.name)
     const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
     if(cable)for(const z of [-2.19,.97]){
       // Split at the same grade transitions as the asphalt.
       for(const [a,b] of [[0,lo],[lo,hi],[hi,length]])strip(a,b,z-.84,z+.84,track,.02)
     }
-    if(!block.oneWay&&!alley){
-      for(const z of [-.48,-.74])strip(12,length-12,z,z+.098,stripe,.012)
-      for(let i=15;i<length-12;i+=5.9)box(group,cream,.096,.02,.09,i,y(i)+.021,-.565)
+    if((!block.oneWay&&!alley)||block.oneWayEnd){
+      const start=block.oneWayEnd??12
+      for(const z of [-.48,-.74])strip(start,length-12,z,z+.098,stripe,.012)
+      for(let i=start+3;i<length-12;i+=5.9)box(group,cream,.096,.02,.09,i,y(i)+.021,-.565)
+    }
+    if(block.oneWayEnd){
+      // The westbound arrows continue past the last garage exit.
+      for(const x of [23,block.oneWayEnd-7]){
+        const at=(u,v)=>[x+u,y(x+u)+.018,-2.45+v]
+        strip(x,x+2.48,-2.61,-2.29,cw,.018)
+        quad(group,cw,at(0,.77),at(0,-.77),at(-1.55,-.025),at(-1.55,.025))
+      }
+    }
+    if(id===4&&block.name==='Moulton'){
+      // Both approaches stop at each of these two cross streets. Orient
+      // the pavement stencil in the travel direction on the local grade.
+      if(!stopPaint){
+        const [map,g]=canvas(512,256)
+        g.fillStyle='#efeade'
+        g.textAlign='center'
+        g.font='900 297px Arial'
+        g.fillText('STOP',256,234,495)
+        stopPaint=std(0xffffff,{map,alphaTest:.52})
+      }
+      for(const {dir,offset} of block.lanes){
+        const cross=dir===1?block.toStreet:block.fromStreet
+        if(cross!=='Fillmore'&&cross!=='Webster')continue
+        const limit=dir===1?hi-3:lo+3
+        const at=(u,v)=>{
+          const x=limit-dir*u
+          return [x,y(x)+.018,dir*(offset+v)]
+        }
+        quad(group,cw,at(.2,-1.73),at(.2,1.73),at(0,1.73),at(0,-1.73))
+        quad(group,stopPaint,at(3.524,-1.322),at(3.524,1.322),at(1,1.322),at(1,-1.322))
+      }
     }
     for(const {side,z,zones} of block.sides){
       for(const zone of zones){

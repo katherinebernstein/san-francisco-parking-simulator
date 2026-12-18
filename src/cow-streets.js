@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
+import {moultonStreet} from './moulton.js'
 
 // Street references and survey limitations are listed in
 // concepts/streetscape-review/cow.md. Dimensions are in chapter meters.
@@ -35,7 +36,7 @@ const fronts={
     [17,24,'Taqueria entry',0xe99d69,0x0b7354,-.035,6.78,0]
   ],
   '13/-1':[
-    [15,23,'Dad & Sons',0xc0b7a1,0x393633,-.22,7.65,1,'paired'],
+    [9,15,'Dad & Sons',0xb37656,ivory,.09,7.73,1,'twin'],
     [23,33,'Rockwell',0xd3cdbc,iron,.09,8.98,1,'paired']
   ],
   '13/1':[
@@ -82,9 +83,10 @@ const labels={
   'Hot 8 Yoga':['HOT  8  YOGA','#464448','#e9e6db'],
   'Westwood':['W E S T W O O D','#e7c897','#362c29'],
   'Taqueria':['TAQUERIA','#fffbea','#1e2022'],
-  'Dad & Sons':['DAD & SONS MARKET','#fdf4d7','#2e4b38'],
+  'Dad & Sons':['Dad & Sons Market','#972f24','#fbf3de'],
   'Rockwell':['R O C K W E L L','#dec6a0','#252324'],
-  'FedEx Office':['FedEx Office','#f2e8d6','#29282b'],
+  'FedEx Office':['FedEx Office','#383047','#f2efe6'],
+  'Studio':['[solidcore]','#242426','#f2efe6'],
   'PlumpJack':['PlumpJack Wines & Spirits','#f9e8ce','#283e60'],
   'Lilikoi':['L I L I K O I','#ffe5ae','#24262b'],
   'Crenn':['A T E L I E R   C R E N N','#e8decf','#3b3433'],
@@ -159,7 +161,7 @@ export function cowMaterials(){
     g.fillStyle=shine;g.fillRect(x,y,512,128)
     g.fillStyle=ink
     const serif=['Good Life','Hardware','PlumpJack','Marina Greens','Crenn'].includes(key)
-    g.font=serif?'bold 84px Georgia':'bold 81px Arial'
+    g.font=key==='Dad & Sons'?'italic bold 88px Georgia':serif?'bold 84px Georgia':'bold 81px Arial'
     g.fillStyle='#140f1055';g.fillText(name,x+258,y+71,481)
     g.fillStyle=ink;g.fillText(name,x+256,y+67,481)
     if(serif)for(const h of [6,121])g.fillRect(x+4,y+h,504,2)
@@ -433,10 +435,17 @@ function frontage(p,w,h,grade,profile,hardwareLevel){
     p.box(trim,w,.143,.38,0,h-.064,.103)
     sign(p,name,0,h-1.226,.104,w*.695,.92)
     if(teal)canopy(p,0,y,w-1.012,jet,null)
-  }else if(['Wilder','Wilder annex','FedEx Office','Turtle Tower','Good Life','Dad & Sons','Paint','Westwood'].includes(name)){
-    const fabric=name.startsWith('Wilder')?wine:name==='Turtle Tower'||name==='Paint'?rust:name==='Dad & Sons'?0x2f523e:jet
+  }else if(name==='Dad & Sons'){
+    p.box(ivory,w-.064,.749,.291,0,y+.073,.176)
+    sign(p,name,0,y+.073,.33,w-.26,.675)
+  }else if(name==='FedEx Office'){
+    canopy(p,0,y-.14,w-.26,jet,null)
+    sign(p,name,0,h-.963,.117,4.81,.934)
+  }else if(name==='Studio'){
+    sign(p,name,0,h-.963,.117,w-.345,.934)
+  }else if(['Wilder','Wilder annex','Turtle Tower','Good Life','Paint','Westwood'].includes(name)){
+    const fabric=name.startsWith('Wilder')?wine:name==='Turtle Tower'||name==='Paint'?rust:jet
     canopy(p,0,y-.141,w-.36,fabric,name)
-    if(name==='FedEx Office')sign(p,name,0,h-.928,.119,4.68,.823)
   }else{
     const width=Math.min(w*.826,5.25)
     p.box(trim,width+.087,.675,.244,0,y,.145)
@@ -450,7 +459,7 @@ function frontage(p,w,h,grade,profile,hardwareLevel){
 
 export function cowStreet(lot,ctx){
   const profile=cowProfile(ctx)
-  if(!profile)return false
+  if(!profile)return moultonStreet(lot,ctx)
   const {width:w,depth:d,corner,block}=ctx
   const levels=pair.map(s=>ctx.grade(s*w/2))
   if(corner)for(const s of pair)levels.push(corner.grade(s*d/2))
@@ -480,12 +489,24 @@ export function cowStreet(lot,ctx){
     frontage(p.local(-club/2,0,0),green,h,x=>grade(x-club/2),
       {...profile,name:'Marina Greens',door:-.147,wall:bone,trim:plum})
     frontage(p.local(green/2,0,0),club,h,x=>grade(x+green/2),{...profile,door:.146})
+  }else if(name==='FedEx Office'){
+    // Both tenants use 3225. The studio occupies the northern corner.
+    const studio=w*.345,office=w-studio
+    frontage(p.local(-studio/2,0,0),office,h,x=>grade(x-studio/2),store)
+    frontage(p.local(office/2,0,0),studio,h,x=>grade(x+office/2),{...store,name:'Studio',door:.072})
   }else frontage(p,w,h,grade,store,hardwareLevel)
   if(corner){
     const q=p.local(cross*w/2,0,-d/2,cross*Math.PI/2)
     const sideGrade=x=>corner.grade(x)-base
     if(floors)upper(q,d,h,top,profile,true)
-    if(name==='PlumpJack'||name==='Garden return'){
+    if(name==='FedEx Office'||name==='Dad & Sons'){
+      q.box(wall,d,h+2,.871,0,(h-2)/2,-.409)
+      const studio=name==='FedEx Office'
+      const x=studio?-d*.329:d*.326
+      q.box(iron,1.2,2.65,.118,x,sideGrade(x)+1.31,.071)
+      if(studio)for(let j=0;j<4;j++)sash(q,-1.2+j*1.527,rise+3.17,1.13,1.68,ivory,j)
+      else q.panel('glass',0x8ca3ad,x,sideGrade(x)+1.42,.141,.96,2.18)
+    }else if(name==='PlumpJack'||name==='Garden return'){
       q.box(wall,d,h+2,.871,0,(h-2)/2,-.409)
       for(const s of pair)sash(q,s*d*.297,rise+1.949,d*.216,1.445,trim,s+1)
       q.box(iron,1.778,2.778,.098,0,sideGrade(0)+1.368,.075)

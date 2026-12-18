@@ -1,7 +1,7 @@
 // District coordinates: east is +x, south is +z. Every block also has a
 // street-local frame so the same tire, apron and sign checks work both ways.
 import {venue,walkingRoutes,walkMeters} from './destination.js'
-import {bounds,center,clamp,curbSections,curbGaps,curbZ,inspect,intersects,terrain,crosswalks} from './drive.js'
+import {bounds,center,clamp,curbSections,curbGaps,curbZ,directionAt,inspect,intersects,terrain,crosswalks} from './drive.js'
 import {obstacles,endCurb,suggestRoutes} from './network.js'
 import {parkingSigns,withDinnerZone,stageStacks} from './parking-signs.js'
 import {noticesFor,movingDay} from './schedule.js'
@@ -116,7 +116,7 @@ export function createDistrict(data,extra,chapter=null){
       if(!block.oneWay)continue
       const q=block.local(b)
       if(Math.abs(q.z)<7.43&&q.x>block.lo+1&&q.x<block.hi-1&&
-          Math.cos(p.a-block.angle)*block.oneWay<-.65&&p.gear===1)return 'oneWay'
+          Math.cos(p.a-block.angle)*directionAt(block,q.x)<-.65&&p.gear===1)return 'oneWay'
     }
     return null
   }

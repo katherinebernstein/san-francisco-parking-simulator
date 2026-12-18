@@ -60,6 +60,12 @@ export function reverseTrack(steer,distance,side){
     z:rearOffset-side*halfWidth*s+(Math.abs(k)<1e-6?distance:s/k)}
 }
 export const axes=a=>({c:Math.cos(a),s:Math.sin(a)})
+// Through lanes use block.oneWay. At a garage approach the rule can
+// change before the next intersection, for both driving and parking.
+export function directionAt(block,x){
+  if(!block?.oneWay||x>=(block.oneWayEnd??Infinity))return 0
+  return block.oneWay
+}
 export function center(p){const {c,s}=axes(p.a);return {x:p.x+rearOffset*c,z:p.z+rearOffset*s}}
 export function bounds(p){
   const {x,z}=center(p), {c,s}=axes(p.a),dx=halfLength*Math.abs(c)+halfWidth*Math.abs(s),dz=halfWidth*Math.abs(c)+halfLength*Math.abs(s)
@@ -203,7 +209,8 @@ export function inspect(p,data,context={}){
   if(intersection)cite('Blocking the intersection')
   if(double)cite('Double parked','Double parked · blocking traffic',true)
   else if(inTraffic)cite('Blocking a travel lane','Blocking a travel lane · towed',true)
-  if((block?.oneWay?c*block.oneWay<0:curbSide<0) && Math.abs(c)>eps)cite('Facing against traffic')
+  const dir=directionAt(block,b.x)
+  if((dir?c*dir<0:curbSide<0) && Math.abs(c)>eps)cite('Facing against traffic')
   if(skew>6+eps)cite('Not parallel with the curb','Not parallel · '+Math.ceil(skew-eps)+'° off')
   if(!(block&&intersection)&&(b.z0<curbZ(-1)-eps||b.z1>curbZ(1)+eps))cite('Over the curb')
   if(clearance>limit+eps)cite('More than 18 inches from the curb','Over 18 in · '+gaps.label)

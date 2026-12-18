@@ -235,4 +235,4 @@ export function buildPark(p, road, block, side, park, random) {
   }
 }
 
-export {tree as gardenTree,bench as parkBench}
+export {tree as gardenTree,palm as gardenPalm,bench as parkBench}

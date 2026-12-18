@@ -1,4 +1,4 @@
-import {clamp,wheelbase,rearOffset,carContact,center,setSignal} from './drive.js'
+import {clamp,wheelbase,rearOffset,carContact,center,setSignal,directionAt} from './drive.js'
 
 // A tangent arc joins the two offset traffic lanes. Distance along it is
 // measured in metres, negative on approach and increasing through the turn.
@@ -30,7 +30,7 @@ export function approaching(district,p){
   const b=district.at(p),cos=Math.cos(p.a-b.angle)
   if(Math.abs(cos)<.83)return null
   const lane=b.lanes[cos>0?0:1]
-  if(!lane.options.length||b.oneWay&&b.oneWay!==lane.dir)return null
+  if(!lane.options.length||directionAt(b,b.local(center(p)).x)===-lane.dir)return null
   const distance=b.length-lane.along(p)
   return distance<25&&distance>4?lane:null
 }
@@ -170,7 +170,7 @@ export function travelLane(road,p){
   if(p.gear!==1)return null
   const block=road.at(p)
   const dir=Math.cos(p.a-block.angle)>0?1:-1
-  if(block.oneWay&&block.oneWay!==dir)return null
+  if(directionAt(block,block.local(center(p)).x)===-dir)return null
   const lane=block.lanes[dir===1?0:1]
   const error=p.a-lane.a,offset=block.local(p).z*dir-lane.offset
   if(Math.cos(error)<.86||Math.abs(offset)>1.65)return null
@@ -188,7 +188,7 @@ function parkingSteering(road,p,input,dt){
       const pos=center(p),block=road.at(pos),along=block.local(pos).x
       // Both curbs are accessible on a one-way street. Don't count a
       // steering input in the middle of the intersection as pulling over.
-      towardCurb=along>block.lo&&along<block.hi&&(input.steer>0||block.oneWay!==0)
+      towardCurb=along>block.lo&&along<block.hi&&(input.steer>0||directionAt(block,along)!==0)
     }
     p.curbSteerTime=towardCurb?(p.curbSteerTime||0)+dt:0
     const signaling=p.signal*input.steer>0

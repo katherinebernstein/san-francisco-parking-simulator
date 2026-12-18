@@ -1,4 +1,5 @@
 import {cowMaterials} from './cow-streets.js'
+import {moultonMaterials} from './moulton.js'
 import {lindenMaterials} from './linden.js'
 import {missionMaterials} from './mission-streets.js'
 import {chinatownMaterials} from './chinatown-streets.js'
@@ -196,7 +197,7 @@ export function finishes(art,id) {
     m.bloom=bloom()
   }
   if(id===2)Object.assign(m,missionMaterials())
-  if(id===4)Object.assign(m,cowMaterials())
+  if(id===4)Object.assign(m,cowMaterials(),moultonMaterials())
   if(id===5)Object.assign(m,chinatownMaterials())
   cache.set(id,m)
   return m
