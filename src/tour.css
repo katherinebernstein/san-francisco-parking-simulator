@@ -85,13 +85,11 @@ main:has(#mirrors[hidden]) #pickNeighborhood{left:var(--edge);top:var(--edge)}
   position:absolute;bottom:clamp(13px,1.4vw,23px);right:clamp(11px,1.2vw,20px);
   color:var(--ink);font-size:23px;line-height:1
 }
-.postcard:hover,.postcard:focus-visible,.postcard.chosen{
+.postcard:hover,.postcard:focus-visible{
   z-index:1;color:#192a31;transform:translateY(-8px) rotate(0);box-shadow:0 0 0 3px #ffb74c,0 16px 25px #0408078a
 }
 .postcard:focus-visible{outline-offset:5px}
-#neighborhoods[aria-busy=true] .postcard:not(.chosen){opacity:.55}
-#neighborhoods[aria-busy=true] .postcard{cursor:wait;pointer-events:none}
-#tourLoading,#closeTour{font-size:15px;line-height:20px;padding:11px 22px;border:1px solid #fffae256;border-radius:30px}
+#closeTour{font-size:15px;line-height:20px;padding:11px 22px;border:1px solid #fffae256;border-radius:30px}
 #closeTour:hover{background:#ffffff10}
 @media(max-width:990px) and (min-height:780px){
   .postcards{padding-inline:4%;gap:26px}
@@ -155,6 +153,6 @@ main:has(#mirrors[hidden]) #pickNeighborhood{left:var(--edge);top:var(--edge)}
   .postcardBody{padding-block:7px 4px}
   .postcard strong{font-size:min(2.05vw,4.4vh);margin:4px 0 8px}
   .reservation{padding-top:6px;gap:2px}
-  #closeTour,#tourLoading{padding:7px 16px}
+  #closeTour{padding:7px 16px}
 }
 @media (prefers-reduced-motion:reduce){.postcard{transition:none}}

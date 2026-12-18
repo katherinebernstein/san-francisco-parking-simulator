@@ -48,20 +48,9 @@ export function tourMenu(tour,drive){
       </span>
       <span class="postcardArrow" aria-hidden="true">→</span>`
     button.querySelector('img').src=asset('/art/postcard-'+id+'.jpg')
-    button.onclick=async()=>{
-      if(dialog.getAttribute('aria-busy')==='true')return
-      dialog.setAttribute('aria-busy','true')
-      button.classList.add('chosen')
-      $('#tourLoading').hidden=false
-      $('#closeTour').hidden=true
-      try{await drive(id)}
-      finally{
-        dialog.close()
-        dialog.removeAttribute('aria-busy')
-        button.classList.remove('chosen')
-        $('#tourLoading').hidden=true
-        $('#closeTour').hidden=false
-      }
+    button.onclick=()=>{
+      dialog.close()
+      drive(id)
     }
     return button
   }
@@ -77,7 +66,6 @@ export function tourMenu(tour,drive){
     if(fromReport)$('#return').hidden=false
   }
   $('#closeTour').onclick=()=>dialog.close()
-  dialog.oncancel=e=>{if(dialog.getAttribute('aria-busy')==='true')e.preventDefault()}
   title()
   return {title,result,open,get visible(){return dialog.open}}
 }

@@ -4,11 +4,20 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#1b2428"/>
-  <meta name="description" content="Your friends got a table. Find a legal spot for 90 minutes in five San Francisco neighborhoods. A free 3D parking game for your browser."/>
+  <meta name="description" content="“You have arrived.” Your friends are at Original Joe’s. You’re on your third lap around Washington Square, reading four signs on one pole. Should’ve taken Muni."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="San Francisco Parking Simulator"/>
+  <meta property="og:description" content="“You have arrived.” Your friends are at Original Joe’s. You’re on your third lap around Washington Square, reading four signs on one pole. Should’ve taken Muni."/>
+  <meta property="og:url" content="https://katherinebernstein.github.io/san-francisco-parking-simulator/"/>
+  <meta property="og:image" content="https://katherinebernstein.github.io/san-francisco-parking-simulator/sf-preview.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="San Francisco Parking Simulator in orange lettering over a driver’s view down Union Street."/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f97436'/%3E%3Cpath d='M9 27V5h9a7.5 7.5 0 0 1 0 15h-4v7zm5-12h4a2.5 2.5 0 0 0 0-5h-4z' fill='%23fff3d7' fill-rule='evenodd'/%3E%3C/svg%3E"/>
   <title>San Francisco Parking Simulator</title>
-  <script type="module" crossorigin src="./assets/index-DrDPFEPJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CTzuh29I.css">
+  <script type="module" crossorigin src="./assets/index-CLgDcTGv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oSvSSW7R.css">
 </head>
 <body>
 <main>
@@ -19,7 +28,10 @@
       <div class="eyebrow">FIVE ROUTES &nbsp; / &nbsp; ONE RESERVATION</div>
       <h1>San Francisco <em>Parking Simulator</em></h1>
       <p>Your friends got a table.<br>Find a legal spot nearby for 90 minutes.</p>
-      <div id="load">Loading streets…</div>
+      <div id="load" role="status">
+        <div class="loadLabel"><span id="loadStage">Loading streets…</span><span id="loadCount"></span></div>
+        <progress id="loadProgress" aria-labelledby="loadStage" max="5" value="0"></progress>
+      </div>
       <div id="actions" hidden>
         <button id="play" class="mainBtn">Drive <span>→</span></button>
         <button id="demo">Watch a park</button>
@@ -276,8 +288,10 @@
     </header>
     <div id="routes"></div>
     <button id="closeTour">← &nbsp; Back</button>
-    <div id="tourLoading" role="status" hidden>Loading streets…</div>
   </div>
+</dialog>
+<dialog id="streetLoading" aria-label="Loading streets">
+  <div class="eyebrow">San Francisco Parking Simulator</div>
 </dialog>
 </body>
 </html>

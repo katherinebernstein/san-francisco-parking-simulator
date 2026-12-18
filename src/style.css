@@ -34,6 +34,24 @@ h1 em{display:block;white-space:nowrap}
 h2{font-size:clamp(42px,7.7vh,72px)}
 p{font-size:clamp(16px,1.36vw,24px);font-weight:450;line-height:1.42;letter-spacing:-.02em}
 #actions,#load{margin-top:32px;min-height:54px;display:flex;gap:21px;align-items:center}
+#streetLoading{
+  width:min(395px,90vw);padding:26px 28px;border:1px solid #fff4df33;border-radius:16px;
+  color:#fff8e8;background:#111c22;box-shadow:0 14px 60px #05060955
+}
+#streetLoading::backdrop{background:#080f16b8;backdrop-filter:blur(6px)}
+#streetLoading .eyebrow{color:#ffac6d;text-transform:uppercase;font-size:10px;line-height:1.5;letter-spacing:.14em}
+#streetLoading #load{margin-top:17px;min-height:0}
+#load{width:min(335px,100%);flex-direction:column;justify-content:center;align-items:stretch;gap:12px}
+.loadLabel{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-weight:550}
+#loadCount{font-variant-numeric:tabular-nums;font-size:.83em;color:#ffda92;white-space:nowrap}
+#loadProgress{display:block;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#fffae538;accent-color:#ffcf74}
+#loadProgress::-webkit-progress-bar{background:transparent}
+#loadProgress::-webkit-progress-value{background:linear-gradient(90deg,#f97436,#ffcf74);border-radius:8px}
+#loadProgress::-moz-progress-bar{background:linear-gradient(90deg,#f97436,#ffcf74);border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+  #loadStage{animation:loadingPulse 1.6s ease-in-out infinite alternate}
+  @keyframes loadingPulse{from{opacity:.74}to{opacity:1}}
+}
 .mainBtn{background:#ffcf74;color:#251f16;border-radius:80px;font-weight:650;padding:15px 26px;min-width:125px;box-shadow:0 3px 10px #17100625}
 .mainBtn span{margin-left:36px}.mainBtn:hover{background:#ffdfa0;color:#231b10}
 .menuBar,.links{display:flex;align-items:center;gap:20px;font-size:14px;flex-wrap:wrap}

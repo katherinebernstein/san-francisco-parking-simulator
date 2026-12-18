@@ -14,7 +14,8 @@ import {fleet} from './fleet.js'
 import {curbView} from './curb-view.js'
 import {sense} from './sensors.js'
 import {dashboard} from './dashboard.js'
-import {buildStreet,loadArt,loadDistrictArt} from './scene.js'
+import {buildStreet,baseArtJobs,districtArtJobs} from './scene.js'
+import {streetLoader,afterPaint,waitForStreet} from './loading.js'
 import {makeCar} from './cabin.js'
 import {makeSound} from './audio.js'
 import {asset} from './asset.js'
@@ -27,6 +28,7 @@ import './report.css'
 import './titles/title.js'
 const $=q=>document.querySelector(q)
 const show=(s,on)=>$(s).hidden=!on
+const loading=streetLoader()
 const radioButton=$('#radio')
 const sound=makeSound(({muted,playing,available})=>{
   document.querySelectorAll('.sound').forEach(el=>{
@@ -169,10 +171,12 @@ function phaseTo(next){
   chapter.hidden=true
   panel.setMode(next,automatic)
 }
-function reset(mode,demo=false){
+function placeCar(mode,demo){
   replay=demo?parkingReplay(road):null
   p=replay?.player??spawn(mode==='drive'?destination.startX:undefined)
   if(destination.origin)Object.assign(p,destination.origin,{brunch:destination.brunch,offset:destination.offset})
+}
+function reset(mode,demo){
   chapterCard()
   automatic=demo;elapsed=0;modeTime=0;started=false;sigAt=0;beepAt=0;parkHold=0;idle=0;cutTime=null
   $('#signTime').disabled=demo
@@ -184,14 +188,13 @@ function reset(mode,demo=false){
   drawFleet=populate(road.cars)
   guide.clear()
   panel.clear();sensor=sense(p,road.cars);lastBeep=-1;accum=0
-  sound.stop();phaseTo(mode)
+  phaseTo(mode)
   if(mode==='drive'){
     sound.init()
     hint(demo?'Parking replay':assisted?'Pick a cruise speed or hold Gas':'Hold Gas or W to move',5)
     if(!demo){
       state.yaw=[0,-.52,-.56,-.56,-.82,.56][destination.id]
       state.pitch=[0,-.05,-.015,-.025,.045,.065][destination.id]
-      announceArrival(center(p))
     }
   }
 }
@@ -473,13 +476,14 @@ $('#pickNeighborhood').onclick=()=>{
   menu.open()
 }
 $('#neighborhoods').addEventListener('close',()=>{
-  if(phase==='drive'||phase==='walk')sound.init()
+  if(isReady&&(phase==='drive'||phase==='walk'))sound.init()
 })
 window.addEventListener('storage',()=>{if(phase==='title')menu.title()})
 
 function releaseScene(){
   if(!scene)return
   driver.dispose()
+  driver=null
   cube.dispose()
   const shared=new Set(Object.values(art))
   const trash=new Set()
@@ -498,36 +502,65 @@ function releaseScene(){
   document.querySelectorAll('.mapSign').forEach(el=>el.remove())
 }
 async function loadChapter(id,mode,demo=false){
-  if(road?.chapter.id===id){reset(mode,demo);return}
   isReady=false
-  show('#actions',false);show('#load',true)
+  sound.stop()
+  loading.begin(mode==='drive')
+  const changed=road?.chapter.id!==id
   const selected=chapterData(id,neighborhoods)
-  await loadDistrictArt(art,selected)
-  releaseScene()
-  scene=new T.Scene()
-  road=createDistrict(data,extra,selected)
-  destination=road.destination
-  guide=turnGuide(road)
-  renderNavigation=navigation(guide,chooseRoute)
-  populate=fleet(scene,road)
-  visibility=buildStreet(scene,data,road,art)
-  const pos=destination.origin??(mode==='drive'?spawn(destination.startX):spawn())
-  visibility(pos)
-  drawCurb=curbView($('#curbViewMap'),road,panel.readSign)
-  cube=new T.WebGLCubeRenderTarget(192,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const probe=new T.CubeCamera(.15,590,cube)
-  renderer.shadowMap.needsUpdate=true
-  probe.position.set(pos.x,road.y(pos.x,pos.z)+2.65,pos.z);probe.update(renderer,scene)
-  scene.environment=cube.texture;scene.environmentIntensity=id===5?.42:.72
-  driver=makeCar(scene,art,road)
+  const jobs=districtArtJobs(art,selected)
+  if(jobs.length)await loading.files(jobs)
+  loading.step(1,'Building the streets…')
+  await afterPaint()
+  if(changed){
+    releaseScene()
+    scene=new T.Scene()
+    road=createDistrict(data,extra,selected)
+    destination=road.destination
+    guide=turnGuide(road)
+    renderNavigation=navigation(guide,chooseRoute)
+    populate=fleet(scene,road)
+    visibility=buildStreet(scene,data,road,art)
+    drawCurb=curbView($('#curbViewMap'),road,panel.readSign)
+  }
+  placeCar(mode,demo)
+  const pos=center(p)
+  const dirty=await visibility.prepare(pos,(done,total)=>loading.step(1,'Building the streets…',done,total))
+  if(dirty)renderer.shadowMap.needsUpdate=true
+  if(changed){
+    loading.step(2,'Lighting the neighborhood…')
+    await afterPaint()
+    cube=new T.WebGLCubeRenderTarget(192,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
+    const probe=new T.CubeCamera(.15,590,cube)
+    renderer.shadowMap.needsUpdate=true
+    probe.position.set(pos.x,road.y(pos.x,pos.z)+2.65,pos.z);probe.update(renderer,scene)
+    scene.environment=cube.texture;scene.environmentIntensity=id===5?.42:.72
+  }
+  loading.step(3,'Setting up the car…')
+  await afterPaint()
+  if(changed)driver=makeCar(scene,art,road)
   reset(mode,demo);resize()
-  draw(true);isReady=true;shouldDraw=false
-  show('#actions',true);show('#load',false)
+  loading.step(4,'Rendering the first view…')
+  await afterPaint()
+  // A resize clears the drawing buffer, even while the GPU is busy.
+  do{
+    shouldDraw=false
+    draw(true)
+    await waitForStreet(renderer.getContext())
+  }while(shouldDraw)
+  loading.end()
+  if(mode==='drive')await afterPaint()
+  prev=performance.now()
+  isReady=true
+  if(mode==='drive'&&!demo)announceArrival(center(p))
 }
 function errorScreen(e){
   console.error(e)
+  loading.end()
   show('#finish',false);show('#start',true);show('#load',true);show('#actions',false)
-  $('#load').textContent='Could not load the drive. '+e.message
+  $('#load').textContent='Could not load the drive. '
+  const retry=document.createElement('button')
+  retry.className='mainBtn';retry.textContent='Reload';retry.onclick=()=>location.reload()
+  $('#load').append(retry)
 }
 async function driveChapter(id,demo=false){
   if(!isReady)return
@@ -555,14 +588,16 @@ async function init(){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate=false
   const json=path=>fetch(asset('/data/'+path+'.json')).then(r=>r.json())
-  ;[data,extra,neighborhoods,art]=await Promise.all([json('union'),json('district'),json('neighborhoods'),loadArt()])
+  art={}
+  ;[data,extra,neighborhoods]=await loading.files([json('union'),json('district'),json('neighborhoods'),...baseArtJobs(art)])
+  window.addEventListener('resize',resize)
   await loadChapter(1,'title')
-  window.addEventListener('resize',resize);requestAnimationFrame(tick)
+  requestAnimationFrame(tick)
 }
 $('#play').onclick=()=>start()
 $('#demo').onclick=()=>start(true)
 $('#nextChapter').onclick=()=>start()
-$('#retry').onclick=()=>{if(isReady&&phase==='finish'&&(automatic||!verdict.success))reset('drive',automatic)}
+$('#retry').onclick=()=>{if(isReady&&phase==='finish'&&(automatic||!verdict.success))driveChapter(destination.id,automatic)}
 for(const id of ['#home','#return'])$(id).onclick=()=>{
   if(!isReady)return
   phaseTo('title');loadChapter(1,'title').catch(errorScreen)
@@ -608,11 +643,10 @@ $('#start').addEventListener('click',e=>{
   if(isReady&&phase==='title'&&!e.target.closest('button,a'))sound.init(true)
 })
 window.addEventListener('keydown',e=>{
-  if(menu.visible||e.metaKey||e.ctrlKey||e.altKey)return
+  if(!isReady||menu.visible||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.code==='KeyH'&&!e.repeat&&(phase==='title'||phase==='help'||phase==='drive'&&!automatic)){
     toggleAssist();return
   }
-  if(!isReady)return
   if(e.code==='Escape'&&!e.repeat){
     if(panel.look()==='sign'){panel.closeLook();return}
     help();return
@@ -621,7 +655,7 @@ window.addEventListener('keydown',e=>{
   if(phase==='title'&&action==='KeyW'&&!e.repeat){start();return}
   if(e.code==='KeyT'&&!e.repeat){
     if(phase==='finish'&&!$('#retry').hidden)$('#retry').click()
-    else if(phase==='drive'||phase==='walk'||phase==='wide'&&!verdict.success)reset('drive',automatic)
+    else if(phase==='drive'||phase==='walk'||phase==='wide'&&!verdict.success)driveChapter(destination.id,automatic)
     return
   }
   if(e.code==='KeyN'&&!e.repeat&&phase==='drive'&&!automatic&&p.gear===1){toggleOrientation();return}
@@ -660,7 +694,7 @@ window.addEventListener('keyup',e=>{
   if(keys.has(e.code)&&mirrorKeys[e.code])panel.expand('')
   keys.delete(e.code)
 })
-window.addEventListener('blur',()=>{keys.clear();drag=null;if(!menu.visible&&['drive','knock','walk'].includes(phase))help()})
+window.addEventListener('blur',()=>{keys.clear();drag=null;if(isReady&&!menu.visible&&['drive','knock','walk'].includes(phase))help()})
 view.onpointerdown=e=>{if(!automatic&&!panel.onCanvas(e)){drag=[e.clientX,e.clientY];lookX=lookY=0;view.setPointerCapture(e.pointerId)}}
 view.onpointermove=e=>{panel.hover(e);if(drag){lookX=(drag[0]-e.clientX)*.0048;lookY=(drag[1]-e.clientY)*.0039}}
 view.onpointerup=view.onpointercancel=()=>{drag=null}

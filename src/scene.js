@@ -13,30 +13,28 @@ import {buildStreetscape} from './scenery.js'
 import {originalJoes} from './original-joes.js'
 import {buildRestaurant,loadVenueArt} from './restaurants.js'
 
-export async function loadDistrictArt(art,chapter){
-  if(!chapter.art)return
-  const load=async (name,extension='png')=>{
-    if(art[name])return
-    const map=await new T.TextureLoader().loadAsync(asset('/art/'+name+'.'+extension))
+export function districtArtJobs(art,chapter){
+  if(!chapter.art)return []
+  const jobs=[chapter.art,chapter.id===5?'eve':'ridge'].filter(name=>!art[name]).map(async name=>{
+    const map=await new T.TextureLoader().loadAsync(asset('/art/'+name+'.png'))
     map.colorSpace=T.SRGBColorSpace
     map.anisotropy=8
     art[name]=map
-  }
-  const venue=art.venue?null:loadVenueArt(chapter.id).then(data=>Object.assign(art,data))
-  await Promise.all([load(chapter.art),load(chapter.id===5?'eve':'ridge'),venue])
+  })
+  if(!art.venue)jobs.push(loadVenueArt(chapter.id).then(data=>Object.assign(art,data)))
+  return jobs
 }
-export async function loadArt(){
-  const loader=new T.TextureLoader(), textures={}
+export function baseArtJobs(textures){
+  const loader=new T.TextureLoader()
   const names=['edwardian.png','marina.png','leaves.png','telegraph.png','visitor.png',
     ...['white_plaster_02','asphalt_02','asphalt_02-n','worn_asphalt','fabric_leather_01','fabric_leather_01-n','bark_platanus','brushed_concrete','concrete_pavement_02','concrete_pavement_02-n'].map(n=>n+'.jpg')]
-  await Promise.all(names.map(async file=>{
+  return names.map(async file=>{
     const t=await loader.loadAsync(asset('/art/'+file))
     if(!file.includes('-n.'))t.colorSpace=T.SRGBColorSpace
     if(file.endsWith('.jpg'))t.wrapS=t.wrapT=T.RepeatWrapping
     t.anisotropy=file==='leaves.png'?2:8
     textures[file.split('.')[0]]=t
-  }))
-  return textures
+  })
 }
 function batch(group,scene){
   group.updateMatrixWorld(true)
@@ -565,7 +563,7 @@ export function buildStreet(scene,d,road,art) {
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.bias=-.00009;sun.shadow.normalBias=.021;sun.shadow.radius=2
   scene.add(sun,sun.target)
-  return function visible(q){
+  function visible(q,pending){
     if(alamo)alamo.visible=Math.hypot(q.x-clamp(q.x,149,442),q.z-clamp(q.z,0,210))<165
     let dirty=false
     for(const block of road.blocks){
@@ -581,7 +579,11 @@ export function buildStreet(scene,d,road,art) {
       const visible=Math.abs(z)<45+margin&&along<205+margin||distance<110+margin||
         atCorner&&distance<175+margin||
         (id===1&&block.index===17&&distance<186+margin)
-      if(visible&&!chunk){chunk=buildBlock(block);dirty=true}
+      if(visible&&!chunk){
+        dirty=true
+        if(pending){pending.push(block);continue}
+        chunk=buildBlock(block)
+      }
       if(!chunk)continue
       chunk.visible=visible
       // Discard distant per-block buffers. Shared finishes and the
@@ -604,4 +606,22 @@ export function buildStreet(scene,d,road,art) {
       return true
     }
   }
+  // Use the same culling rules for the first frame and the running game.
+  // Yield between batches so building a district doesn't freeze the loader.
+  visible.prepare=async(q,report)=>{
+    const pending=[]
+    const dirty=visible(q,pending)
+    let since=performance.now()
+    report(0,pending.length)
+    for(const [i,block] of pending.entries()){
+      buildBlock(block)
+      report(i+1,pending.length)
+      if(performance.now()-since>20){
+        await new Promise(resolve=>requestAnimationFrame(resolve))
+        since=performance.now()
+      }
+    }
+    return dirty
+  }
+  return visible
 }
