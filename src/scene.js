@@ -179,6 +179,7 @@ export function buildStreet(scene,d,road,art) {
   const fronts=[art.edwardian,art.marina].map(map=>std(0xffffff,{map,roughness:.88,side:T.DoubleSide}))
   const sides=[0xc0ab97,0xe6ddd4,0x888787,0xb1ae9f,0xc39978].map(c=>std(c,{map:art.white_plaster_02}))
   const id=road.chapter.id,night=id===5
+  const waverlyPaving=night?std(0xc88577,{map:art.brushed_concrete,normalMap:art['concrete_pavement_02-n'],normalScale:new T.Vector2(.18,.18),roughness:.88,side:T.DoubleSide}):null
   const track=id===1?cableTrack():null
   const alamo=id===3?alamoSquare(scene,road,art):null
   sky(scene,art,id)
@@ -217,7 +218,13 @@ export function buildStreet(scene,d,road,art) {
     }
     const livingAlley=id===3&&block.name==='Linden'&&index===78
     const serviceLane=missionAlley(block)
-    if(serviceLane){
+    const waverly=block.name==='Waverly'
+    if(waverly){
+      // Both blocks got colored concrete, ornamental lamps and buried
+      // utilities in the Waverly Place streetscape reconstruction.
+      strip(lo,hi,curbZ(-1),curbZ(1),waverlyPaving,0,3.18)
+      for(let x=lo+3.18;x<hi-.02;x+=3.18)strip(x,x+.021,-7.42,6.1,tar,.006)
+    }else if(serviceLane){
       // Shared concrete drive and scored aprons. Keep the outer strips
       // flush so an oncoming car can pass on the existing driving line.
       strip(lo,hi,-3.53,2.55,concrete,0,3.4)
@@ -238,7 +245,7 @@ export function buildStreet(scene,d,road,art) {
         cross==='23rd'&&['Fair Oaks','Guerrero'].includes(block.name))
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,school?stripe:cw,.012)
     }
-    const alley=serviceLane||['Valparaiso','Roach','Linden','Moulton'].includes(block.name)
+    const alley=serviceLane||['Valparaiso','Roach','Linden','Moulton','Waverly','Spofford'].includes(block.name)
     const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
     if(cable)for(const z of [-2.19,.97]){
       // Split at the same grade transitions as the asphalt.
@@ -528,6 +535,16 @@ export function buildStreet(scene,d,road,art) {
     const {entry,anchors}=streetSupports(block,road.destination)
     for(const span of anchors){
       for(const [x,,z] of span){
+        if(waverly){
+          const base=y(x)
+          for(const [a,b,r,t,m] of [[0,.28,.226,.189,black],[.28,.96,.17,.13,metal],[.96,5.24,.094,.068,black],
+            [5.24,5.42,.1,.27,metal],[5.42,5.93,.218,.272,lamp],[5.93,6.12,.39,.11,black],[6.12,6.31,.067,.017,metal]]){
+            pole(group,m,[x,base+a,z],[x,base+b,z],r,t,8)
+          }
+          for(const s of [-1,1])for(const k of [-1,1])
+            pole(group,black,[x+s*.151,base+5.39,z+k*.151],[x+s*.19,base+5.96,z+k*.19],.022,.022,5)
+          continue
+        }
         pole(group,metal,[x,y(x),z],[x,y(x)+8.9,z],.113,.075)
         for(const h of [.28,.34,5.71,6.54,8.64])pole(group,black,[x,y(x)+h,z],[x,y(x)+h+.048,z],.119,.119)
         if(z<0){
@@ -540,7 +557,8 @@ export function buildStreet(scene,d,road,art) {
     }
     // Terminate at a support, or meet the next span over a through street.
     const overhead=alley||cable?[]:[-3.05,-2.47,1.38,1.96]
-    for(const z of [...overhead,curbZ(-1)-.54]){
+    if(!waverly)overhead.push(curbZ(-1)-.54)
+    for(const z of overhead){
       const high=z< -6,h=high?8.59:6.16
       const along=anchors.map(([a,b])=>{
         const t=(z-a[2])/(b[2]-a[2])

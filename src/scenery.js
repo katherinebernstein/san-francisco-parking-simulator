@@ -6,7 +6,8 @@ import {patriciasGreen} from './patricias-green.js'
 import {missionStreet,missionCorner} from './mission-streets.js'
 import {guerreroPlan} from './guerrero.js'
 import {fairOaksEnd,fairOaksLimit} from './fair-oaks.js'
-import {chinatownStreet,pleasantFrontage} from './chinatown-streets.js'
+import {chinatownStreet,pleasantFrontage,chinatownEnd} from './chinatown-streets.js'
+import {sacramentoPlan} from './waverly.js'
 import {sceneryBatch} from './scenery-mesh.js'
 import {finishes} from './scenery-finishes.js'
 import {building} from './scenery-fronts.js'
@@ -129,8 +130,9 @@ export function buildStreetscape(parent,road,block,side,art) {
   // The school's long north wall continues around the bend at Roach.
   const limit=id===2?fairOaksLimit(index,side):null
   const end=limit??(id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right)))
-  // At PROXY the courtyard slopes down behind the Hayes sidewalk.
-  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,limit??hi-setbacks+.08)
+  // PROXY and the play yard above Waverly each have a sunken forecourt.
+  const yard=id===5&&index===59&&side===-1
+  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,yard?34.74:limit??hi-setbacks+.08)
 
   let previous=-1
   function lots(startAt,endAt) {
@@ -140,6 +142,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       district.painted?null:lotPlan(footprints,startAt,endAt)
     if(id===4)plan=moultonPlan(plan,index,side,startAt,endAt)
     if(id===2)plan=guerreroPlan(plan,index,side)
+    if(id===5)plan=sacramentoPlan(plan,index,side,startAt,endAt)
     if(linden||plaza)lindenPlan(plan,index,side)
     // Plain Jane and the salon share a continuous upper story. Preserve
     // the wide corner footprint instead of splitting it into two houses.
@@ -159,12 +162,14 @@ export function buildStreetscape(parent,road,block,side,art) {
       const center=(a+b)/2, width=b-a-.026
       const grade=x=>block.y(center-side*x)+.154
       const cross=vertical?(a===start?left:b===end&&!limit?right:null):null
-      const depth=cross?depthOn(cross,side===1):9.7+random()*3.3
+      const monastery=id===5&&index===30&&side===1&&b===end
+      const depth=monastery?16.644:cross?depthOn(cross,side===1):9.7+random()*3.3
       const outside=a===start?side:-side
       const school=id===1&&index===41&&side===1&&a===start
       const onGreen=plaza&&(index===72?b===end:a===start)||id===3&&b===end&&(index===77||index===87&&side===-1)
       const onGough=id===3&&(index===36||index===79&&side===-1&&b<=34.61)
-      const set=cross||surveyed||school||linden||onGreen||onGough||(id===4&&[0,11,12,13,14,15,22,23,47,49,50,51,53].includes(index))?0:random()*.449
+      const sacramento=id===5&&name==='Sacramento'&&[59,60].includes(index)
+      const set=cross||surveyed||school||linden||onGreen||onGough||sacramento||(id===4&&[0,11,12,13,14,15,22,23,47,49,50,51,53].includes(index))?0:random()*.449
       const corner=cross&&!cross.legacy?{
         side:outside,
         grade:x=>{
@@ -203,6 +208,12 @@ export function buildStreetscape(parent,road,block,side,art) {
   }
   if(id===2&&side===-1&&(index===104||index===106)){
     missionCorner(p,block,road)
+  }else if(id===5&&(index===59&&side===1||index===60)){
+    // The row facing the end of Waverly spans two Sacramento blocks.
+    // Leave both ends of the row to the junction's single mesh.
+    if(index===59)lots(start,77.78)
+    // Gold Mountain's long return from Grant fills the north side.
+    else if(side===1)lots(20.26,end)
   }else if (reserve) {
     lots(start,reserve.at-reserve.width/2)
     lots(reserve.at+reserve.width/2,end)
@@ -239,6 +250,10 @@ function closedEnds(world,road,block,random,mats) {
       const {x,z}=block.world(back,-.66)
       if(road.chapter.id===2){
         fairOaksEnd(world.local(x,block.y(back)+.154,z,dir===1?Math.PI:0),lane)
+        continue
+      }
+      if(road.chapter.id===5&&block.vertical){
+        chinatownEnd(world.local(x,block.y(back)+.154,z,dir===1?Math.PI:0),lane,road)
         continue
       }
       pleasantFrontage(world.local(x,block.y(back)+.154,z,-dir*Math.PI/2),dir)

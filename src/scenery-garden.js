@@ -44,7 +44,7 @@ function palm(p, h, random) {
 
 const crowns={d:[0x67854b,0x7e9c65,0x51764b,0x699957],a:[0xcbd482,0xc0cb61,0xb3ba72,0x90b563],
   c:[0x526a56,0x688063,0x748764,0x54694c],w:[0x98ac60,0xacbe74,0x99ac75,0xb1c274]}
-function tree(p,h,random,fall,habit='b',diameter=0) {
+export function tree(p,h,random,fall,habit='b',diameter=0) {
   const palette = fall ? autumn : crowns[habit]||leaves
   const thick=diameter ? diameter*.0127 : h*.027
   const branches=habit==='d'?9:habit==='a'?5:6

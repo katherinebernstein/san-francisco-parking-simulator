@@ -21,7 +21,10 @@ function sections(record,side,lo,hi){
     const atGuerrero=record.name==='23rd'&&(
       side===-1&&record.toStreet==='Guerrero'&&x0>record.length-20||
       side===1&&record.fromStreet==='Guerrero'&&x1<15)
-    if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero))kind='ramp'
+    // The 24.5 ft cut beside the red corner building on Waverly is the
+    // Sacramento landing (Public Works ramp 24988000-NE-Right).
+    const atSacramento=record.name==='Waverly'&&record.toStreet==='Sacramento'&&side===-1&&x1===hi
+    if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero||atSacramento))kind='ramp'
     if(result.at(-1)?.kind===kind)result.at(-1).x1=x1
     else result.push({x0,x1,side,kind})
   }

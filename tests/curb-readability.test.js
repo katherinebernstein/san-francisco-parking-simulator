@@ -29,13 +29,13 @@ test('Sign checks the occupied space before looking ahead, including a notice ju
   assert.equal(nearbySign(hill,p).kind,'permit')
 })
 
-test('Waverly stays the reference curb while the rear bumper is in the driveway and crosswalk',()=>{
+test('Waverly stays the reference curb at the Sacramento ramp and crosswalk',()=>{
   for(const z of [190.45,190.46]){
     const p={...spawn(),x:688.29,z,a:Math.PI/2}
     const {block,gaps}=hill.frame(p)
     assert.equal(block.name,'Waverly')
     assert.equal(gaps.label,'Front 9 in · Rear 9 in')
-    assert.deepEqual(hill.verdict(p).issues,['Blocking a driveway','Blocking a crosswalk','Blocking the intersection'])
+    assert.deepEqual(hill.verdict(p).issues,['Blocking a curb ramp','Blocking a crosswalk','Blocking the intersection'])
   }
   assert.equal(hill.frame({...spawn(),x:688.29,z:194,a:Math.PI/2}).block.name,'Sacramento')
 })

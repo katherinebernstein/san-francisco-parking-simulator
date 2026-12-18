@@ -25,10 +25,11 @@ export function navigation(guide,signal){
     const id=[guide.choice.turn,guide.locked,assisted,stopped,p.cruise].join()
     if(id===last)return
     last=id
-    if(!assisted)banner.textContent='Open routes · Steer manually'
-    else if(p.cruise)banner.textContent=guide.locked?'Cruising · Brake to stop':'Choose a route · Cruise set to '+p.cruise+' mph'
+    const single=lane.options.length===1
+    if(!assisted)banner.textContent=single?'Only route · Steer manually':'Open routes · Steer manually'
+    else if(p.cruise)banner.textContent=guide.locked||single?'Cruising · Brake to stop':'Choose a route · Cruise set to '+p.cruise+' mph'
     else if(guide.locked)banner.textContent=stopped?'Hold Gas or W to continue':'Release Gas or W to stop'
-    else banner.textContent=lane.options.length===1?'Hold Gas or W to follow':'Choose a route · Gas or cruise to follow'
+    else banner.textContent=single?'Hold Gas or W to follow':'Choose a route · Gas or cruise to follow'
     lane.options.forEach((opt,i)=>{
       const button=options.children[i]
       button.hidden=guide.locked&&opt!==guide.choice

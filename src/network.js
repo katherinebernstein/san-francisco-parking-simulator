@@ -47,7 +47,10 @@ export function endCurb(lane,parks){
   const {x,z}=lane.point(block.length+1,0)
   const park=parks?.some(p=>(p.name==='Alamo Square'||p.name==='Patricia’s Green')&&
     x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
-  if(!park&&!missionAlley(block)&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
+  // Spofford meets a row of shops at Clay. Its other end faces Old
+  // Chinatown Lane, beyond the playable edge on Washington.
+  const chinatown=block.name==='Waverly'||block.name==='Spofford'&&dir===1
+  if(!park&&!chinatown&&!missionAlley(block)&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
   const edge=dir===1?block.length+block.lo:block.hi-block.length
   return {edge,back:edge+dir*sidewalkWidth,park}
 }

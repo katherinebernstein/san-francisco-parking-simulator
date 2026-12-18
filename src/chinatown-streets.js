@@ -2,6 +2,8 @@ import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
 import {taylorStreet,pleasantEnd,shingles} from './taylor.js'
+import {sacramentoStreet,alleyEnd} from './waverly.js'
+import {grantStreet} from './grant.js'
 
 // Independent artwork for the Waverly shop fasciae. The survey is an
 // offline visual reference only. Each strip has its own native aspect.
@@ -20,7 +22,16 @@ const lettering={
   blade:['Nob Hill','CAFE','#d7d4c7','#765530'],
   cleaners:['ECO  DRY  CLEANING','','#14243b','#f0eede'],
   number:['1125','','#19181c','#c4a773'],
-  tower:['1221','','#282721','#e8e1ca']
+  tower:['1221','','#282721','#e8e1ca'],
+  cranes:['Two Cranes Tattoo','','#1c181b','#e9c995'],
+  teaBar:['T I B E A R','','#b92856','#fff3df'],
+  ymca:['CHINATOWN','YMCA','#1d4874','#fcf6dc'],
+  forever:['大 光 明 美 容 美 髮','FOREVER  HAIR  STYLING','#292633','#ecc35f'],
+  clay:['853','','#26242a','#f7e8bd'],
+  monastery:['金 山 聖 寺','GOLD MOUNTAIN SAGELY MONASTERY','#ede5d7','#55392c'],
+  plaque:['金 山 聖 寺','','#301e12','#e8b961'],
+  memorial:['海外抗日戰爭紀念館','WWII  PACIFIC  WAR  MEMORIAL  HALL','#edeae1','#353135'],
+  culture:['CHINESE CULTURE CENTER','667  GRANT  AVENUE','#f4eae2','#392739']
 }
 const keys=Object.keys(lettering)
 const rows=keys.length
@@ -33,12 +44,17 @@ export function chinatownMaterials(){
     g.fillStyle=bg
     g.fillRect(0,y,1024,128)
     g.fillStyle=fg
-    g.font=key==='blade'?'italic 62px Georgia,serif':key==='cafe'?'bold 72px Georgia,serif':key==='salon'?'italic bold 84px Georgia,serif':
+    g.font=key==='cranes'?'bold 98px Georgia,serif':key==='blade'?'italic 62px Georgia,serif':key==='cafe'?'bold 72px Georgia,serif':key==='salon'?'italic bold 84px Georgia,serif':
       (bottom?'bold 58px ':'bold 79px ')+(key==='books'?'Georgia,serif':'Arial,sans-serif')
     g.save()
-    if(key==='blade'||key==='number'||key==='tower'){
+    if(key==='blade'||key==='number'||key==='tower'||key==='clay'){
       g.translate(512,0)
       g.scale(key==='blade'?4:4.7,1)
+      g.translate(-512,0)
+    }
+    if(key==='ymca'||key==='plaque'){
+      g.translate(512,0)
+      g.scale(key==='ymca'?2.52:1.96,1)
       g.translate(-512,0)
     }
     g.fillText(top,512,y+(bottom?38:68),947)
@@ -416,8 +432,14 @@ export function pleasantFrontage(p,dir){
   pleasantEnd(p,dir,label)
 }
 
+export function chinatownEnd(p,lane,road){
+  alleyEnd(p,lane,road,label)
+}
+
 export function chinatownStreet(lot,ctx){
   if(taylorStreet(lot,ctx,label))return true
+  if(sacramentoStreet(lot,ctx,label))return true
+  if(grantStreet(lot,ctx,label))return true
   const s=frontage(ctx)
   if(!s||ctx.corner)return false
   const {width:w,depth,seed}=ctx
