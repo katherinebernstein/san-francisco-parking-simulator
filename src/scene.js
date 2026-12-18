@@ -5,7 +5,7 @@ import {alamoSquare} from './alamo-square.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { curbZ, isRed, clamp } from './drive.js'
-import {sidewalkWidth,streetSupports} from './network.js'
+import {missionAlley,sidewalkWidth,streetSupports} from './network.js'
 import { asset } from './asset.js'
 import { std,mesh,box,pole,canvas,panel,quad } from './shapes.js'
 import { metalPlate, movingPlate } from './sign-art.js'
@@ -216,7 +216,16 @@ export function buildStreet(scene,d,road,art) {
       }
     }
     const livingAlley=id===3&&block.name==='Linden'&&index===78
-    if(livingAlley){
+    const serviceLane=missionAlley(block)
+    if(serviceLane){
+      // Shared concrete drive and scored aprons. Keep the outer strips
+      // flush so an oncoming car can pass on the existing driving line.
+      strip(lo,hi,-3.53,2.55,concrete,0,3.4)
+      for(const [l,r] of [[curbZ(-1),-3.53],[2.55,curbZ(1)]]){
+        strip(lo,hi,l,r,gutter,0,3.75)
+        for(let x=lo+3.9;x<hi-.04;x+=3.9)strip(x,x+.031,l,r,tar,.009)
+      }
+    }else if(livingAlley){
       // Linden transitions from blacktop to a shared concrete surface
       // at the eastern end. Keep the curb paint and collision line legible.
       strip(lo,81,curbZ(-1),curbZ(1),asphalt,0,4.65)
@@ -224,9 +233,12 @@ export function buildStreet(scene,d,road,art) {
       for(let x=81;x<hi-2;x+=3.22)strip(x,x+.026,-7.42,6.1,tar,.006)
     }else strip(lo,hi,curbZ(-1),curbZ(1),asphalt,0,4.65)
     for(const walk of block.walks){
-      for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,cw,.012)
+      const cross=walk.x0<length/2?block.fromStreet:block.toStreet
+      const school=id===2&&(block.name==='23rd'&&['Fair Oaks','Guerrero'].includes(cross)||
+        cross==='23rd'&&['Fair Oaks','Guerrero'].includes(block.name))
+      for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,school?stripe:cw,.012)
     }
-    const alley=['Valparaiso','Roach','Linden','Moulton'].includes(block.name)
+    const alley=serviceLane||['Valparaiso','Roach','Linden','Moulton'].includes(block.name)
     const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
     if(cable)for(const z of [-2.19,.97]){
       // Split at the same grade transitions as the asphalt.
@@ -684,7 +696,8 @@ export function buildStreet(scene,d,road,art) {
       const atCorner=Math.min(Math.abs(x),Math.abs(x-block.length))<18+margin
       const visible=Math.abs(z)<45+margin&&along<205+margin||distance<110+margin||
         atCorner&&distance<175+margin||
-        (id===1&&block.index===17&&distance<186+margin)
+        (id===1&&block.index===17&&distance<186+margin)||
+        (id===2&&(block.index===106&&distance<216+margin||block.index===104&&distance<180+margin))
       if(visible&&!chunk){
         dirty=true
         if(pending){pending.push(block);continue}

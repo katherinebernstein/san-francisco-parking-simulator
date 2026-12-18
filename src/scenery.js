@@ -3,7 +3,9 @@ import {moultonPlan} from './moulton.js'
 import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
 import {patriciasGreen} from './patricias-green.js'
-import {missionStreet} from './mission-streets.js'
+import {missionStreet,missionCorner} from './mission-streets.js'
+import {guerreroPlan} from './guerrero.js'
+import {fairOaksEnd,fairOaksLimit} from './fair-oaks.js'
 import {chinatownStreet,pleasantFrontage} from './chinatown-streets.js'
 import {sceneryBatch} from './scenery-mesh.js'
 import {finishes} from './scenery-finishes.js'
@@ -41,6 +43,8 @@ function depthOn(street,eastEnd=false) {
   // Both Taylor apartment buildings turn up Pleasant. Reserve their long
   // side walls in both block plans so the uphill lots do not overlap them.
   if(eastEnd&&street.name==='Pleasant'&&street.index===52)return 25.7
+  // The two shops east of Guerrero wrap around to the next 23rd St lot.
+  if(!eastEnd&&street.name==='23rd'&&street.index===107)return 15.43
   const width=street.hi-street.lo-2*setbacks
   return width<25.4?width/2:9.49
 }
@@ -123,9 +127,10 @@ export function buildStreetscape(parent,road,block,side,art) {
   const left=perpendicular(road,block,side,false), right=perpendicular(road,block,side,true)
   const start=lo+setbacks+(vertical?0:returnDepth(road,block,false,left))
   // The school's long north wall continues around the bend at Roach.
-  const end=id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right))
+  const limit=id===2?fairOaksLimit(index,side):null
+  const end=limit??(id===1&&index===77&&side===1?58:hi-setbacks-(vertical?0:returnDepth(road,block,true,right)))
   // At PROXY the courtyard slopes down behind the Hayes sidewalk.
-  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,hi-setbacks+.08)
+  apron(p,block,side,plaza&&index===73?38.73:lo+setbacks-.08,limit??hi-setbacks+.08)
 
   let previous=-1
   function lots(startAt,endAt) {
@@ -134,6 +139,7 @@ export function buildStreetscape(parent,road,block,side,art) {
     let plan=surveyed?frontages(block,side,startAt,endAt):
       district.painted?null:lotPlan(footprints,startAt,endAt)
     if(id===4)plan=moultonPlan(plan,index,side,startAt,endAt)
+    if(id===2)plan=guerreroPlan(plan,index,side)
     if(linden||plaza)lindenPlan(plan,index,side)
     // Plain Jane and the salon share a continuous upper story. Preserve
     // the wide corner footprint instead of splitting it into two houses.
@@ -152,7 +158,7 @@ export function buildStreetscape(parent,road,block,side,art) {
       const address=plan?.[i].address
       const center=(a+b)/2, width=b-a-.026
       const grade=x=>block.y(center-side*x)+.154
-      const cross=vertical?(a===start?left:b===end?right:null):null
+      const cross=vertical?(a===start?left:b===end&&!limit?right:null):null
       const depth=cross?depthOn(cross,side===1):9.7+random()*3.3
       const outside=a===start?side:-side
       const school=id===1&&index===41&&side===1&&a===start
@@ -195,7 +201,9 @@ export function buildStreetscape(parent,road,block,side,art) {
       a=b
     }
   }
-  if (reserve) {
+  if(id===2&&side===-1&&(index===104||index===106)){
+    missionCorner(p,block,road)
+  }else if (reserve) {
     lots(start,reserve.at-reserve.width/2)
     lots(reserve.at+reserve.width/2,end)
   } else lots(start,end)
@@ -203,7 +211,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const theater=surveyed && block.z===105 && side===-1
   const mill=surveyed && block.z===0 && side===-1
   const postOffice=id===4&&index===47&&side===1
-  const clear=postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
+  const church=id===2&&index===46&&side===1
+  const clear=church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
   if(linden)lindenGarden(p,block,side,random)
   else furniture(p,block,side,random,id,clear,district.avenue)
@@ -228,6 +237,10 @@ function closedEnds(world,road,block,random,mats) {
       }
       const {back}=lane.endCurb
       const {x,z}=block.world(back,-.66)
+      if(road.chapter.id===2){
+        fairOaksEnd(world.local(x,block.y(back)+.154,z,dir===1?Math.PI:0),lane)
+        continue
+      }
       pleasantFrontage(world.local(x,block.y(back)+.154,z,-dir*Math.PI/2),dir)
       continue
     }

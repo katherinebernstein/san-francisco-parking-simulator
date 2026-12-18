@@ -1,3 +1,5 @@
+import {bay as daylightBay,sash as daylightSash} from './taylor.js'
+
 // Southwest corner of Guerrero and 22nd. The turret, bays, storefront
 // widths and metal escape follow the two street-facing elevations.
 const plaster=0xe6cfad,wood=0x815a43,mahogany=0x592f2a,metal=0xa89170
@@ -135,4 +137,125 @@ export function plainJane(lot,{width:w,depth:d,grade,height},label){
   escape(p)
   tower(p.local(edge-.484,0,-.477),h+.38)
   for(const x of [.86,3.35])cafeTable(p.local(x,grade(x)-base,1.038))
+}
+
+// The long elevations on the east side north of 23rd and the west side
+// south of it each occupy a single surveyed building, not several shops.
+export function guerreroPlan(plan,index,side){
+  if(!plan)return plan
+  if(index===46&&side===-1&&plan.some(l=>l.a===42.72)){
+    return [...plan.filter(l=>l.b<=42.72),{a:42.72,b:plan.at(-1).b}]
+  }
+  if(index===47&&side===1&&plan.some(l=>l.b===34.8)){
+    return [{a:plan[0].a,b:34.8},...plan.filter(l=>l.a>=34.8)]
+  }
+  return plan
+}
+
+function cornice(p,w,h,paint,trim){
+  for(const [y,thickness,d] of [[4.18,.195,.341],[h-.42,.134,.258],[h-.13,.211,.486],[h,.09,.56]]){
+    p.box(trim,w+.092,thickness,d,0,y,d*.33)
+  }
+  const n=Math.round(w/.692)
+  for(let j=0;j<n;j++)p.box(paint,.135,.25,.257,w*((j+.5)/n-.5),h-.284,.216)
+}
+
+function shopBay(p,x,w,paint,entry=false){
+  p.box(0x233032,w,3.42,.19,x,1.802,.099)
+  p.box(paint,w,.531,.21,x,.211,.135)
+  for(const s of pair)p.box(paint,.134,3.69,.266,x+s*(w-.08)/2,1.777,.123)
+  p.panel('mission',0xaaa4a4,x,1.793,.208,w-.234,2.32,[.306,.096,.453,.267],.62)
+  for(let j=1;j<5;j++)p.box(paint,.034,.49,.095,x+w*(j/5-.5),3.21,.229)
+  p.panel('light',0xc9b48b,x,2.766,.219,w*.727,.042)
+  p.panel('glass',0xb2c7be,x,1.983,.241,w-.243,2.803)
+  p.box(paint,w,.075,.092,x,2.95,.26)
+  if(entry){
+    p.box(dark,1.25,3.36,.103,x,1.223,.233)
+    p.panel('mission',0x91807a,x,1.668,.294,1.092,2.17,[.053,.085,.123,.271])
+    p.panel('glass',0xa5b4ba,x,1.668,.303,1.092,2.17)
+    p.box(brass,.062,.392,.082,x+.458,1.19,.307)
+  }else{
+    const n=Math.ceil(w/.226)
+    for(let j=1;j<n;j++)p.box(0x292828,.029,2.434,.029,x+w*(j/n-.5),1.713,.282)
+  }
+}
+
+// On the northeast corner there is a little projecting WINE / LIQUOR
+// blade above a barred shop window. Across the street, the blue cleaners
+// board sits flush on the Guerrero elevation below a pair of pale bays.
+function shopSigns(front,returnWall,w,d,cleaners,label){
+  if(cleaners){
+    const sign=front.local(-w/2+1.27,3.165,.337)
+    sign.box(0xe9dcc8,2.37,1.106,.149,0,0,0)
+    label(sign,'central',0,.226,.09,2.22,.48)
+    label(sign,'cleaners',0,-.239,.093,2.22,.47)
+    for(const s of pair)front.box(0x5d9c99,2.45,.115,.09,s*1.534,1.742,.313)
+    return
+  }
+  const sign=returnWall.local(-d/2+.088,3.557,1.096,pi/2)
+  sign.box(0x252436,1.788,1.028,.176,0,0,0)
+  for(const s of pair){
+    const side=sign.local(0,0,0,s===1?0:pi)
+    label(side,'wine',0,.221,.097,1.633,.458)
+    label(side,'liquor',0,-.224,.097,1.633,.446)
+    side.box(metal,1.823,.046,.204,0,.52*s,0)
+  }
+  front.box(0x6c342d,1.341,.49,.13,w/2-1.49,2.445,.253)
+  for(const x of [-.386,0,.386])front.box(0xd26a4b,.25,.106,.114,w/2-1.49+x,2.445,.306)
+}
+
+export function guerrero23rd(lot,ctx,label){
+  const {block,corner,side,width:w,depth:d,grade,height}=ctx
+  if(block.name!=='Guerrero'||!corner)return false
+  const north=block.index===46&&side===-1&&corner.side===1
+  const south=block.index===47&&side===corner.side
+  if(!north&&!south)return false
+  const flats=south&&side===1,cleaners=south&&!flats
+  const paint=flats?0x747866:north?0xe5d8c7:0x678898
+  const trim=flats?0x574038:north?0xc9baa5:0xebe3c7
+  const base=grade(corner.side*w*.5)
+  const p=lot.local(0,base,0),q=p.local(corner.side*w*.5,0,-d/2,corner.side*pi/2)
+  const h=height??(flats?12.07:9.06)
+  p.box(paint,w,h+1.79,d,0,(h-1.79)/2,-d/2)
+  for(const [wall,width] of [[p,w],[q,d]]){
+    wall.panel('stucco',paint,0,(h-1.33)/2,.023,width,h+1.33,[0,0,width/3,h/3],.64)
+    wall.box(flats?0x363b32:trim,width,1.73,.123,0,.072,.013)
+    for(let i=0;i<(h-4.2)/.227;i++)wall.box(trim,width,.017,.026,0,4.2+.227*i,.032)
+    cornice(wall,width,h,paint,trim)
+    const n=Math.max(2,Math.round(width/(flats?5.23:6.19)))
+    for(let i=0;i<n;i++){
+      const x=width*((i+.5)/n-.5)
+      if(flats||!i||i===n-1||cleaners){
+        const span=Math.min(3.54,width/n-.263)
+        daylightBay(wall,x,span,4.315,h-.219,flats?2:1,paint,trim,-1,false,true)
+        if(flats){
+          for(const s of pair)daylightSash(wall,x+s*.735,2.647,1.206,1.923,trim,false,false,true)
+        }
+      }else{
+        for(const s of pair){
+          const u=x+s*1.156
+          daylightSash(wall,u,6.61,1.19,2.46,trim,false,false,true)
+          for(const a of pair)wall.box(trim,.96,.108,.24,u+a*.452,8.047,.122,0,-a*.329)
+        }
+      }
+    }
+  }
+  if(flats)return true
+  if(cleaners){
+    shopBay(p,-w*.24,w*.45,trim,true)
+    shopBay(p,w*.236,w*.457,trim)
+    for(const x of [-5.25,-2.76,-.27])daylightSash(q,x,2.09,.975,1.97,trim,false,false,true)
+    shopBay(q,d/2-2.36,4.42,trim)
+  }else{
+    shopBay(p,w*.5-1.63,3.12,trim)
+    shopBay(q,-d*.5+1.327,2.496,trim,true)
+    shopBay(q,-d*.5+4.552,3.758,trim)
+    for(const x of [-10.17,-3.44,3.33])shopBay(p,x,4.59,trim,x===-3.44)
+    for(const x of [1.246,4.13,6.24]){
+      if(x>3)daylightSash(q,x,1.875,1.587,2.307,trim,false,true,true)
+      else shopBay(q,x,2.366,trim,true)
+    }
+  }
+  shopSigns(p,q,w,d,cleaners,label)
+  return true
 }

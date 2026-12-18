@@ -1,10 +1,14 @@
 import * as T from 'three'
 import {canvas} from './shapes.js'
 import {contact,planter} from './scenery-garden.js'
-import {plainJane} from './guerrero.js'
+import {plainJane,guerrero23rd} from './guerrero.js'
+import {fairOaksAlley,fairOaksCorner} from './fair-oaks.js'
 
 const pair=[-1,1], iron=0x232729, cream=0xe6d7b9, teal=0x244439, red=0x952126, brass=0xad7c4b
 const text={
+  saintJames:['SAINT JAMES CHURCH','#f1ecdd','#a88545'],
+  wine:['WINE','#252436','#f3efe0'],liquor:['LIQUOR','#252436','#f3efe0'],
+  central:['CENTRAL','#29628a','#fff8de'],cleaners:['CLEANERS','#29628a','#fff8de'],
   plainJane:['P L A I N    J A N E','#645950','#fff3e0'],salon:["VICTOR’S  HAIR  SALON",'#393732','#ffeed7'],
   arcana:['A R C A N A','#213f32','#edcf9b'],lolinda:['L O L I N D A','#221e1e','#eab574'],
   purple:['PURPLE STAR','#373044','#e8e2ca'], evergreen:['Evergreen   SUPERMARKET','#157053','#fff0c6'],
@@ -27,9 +31,15 @@ export function missionMaterials(){
     const [name,bg,fg]=text[k],x=i%2*1024,y=Math.floor(i/2)*rowHeight
     g.fillStyle=bg;g.fillRect(x,y,1024,rowHeight)
     g.textAlign='center';g.textBaseline='middle';g.fillStyle=fg
-    g.font=k==='evergreen'||k==='bakery'?'italic bold 123px Georgia':
-      k==='sale'?'italic 900 138px Arial':'bold 119px Arial'
-    g.fillText(name,x+512,y+rowHeight/2+4,973)
+    const size=Math.min(rowHeight-12,119)
+    g.font=k==='saintJames'?'bold 87px Georgia':k==='evergreen'||k==='bakery'?'italic bold '+size+'px Georgia':
+      k==='sale'?'italic 900 '+size+'px Arial':'bold '+size+'px Arial'
+    const stretch=['wine','liquor','central','cleaners'].includes(k)?899/g.measureText(name).width:1
+    g.save()
+    g.translate(x+512,y+rowHeight/2+3)
+    g.scale(stretch,1)
+    g.fillText(name,0,0,973)
+    g.restore()
   })
   // Neon tube outlines are redrawn at sign scale. Letter cells occupy the
   // bottom atlas row so the two faces of the blade can share one material.
@@ -49,7 +59,23 @@ export function missionMaterials(){
   }
   brick.wrapT=brick.wrapS=T.RepeatWrapping
   const standard=map=>new T.MeshStandardMaterial({map,vertexColors:true,roughness:.78})
-  return {missionSigns:standard(map),missionBrick:standard(brick)}
+  const [plaster,grain]=canvas(256,256)
+  const pixels=grain.createImageData(256,256)
+  let seed=56
+  for(let i=0;i<pixels.data.length;i+=4){
+    seed=seed*16807%2147483647
+    const shade=239+seed%17
+    pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=shade
+    pixels.data[i+3]=255
+  }
+  grain.putImageData(pixels,0,0)
+  plaster.wrapT=plaster.wrapS=T.RepeatWrapping
+  const stucco=standard(plaster)
+  stucco.side=T.DoubleSide
+  return {missionSigns:standard(map),missionBrick:standard(brick),stucco}
+}
+export function missionCorner(p,block,road){
+  fairOaksCorner(p,block,road,label)
 }
 function label(p,name,x,y,z,w,h){
   const i=keys.indexOf(name),u=(i%2)*.5,v=1-Math.floor(i/2)*rowHeight/2048
@@ -390,7 +416,10 @@ export function missionSite(block,side,center){
 
 export function missionStreet(lot,ctx){
   const {id,block,side,center,width:w,depth,grade,corner,driveway,height}=ctx
-  if(id!==2||driveway!=null)return false
+  if(id!==2)return false
+  if(fairOaksAlley(lot,ctx))return true
+  if(driveway!=null)return false
+  if(guerrero23rd(lot,ctx,label))return true
   if(block.name==='Guerrero'&&corner?.side===1&&missionSite(block.index,side,center)==='plainJane'){
     plainJane(lot,ctx,label)
     return true

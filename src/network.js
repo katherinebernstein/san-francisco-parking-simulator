@@ -1,4 +1,5 @@
 export const sidewalkWidth=3.66
+export const missionAlley=block=>block.name==='Quane'||block.name==='Ames'
 
 // Poles and regulatory signs need intact sidewalk. The closest usable
 // point is either the desired site or the edge of an excluded interval.
@@ -46,7 +47,7 @@ export function endCurb(lane,parks){
   const {x,z}=lane.point(block.length+1,0)
   const park=parks?.some(p=>(p.name==='Alamo Square'||p.name==='Patricia’s Green')&&
     x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
-  if(!park&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
+  if(!park&&!missionAlley(block)&&!['Pleasant','Valparaiso','Roach'].includes(block.name))return null
   const edge=dir===1?block.length+block.lo:block.hi-block.length
   return {edge,back:edge+dir*sidewalkWidth,park}
 }

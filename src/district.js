@@ -15,7 +15,13 @@ function sections(record,side,lo,hi){
     const x0=breaks[i-1],x1=breaks[i]
     const kinds=zones.filter(c=>c[1]<x1&&c[2]>x0).map(c=>c[3])
     let kind=['transit','driveway','noParking','accessible','special','passenger','loading','permit','general'].find(k=>kinds.includes(k))||'noParking'
-    if(kind==='driveway'&&(x1<13||x0>record.length-13))kind='ramp'
+    // DataSF groups curb ramps and garage cuts under one policy. Both
+    // 23rd St landings at Guerrero extend past the usual 13 m threshold.
+    // The north one runs straight to the blue space beside the church.
+    const atGuerrero=record.name==='23rd'&&(
+      side===-1&&record.toStreet==='Guerrero'&&x0>record.length-20||
+      side===1&&record.fromStreet==='Guerrero'&&x1<15)
+    if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero))kind='ramp'
     if(result.at(-1)?.kind===kind)result.at(-1).x1=x1
     else result.push({x0,x1,side,kind})
   }
