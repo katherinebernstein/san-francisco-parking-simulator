@@ -157,6 +157,13 @@ export function curbHit(p,b,{curb,side},i,j){
   return intersects(p,b,(i+j)/2,curb-side*lane/2,(j-i)/2,lane/2)
 }
 
+// Crosswalks run from curb to curb, including the gaps between stripes.
+// Test the rotated body against the full width, even mid-turn.
+export function onCrosswalk(p,walks){
+  const b=bounds(p),left=curbZ(-1),right=curbZ(1)
+  return walks.some(({x0,x1})=>intersects(p,b,(x0+x1)/2,(left+right)/2,(x1-x0)/2,(right-left)/2))
+}
+
 export function inspect(p,data,context={}){
   const {block}=context
   const b=bounds(p),gaps=curbGaps(p)
@@ -181,7 +188,7 @@ export function inspect(p,data,context={}){
   const skew=Math.asin(Math.abs(s))*180/Math.PI
   const walks=block?.walks||crosswalks
   const intersection=b.x0<walks[0].x0-eps||b.x1>walks[1].x1+eps
-  const crossing=walks.some(k=>b.x0<k.x1-eps && b.x1>k.x0+eps)
+  const crossing=context.crossing??onCrosswalk(p,walks)
   // A corner projecting into a bay doesn't clear the through lane. Apply
   // the same center test across the entire road, including at the crossing.
   const inTraffic=(curb-b.z)*side>lane+eps

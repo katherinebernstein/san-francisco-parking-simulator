@@ -1,7 +1,7 @@
 // District coordinates: east is +x, south is +z. Every block also has a
 // street-local frame so the same tire, apron and sign checks work both ways.
 import {venue,walkingRoutes,walkMeters} from './destination.js'
-import {bounds,center,clamp,curbSections,curbGaps,curbZ,directionAt,inspect,intersects,terrain,crosswalks} from './drive.js'
+import {bounds,center,clamp,curbSections,curbGaps,curbZ,directionAt,inspect,intersects,terrain,crosswalks,onCrosswalk} from './drive.js'
 import {obstacles,endCurb,suggestRoutes} from './network.js'
 import {parkingSigns,withDinnerZone,stageStacks} from './parking-signs.js'
 import {noticesFor,movingDay} from './schedule.js'
@@ -171,10 +171,13 @@ export function createDistrict(data,extra,chapter=null){
     const {block,local}=frame(p)
     const pt=center(p)
     const parked=cars.filter(c=>c.parked&&c.block===block).map(c=>({...block.local(c),side:c.side}))
-    const result=inspect({...local,offset:destination.offset},data,{block,parked,walkDistance:walk(pt)})
+    // The active street determines curb rules. A bumper can also extend
+    // onto a different arm of the intersection before the car turns.
+    const crossing=blocks.some(b=>onCrosswalk(b.pose(p),b.walks))
+    const result=inspect({...local,offset:destination.offset},data,{block,parked,crossing,walkDistance:walk(pt)})
     return {...result,street:block.label,blockPosition:center(local).x}
   }
-  return {chapter,blocks,lanes,xs,zs,posts,signs,destination,cars:[],at,frame,ground,walk,verdict,boundary,
+  return {chapter,blocks,lanes,xs,zs,posts,signs,plots,destination,cars:[],at,frame,ground,walk,verdict,boundary,
     y:(x,z=0)=>ground(x,z).y,grade(p){
       const {x,z}=center(p),g=ground(x,z)
       return g.dx*Math.cos(p.a)+g.dz*Math.sin(p.a)

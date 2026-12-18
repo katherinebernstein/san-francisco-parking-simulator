@@ -65,3 +65,12 @@ test('utility poles and Do Not Enter posts stand clear of every driveway and cur
     if(block.oneWay)check(-block.oneWay,entry)
   }
 })
+
+test('a turning bumper on the Pierce crosswalk counts even while measuring the Hayes curb',()=>{
+  const road=roads[2]
+  for(const [z,expected] of [[214,0],[215,1]]){
+    const p={...spawn(),x:291,z,a:Math.PI/9}
+    assert.equal(road.frame(p).block.name,'Hayes')
+    assert.equal(road.verdict(p).issues.filter(i=>i==='Blocking a crosswalk').length,expected)
+  }
+})

@@ -1,4 +1,4 @@
-import {center,clamp,isRed,parkedLength,parkedWidth,halfLength,halfWidth} from './drive.js'
+import {center,clamp,curbZ,isRed,parkedLength,parkedWidth,halfLength,halfWidth} from './drive.js'
 import {baySign} from './signs.js'
 
 // A car-relative parking monitor. Front is always up. Show physical markings
@@ -20,10 +20,44 @@ export function curbView(canvas,street,readSign){
       rect(x,-length+.05,.4,.11,'#fff9d5',.03)
     }
   }
+  function markings(block,x){
+    const {sides,walks,lanes}=block
+    const left=curbZ(-1),width=curbZ(1)-left
+    for(const {dir,continues,endCurb} of lanes){
+      if(continues)continue
+      const at=endCurb?.edge??((dir>0?block.length:0)+dir*10.5)
+      if(Math.abs(at-x)>9)continue
+      if(endCurb)rect(at,left,dir*.15,width,'#a6afb3')
+      else for(let i=0;i<22;i++)rect(at,left+i*width/22,dir*.21,width/22,i%2?'#f9eddd':'#ef8d49')
+    }
+    for(const k of walks){
+      if(k.x1<x-9||k.x0>x+9)continue
+      for(let i=-6.95;i<5.9;i+=1.5)rect(k.x0,i,k.x1-k.x0,.69,'#54616b')
+    }
+    for(const {side,z:edge,zones} of sides)for(const {kind,x0,x1} of zones){
+      if(x1<x-8||x0>x+8)continue
+      const cut=kind==='driveway'||kind==='ramp'
+      const paint={loading:'#ffe052',accessible:'#5ba0ff',passenger:'#ffffff',special:'#fa574c'}
+      const color=paint[kind]||(isRed(kind)?'#fa574c':cut?'#f3bc64':'#a6afb3')
+      if(cut)rect(x0,edge,x1-x0,side*8,'#674e34')
+      rect(x0,edge,x1-x0,side*.15,color)
+      if(kind==='evening')for(const end of [x0,x1]){
+        rect(end-.045,edge-side*.08,.09,-side*.7,'#dddcd2')
+        rect(end-.045,edge-side*1.92,.09,-side*.43,'#dddcd2')
+      }
+      if(cut){
+        for(const a of [x0,x1])rect(a-.022,edge,.044,side*5,color)
+        g.save();g.translate((x0+x1)/2,edge+side*.56);if(side<0)g.rotate(Math.PI)
+        g.fillStyle='#ffe1a3';g.font='bold .49px Arial';g.textAlign='center';g.textBaseline='middle'
+        g.fillText(kind==='ramp'?'RAMP':'DRIVEWAY',0,0,x1-x0-.09)
+        g.restore()
+      }
+    }
+  }
   return function draw(player){
     const frame=street.frame(player)
     const {block,local:p,gaps:near}=frame
-    const {sides,walks:crosswalks}=block
+    const {sides}=block
     const {x,z}=center(p)
     const id=[block.index,x,z,p.a,player.time].join()
     if(id===previous)return
@@ -41,26 +75,24 @@ export function curbView(canvas,street,readSign){
     g.save()
     g.transform(-s,-c,c,-s,0,0)
     g.translate(-x,-z)
-    for(const k of crosswalks)for(let i=-6.95;i<5.9;i+=1.5)rect(k.x0,i,k.x1-k.x0,.69,'#54616b')
-    for(const {side,z:edge,zones} of sides)for(const {kind,x0,x1} of zones){
-      if(x1<x-8||x0>x+8)continue
-      const cut=kind==='driveway'||kind==='ramp'
-      const paint={loading:'#ffe052',accessible:'#5ba0ff',passenger:'#ffffff',special:'#fa574c'}
-      const color=paint[kind]||(isRed(kind)?'#fa574c':cut?'#f3bc64':'#a6afb3')
-      rect(x0,edge,x1-x0,side*8,cut?'#674e34':'#39434a')
-      rect(x0,edge,x1-x0,side*.15,color)
-      if(kind==='evening')for(const end of [x0,x1]){
-        rect(end-.045,edge-side*.08,.09,-side*.7,'#dddcd2')
-        rect(end-.045,edge-side*1.92,.09,-side*.43,'#dddcd2')
-      }
-      if(cut){
-        for(const a of [x0,x1])rect(a-.022,edge,.044,side*5,color)
-        g.save();g.translate((x0+x1)/2,edge+side*.56);if(side<0)g.rotate(Math.PI)
-        g.fillStyle='#ffe1a3';g.font='bold .49px Arial';g.textAlign='center';g.textBaseline='middle'
-        g.fillText(kind==='ramp'?'RAMP':'DRIVEWAY',0,0,x1-x0-.09)
-        g.restore()
-      }
+    // Use the collision map for sidewalks, including the far side of a T.
+    // Keep the same markings in view as the reference curb changes.
+    const pos=center(player)
+    for(const [cx,cz,hx,hz] of street.plots){
+      if(Math.abs(cx-pos.x)>hx+9||Math.abs(cz-pos.z)>hz+9)continue
+      const q=block.local({x:cx,z:cz}),w=block.vertical?hz:hx,d=block.vertical?hx:hz
+      rect(q.x-w,q.z-d,2*w,2*d,'#39434a')
     }
+    for(const b of street.blocks){
+      if(b===block)continue
+      const q=b.local(pos)
+      if(Math.abs(q.z)>17||q.x< -20||q.x>b.length+20)continue
+      const offset=block.local(b)
+      g.save();g.translate(offset.x,offset.z);g.rotate(b.angle-block.angle)
+      markings(b,q.x)
+      g.restore()
+    }
+    markings(block,x)
     // Buttons use the same world-to-screen transform as the painted curb.
     const posted=baySign(frame)
     const m=g.getTransform()
