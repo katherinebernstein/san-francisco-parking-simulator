@@ -472,7 +472,10 @@ const tour=createTour({storage,first:Number(new URLSearchParams(location.search)
 const menu=tourMenu(tour,driveChapter)
 $('#pickNeighborhood').onclick=()=>{
   if(!isReady||!tour.complete||menu.visible)return
-  keys.clear();drag=null;parkHold=0;panel.clear()
+  // Release held controls and the enlarged mirror together. A cancelled
+  // trip to the map should leave the brake engaged, even on a steep hill.
+  keys.clear();drag=null;parkHold=0
+  panel.closeLook();panel.clear();panel.stop()
   sound.pause()
   menu.open()
 }

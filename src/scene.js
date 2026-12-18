@@ -13,6 +13,28 @@ import {buildStreetscape} from './scenery.js'
 import {originalJoes} from './original-joes.js'
 import {buildRestaurant,loadVenueArt} from './restaurants.js'
 
+// The sun is the only directional shadow caster. Fade it before the edge of
+// the cached map can enter the view (80 m half-width, 32 m between updates).
+// Keep snapping active even if a future Three version changes this chunk.
+const intensity='directionalLightShadow.shadowIntensity,'
+if(T.ShaderChunk.lights_fragment_begin.includes(intensity)){
+  T.ShaderChunk.lights_fragment_begin=T.ShaderChunk.lights_fragment_begin.replace(intensity,
+    'directionalLightShadow.shadowIntensity * (1.0 - smoothstep(28.0, 45.0, length(geometryPosition))),')
+}
+
+function alignShadowMap(sun){
+  // Keep the light's grid fixed in world space across block boundaries.
+  const {camera,mapSize}=sun.shadow
+  const step=(camera.right-camera.left)/mapSize.x
+  const rotation=new T.Matrix4().lookAt(sun.position,sun.target.position,sun.up)
+  const point=sun.target.position.clone().applyMatrix4(rotation.clone().transpose())
+  point.x=Math.round(point.x/step)*step
+  point.y=Math.round(point.y/step)*step
+  const shift=point.applyMatrix4(rotation).sub(sun.target.position)
+  sun.position.add(shift)
+  sun.target.position.add(shift)
+}
+
 export function districtArtJobs(art,chapter){
   if(!chapter.art)return []
   const jobs=[chapter.art,chapter.id===5?'eve':'ridge'].filter(name=>!art[name]).map(async name=>{
@@ -559,7 +581,7 @@ export function buildStreet(scene,d,road,art) {
   }
   sun.position.set(-21,45,28);sun.target.position.set(67,-6,0)
   sun.castShadow=true;sun.shadow.mapSize.set(4096,4096)
-  Object.assign(sun.shadow.camera,{left:-44,right:44,bottom:-47,top:47,near:1,far:233})
+  Object.assign(sun.shadow.camera,{left:-80,right:80,bottom:-80,top:80,near:1,far:233})
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.bias=-.00009;sun.shadow.normalBias=.021;sun.shadow.radius=2
   scene.add(sun,sun.target)
@@ -602,6 +624,7 @@ export function buildStreet(scene,d,road,art) {
       const h=road.y(q.x,q.z)
       sun.target.position.set(q.x,h,q.z)
       sun.position.set(q.x+(id===2?48:-88),h+(id===2?95:id===4?36:51),q.z+28)
+      alignShadowMap(sun)
       sun.shadow.needsUpdate=true
       return true
     }

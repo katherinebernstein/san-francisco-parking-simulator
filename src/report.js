@@ -15,7 +15,8 @@ const heading=(v,subtitle)=>`<header><h2 id="result">${v.title}</h2><span>${subt
 export function parkingPaper(v,p,target=destination){
   const meal=dinner(v,p.time,target),plate=plateNumber(92)
   const when=dashboardTime(wallTime(p))
-  const seq=String(Math.round(Math.abs(v.blockPosition??center(p).x)*10)).padStart(4,'0')+'-'+String(Math.floor(p.time)%1000).padStart(3,'0')
+  const seconds=Math.floor(p.time+1e-7)
+  const seq=String(Math.round(Math.abs(v.blockPosition??center(p).x)*10)).padStart(4,'0')+'-'+String(seconds%1000).padStart(3,'0')
   const after=`<div id="dinner"><strong id="mealTime">${meal.time}</strong><p id="meal">${meal.text}</p></div>`
   const info=`<div class="meta"><span>${v.street||"Union St"} · San Francisco</span><span>CA ${plate}</span></div>
     <div class="meta"><span>${when}</span><span>Wagon · Green</span></div>`
@@ -30,7 +31,7 @@ export function parkingPaper(v,p,target=destination){
       <div id="detail">
         ${line(v.walk.toFixed(1)+' min walk',pts.walk)}
         ${line(v.inches+' in from the curb',pts.placement)}
-        ${line('Time to park · '+(p.time>=60?Math.floor(p.time/60)+'m ':'')+Math.floor(p.time%60)+'s',pts.time)}
+        ${line('Time to park · '+(seconds>=60?Math.floor(seconds/60)+'m ':'')+seconds%60+'s',pts.time)}
         ${line(p.honks+' honks · '+p.bumps+' bumps',pts.composure)}
       </div>
       <div class="total">${line('Total',v.score+' / 1,000')}</div>

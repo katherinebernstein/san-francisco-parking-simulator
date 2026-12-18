@@ -81,6 +81,9 @@ export function makeCar(scene,art,terrain){
   const cam=new T.PerspectiveCamera(58,1,.022,620);eye.add(cam)
   const frontWheels=[]
   const exterior=parkedCar(92,{type:2,color:0x495d60,frontWheels});exterior.visible=false;rig.add(exterior)
+  // The cached street shadows outlive the car's position. Like traffic,
+  // use its contact shadow even when a mirror draws the exterior first.
+  exterior.traverse(o=>o.castShadow=false)
   const leather=std(0x383a3d,{map:art.fabric_leather_01,normalMap:art['fabric_leather_01-n'],normalScale:new T.Vector2(.19,.19),roughness:.61})
   const resin=std(0x16181b,{roughness:.67}), trim=std(0x525152,{metalness:.56,roughness:.32})
   const silver=std(0xaaa5a0,{metalness:.69,roughness:.33}),shadow=basic(0x090b0c),glass=std(0x646c70,{metalness:.6,roughness:.16})

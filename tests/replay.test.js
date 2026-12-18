@@ -52,4 +52,12 @@ test('Watch a park uses a normal space and sign, with no permit Easter egg',()=>
   const paper=parkingPaper(result,p)
   assert.equal(paper.kind,'receipt')
   assert.doesNotMatch(paper.html,/Patterson|id="bonus"/)
+  // A whole second accumulated at 60 Hz can be just shy of the boundary.
+  for(const [seconds,label] of [[45,'45s'],[60,'1m 0s'],[90,'1m 30s'],[135,'2m 15s']]){
+    let time=0
+    for(let i=0;i<seconds*60;i++)time+=1/60
+    const {html}=parkingPaper(result,{...p,time})
+    assert.ok(html.includes('Time to park · '+label+'<'))
+    assert.ok(html.includes('-'+String(seconds).padStart(3,'0')+'<'))
+  }
 })
