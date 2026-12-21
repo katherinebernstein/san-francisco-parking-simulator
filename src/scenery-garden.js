@@ -1,4 +1,5 @@
 import streetTrees from './street-trees.json' with {type:'json'}
+import {parkFrontage} from './network.js'
 // In façade coordinates +Z points out toward the curb.
 const wood = 0x946443, iron = 0x28332e
 const leaves = [0xb2c499,0x81a479,0x83966b,0xbac695]
@@ -198,8 +199,7 @@ export function lanterns(p, block, random) {
 }
 
 export function boundaryPark(road, block, side) {
-  const q=block.world(block.length*.5,side*11.4)
-  return road.chapter.parks?.find(r=>q.x>r.x0 && q.x<r.x1 && q.z>r.z0 && q.z<r.z1)
+  return parkFrontage(block,side,road.chapter.parks)
 }
 
 // Triangulate the lawn in sectors from the adjacent streets to one shared

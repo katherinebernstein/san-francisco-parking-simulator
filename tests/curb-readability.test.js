@@ -4,13 +4,46 @@ import {readFileSync} from 'node:fs'
 import {createDistrict} from '../src/district.js'
 import {chapterData} from '../src/destination.js'
 import {streetSupports} from '../src/network.js'
-import {halfLength,spawn} from '../src/drive.js'
+import {halfLength,halfWidth,rearOffset,spawn} from '../src/drive.js'
+import {boundaryPark} from '../src/scenery-garden.js'
 import {baySign,nearbySign} from '../src/signs.js'
 
 const [union,district,chapters]=['union','district','neighborhoods'].map(name=>
   JSON.parse(readFileSync(new URL('../public/data/'+name+'.json',import.meta.url))))
 const roads=[1,2,3,4,5].map(id=>createDistrict(union,district,chapterData(id,chapters)))
 const hill=roads[4]
+
+test('no rendered park frontage has a garage cut',()=>{
+  const parks=new Set()
+  for(const road of roads)for(const block of road.blocks)for(const {side,zones} of block.sides){
+    const park=boundaryPark(road,block,side)
+    if(!park)continue
+    parks.add(park.name)
+    assert.ok(!zones.some(z=>z.kind==='driveway'),park.name+' on '+block.name)
+  }
+  assert.deepEqual(parks,new Set(['Washington Square','Alamo Square','Patricia’s Green','Huntington Park']))
+})
+
+test('park entrances preserve red paint, ramps, accessible bays and legal curb across from real garages',()=>{
+  const red='Red curb · no parking'
+  for(const [road,index,side,at,kind,issues] of [
+    [roads[0],17,1,71.5,'noParking',[red]],
+    [createDistrict(union,district),17,1,71.5,'noParking',[red]],
+    [roads[0],17,1,64,'general',[]],
+    [roads[2],4,-1,91.8,'noParking',[red]],
+    [roads[2],4,1,54.19,'driveway',['Blocking a driveway']],
+    [hill,8,-1,91.7,'ramp',['Blocking a curb ramp',red]],
+    [hill,8,-1,85.5,'accessible',['Accessible space · placard required']]
+  ]){
+    const block=road.blocks[index],curb=block.sides.find(s=>s.side===side)
+    assert.equal(curb.zones.find(z=>z.x0<at&&at<z.x1).kind,kind)
+    const axle=block.world(at-side*rearOffset,curb.z-side*(halfWidth+.2))
+    const p={...spawn(),...axle,a:block.angle+(side<0?Math.PI:0),steer:block.slope(at)*side>0?-.35:.35}
+    const verdict=road.verdict(p)
+    assert.deepEqual(verdict.issues,issues)
+    assert.equal(verdict.title,issues.length?'Ticketed.':'Parked.')
+  }
+})
 
 test('Sign checks the occupied space before looking ahead, including a notice just off the monitor',()=>{
   for(const [x,z,a,kind,reason] of [

@@ -2,11 +2,11 @@
 // street-local frame so the same tire, apron and sign checks work both ways.
 import {venue,walkingRoutes,walkMeters} from './destination.js'
 import {bounds,center,clamp,curbSections,curbGaps,curbZ,directionAt,inspect,intersects,terrain,crosswalks,onCrosswalk} from './drive.js'
-import {obstacles,endCurb,suggestRoutes} from './network.js'
+import {obstacles,endCurb,parkFrontage,suggestRoutes} from './network.js'
 import {parkingSigns,withDinnerZone,stageStacks} from './parking-signs.js'
 import {noticesFor,movingDay} from './schedule.js'
 
-function sections(record,side,lo,hi){
+function sections(record,side,lo,hi,park){
   const zones=record.curbs.filter(c=>c[0]===side)
   // At alley seams prefer the cut or restriction over an overlapping permit.
   const breaks=[...new Set([lo,hi,...zones.flatMap(c=>c.slice(1,3).map(v=>clamp(v,lo,hi)))])].sort((a,b)=>a-b)
@@ -25,6 +25,13 @@ function sections(record,side,lo,hi){
     // Sacramento landing (Public Works ramp 24988000-NE-Right).
     const atSacramento=record.name==='Waverly'&&record.toStreet==='Sacramento'&&side===-1&&x1===hi
     if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero||atSacramento))kind='ramp'
+    // Park paths have no garage aprons. The entrance across from the church
+    // on Filbert and the hydrant near Scott & Hayes have painted red curb.
+    if(kind==='driveway'&&park){
+      const red=park.name==='Washington Square'&&record.name==='Filbert'&&x0<74.03&&x1>69.12||
+        park.name==='Alamo Square'&&record.name==='Scott'&&record.toStreet==='Hayes'&&x0<94.46&&x1>89.15
+      kind=red?'noParking':'ramp'
+    }
     if(result.at(-1)?.kind===kind)result.at(-1).x1=x1
     else result.push({x0,x1,side,kind})
   }
@@ -58,7 +65,7 @@ function profile(block,union){
   return {y,slope:x=>(y(x+.25)-y(x-.25))/.5}
 }
 
-function makeBlock(record,index,data,legacy){
+function makeBlock(record,index,data,legacy,parks){
   const first=legacy&&index===0
   const {x,z,name,length,vertical}=record
   const lo=vertical?6.1:7.42,hi=length-(vertical?7.42:6.1)
@@ -68,8 +75,11 @@ function makeBlock(record,index,data,legacy){
   const world=(along,offset=0)=>vertical?{x:x-offset,z:z+along}:{x:x+along,z:z+offset}
   const walks=!first?[{x0:lo+.15,x1:lo+2.55},{x0:hi-2.55,x1:hi-.15}]:crosswalks
   const zones=side=>{
-    if(!legacy)return sections(record,side,lo,hi)
-    if(!first)return withDinnerZone(record,side,sections(record,side,lo,hi))
+    if(!first){
+      const park=parkFrontage({world,length},side,parks)
+      const list=sections(record,side,lo,hi,park)
+      return legacy?withDinnerZone(record,side,list):list
+    }
     const list=curbSections(data,side)
     list[0].x0=lo;list.at(-1).x1=hi
     return list
@@ -97,7 +107,7 @@ export function createDistrict(data,extra,chapter=null){
     const i=legacy.findIndex(b=>b.name==='Green'&&b.x===441&&b.z===105)
     if(i>=0)legacy[i]={...legacy[i],oneWay:1}
   }
-  const blocks=[...legacy,...chapter?.blocks??[]].map((b,i)=>makeBlock(b,i,data,i<legacy.length))
+  const blocks=[...legacy,...chapter?.blocks??[]].map((b,i)=>makeBlock(b,i,data,i<legacy.length,chapter?.parks))
   const destination=venue(chapter,blocks)
   const distances=chapter?walkingRoutes(blocks,destination):null
   stageStacks(blocks.slice(legacy.length),chapter?.id)

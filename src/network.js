@@ -1,6 +1,13 @@
 export const sidewalkWidth=3.66
 export const missionAlley=block=>block.name==='Quane'||block.name==='Ames'
 
+// The original Union Street district can also be loaded without chapter data.
+const unionParks=[{name:'Washington Square',x0:294,x1:441,z0:-105,z1:0}]
+export function parkFrontage({world,length},side,parks=unionParks){
+  const {x,z}=world(length*.5,side*11.4)
+  return parks.find(p=>x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)
+}
+
 // Poles and regulatory signs need intact sidewalk. The closest usable
 // point is either the desired site or the edge of an excluded interval.
 function poleSite(block,side,at,occupied=[]){
