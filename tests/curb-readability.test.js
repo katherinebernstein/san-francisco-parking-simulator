@@ -32,6 +32,8 @@ test('park entrances preserve red paint, ramps, accessible bays and legal curb a
     [roads[0],17,1,64,'general',[]],
     [roads[2],4,-1,91.8,'noParking',[red]],
     [roads[2],4,1,54.19,'driveway',['Blocking a driveway']],
+    [roads[2],7,-1,86.13,'permit',[]],
+    [roads[2],7,-1,91.38,'ramp',['Blocking a curb ramp']],
     [hill,8,-1,91.7,'ramp',['Blocking a curb ramp',red]],
     [hill,8,-1,85.5,'accessible',['Accessible space · placard required']]
   ]){

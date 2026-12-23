@@ -24,7 +24,10 @@ function sections(record,side,lo,hi,park){
     // The 24.5 ft cut beside the red corner building on Waverly is the
     // Sacramento landing (Public Works ramp 24988000-NE-Right).
     const atSacramento=record.name==='Waverly'&&record.toStreet==='Sacramento'&&side===-1&&x1===hi
-    if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero||atSacramento))kind='ramp'
+    // The mural wraps around the Steiner & Grove landing. There is no
+    // driveway through the raised garden on this side of the house.
+    const atGrove=record.name==='Steiner'&&record.toStreet==='Grove'&&side===-1&&x0>record.length-16
+    if(kind==='driveway'&&(x1<13||x0>record.length-13||atGuerrero||atSacramento||atGrove))kind='ramp'
     // Park paths have no garage aprons. The entrance across from the church
     // on Filbert and the hydrant near Scott & Hayes have painted red curb.
     if(kind==='driveway'&&park){

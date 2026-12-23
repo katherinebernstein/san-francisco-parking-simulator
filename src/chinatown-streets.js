@@ -4,6 +4,7 @@ import {contact,planter} from './scenery-garden.js'
 import {taylorStreet,pleasantEnd,shingles} from './taylor.js'
 import {sacramentoStreet,alleyEnd} from './waverly.js'
 import {grantStreet} from './grant.js'
+import {grantDetails} from './california-grant.js'
 import {stocktonMarkets,stocktonShopSigns} from './chinatown-stockton.js'
 
 // Independent artwork for the Waverly shop fasciae. The survey is an
@@ -85,6 +86,7 @@ export function chinatownMaterials(){
   c.stroke()
   mesh.wrapS=mesh.wrapT=T.RepeatWrapping
   return {
+    grantDetails:grantDetails(),
     shingles:shingles(),
     stocktonShops:stocktonShopSigns(),
     chinatownLetters:new T.MeshBasicMaterial({map,vertexColors:true}),

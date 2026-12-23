@@ -30,6 +30,8 @@ export function streetSupports(block,destination){
     index?[eastDoor?22:11,length*.4,length*.7,length-(dinner?28:11)]:[9,41,75,96.82,133.95]
   // A support at the exact midpoint would bisect the Waverly storefront.
   if(id===5&&index===destination.block)sites[1]=42
+  // The middle span of Fulton must clear the view down Pierce.
+  if(id===3&&index===44)sites[3]=137.38
   const entry=oneWay?poleSite(block,-oneWay,oneWay===1?hi-3:lo+3):undefined
   const spans=sites.map(()=>[])
   for(const {side,z} of [...block.sides].sort((a,b)=>a.side-b.side)){

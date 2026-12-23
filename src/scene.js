@@ -181,7 +181,7 @@ export function buildStreet(scene,d,road,art) {
   const sides=[0xc0ab97,0xe6ddd4,0x888787,0xb1ae9f,0xc39978].map(c=>std(c,{map:art.white_plaster_02}))
   const id=road.chapter.id,night=id===5
   const waverlyPaving=night?std(0xc88577,{map:art.brushed_concrete,normalMap:art['concrete_pavement_02-n'],normalScale:new T.Vector2(.18,.18),roughness:.88,side:T.DoubleSide}):null
-  const track=id===1?cableTrack():null
+  const track=id===1||night?cableTrack():null
   const alamo=id===3?alamoSquare(scene,road,art):null
   sky(scene,art,id)
   const chunks=new Map(),plates=new Map()
@@ -251,10 +251,12 @@ export function buildStreet(scene,d,road,art) {
       for(let z=-6.95;z<5.9;z+=1.5)strip(walk.x0,walk.x1,z,z+.69,school?stripe:cw,.012)
     }
     const alley=serviceLane||['Valparaiso','Roach','Linden','Moulton','Waverly','Spofford'].includes(block.name)
-    const cable=track&&block.name==='Mason'&&[5,6,44,45].includes(index)
+    const california=night&&block.name==='California'
+    const cable=california||id===1&&block.name==='Mason'&&[5,6,44,45].includes(index)
     if(cable)for(const z of [-2.19,.97]){
       // Split at the same grade transitions as the asphalt.
       for(const [a,b] of [[0,lo],[lo,hi],[hi,length]])strip(a,b,z-.84,z+.84,track,.02)
+      if(california&&index===67)strip(length,length+147,z-.84,z+.84,track,.02)
     }
     if((!block.oneWay&&!alley)||block.oneWayEnd){
       const start=block.oneWayEnd??12
@@ -667,19 +669,27 @@ export function buildStreet(scene,d,road,art) {
       const edge=dir===1?length+(block.vertical?6.10:7.42):-(block.vertical?7.42:6.1)
       const outer=block.vertical?(dir>0?lane.to.z===road.zs.at(-1):lane.to.z===road.zs[0]):
         (dir>0?lane.to.x===road.xs.at(-1):lane.to.x===road.xs[0])
-      const end=x+dir*(outer?73:2)
+      const grantCorner=night&&dir===1&&(index===31||index===67)
+      const end=grantCorner?length+147:x+dir*(outer?73:2)
       strip(Math.min(edge,end),Math.max(edge,end),-7.42,6.1,asphalt,0,4.65)
       for(const side of [-1,1]){
         const z=curbZ(side)
-        strip(Math.min(edge,end),Math.max(edge,end),z,z+side*7,pave,.15,3.7)
-        if(!outer)continue
+        // California owns the overlap of the two corner sidewalks.
+        const start=grantCorner&&index===31&&side===-1?edge+7:edge
+        strip(Math.min(start,end),Math.max(start,end),z,z+side*7,pave,.15,3.7)
+        // Close the vertical curb past the barricades. A low camera
+        // otherwise sees the horizon under these raised sidewalks.
+        quad(group,concrete,[edge,y(edge)-.02,z],[end,y(end)-.02,z],
+          [end,y(end)+.15,z],[edge,y(edge)+.15,z],[0,0,Math.abs(end-edge)/3.7,.05])
+        if(grantCorner||!outer)continue
         // Leave the corner lot to the cross street. Otherwise the first
         // background house pushes its bay windows through the side wall.
         for(let j=0;j<6;j++){
+          if(id===3&&dir===-1&&(index===3&&j<2||index===7&&side===1&&j===0))continue
           const a=x+dir*(14+j*9)
           house(Math.min(a,a+dir*9),Math.max(a,a+dir*9),z+side*4.4,side,10+rand()*5,10,true)
         }
-        tree(x+dir*9,z+side*.75,6,false)
+        if(!(id===3&&index===3&&dir===-1&&side===-1))tree(x+dir*9,z+side*.75,6,false)
       }
       const orange=std(0xe47726)
       for(const z of [-5,-1.2,2.6]){
@@ -736,6 +746,8 @@ export function buildStreet(scene,d,road,art) {
         // The tall apartments are visible over the crest of Hayes
         // long before the low houses on the same block.
         (id===3&&(block.index===6||block.index===8)&&distance<219+margin)||
+        (id===3&&(block.index===43||block.index===44)&&distance<190+margin)||
+        (id===5&&(block.index===31||block.index===67)&&distance<199+margin)||
         (id===1&&block.index===17&&distance<186+margin)||
         (id===2&&(block.index===106&&distance<216+margin||block.index===104&&distance<180+margin))
       if(visible&&!chunk){

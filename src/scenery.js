@@ -5,11 +5,15 @@ import {valparaisoStreet,valparaisoEnd} from './valparaiso.js'
 import {lindenStreet,lindenPlan,lindenGarden,biergarten} from './linden.js'
 import {patriciasGreen} from './patricias-green.js'
 import {hayesTerrace,terraceRise} from './hayes-terrace.js'
+import {fultonApartments,fultonRow} from './alamo-fulton.js'
+import {scottWest} from './alamo-scott.js'
+import {steinerNorth,hayesEast} from './alamo-steiner.js'
 import {wellsSchool,pierceApartments,steinerApartments,steinerBrickFlats,hayesWalkup} from './hayes.js'
 import {missionStreet,missionCorner} from './mission-streets.js'
 import {guerreroPlan} from './guerrero.js'
 import {fairOaksEnd,fairOaksLimit} from './fair-oaks.js'
 import {chinatownStreet,pleasantFrontage,chinatownEnd} from './chinatown-streets.js'
+import {californiaGrant} from './california-grant.js'
 import {sacramentoPlan} from './waverly.js'
 import {sceneryBatch} from './scenery-mesh.js'
 import {finishes} from './scenery-finishes.js'
@@ -54,6 +58,7 @@ function depthOn(street,eastEnd=false) {
 }
 function returnDepth(road,block,end,cross) {
   if (!cross || cross.legacy) return 0
+  if(road.chapter.id===3&&block.index===53&&!end&&cross.index===7)return 16.16
   const d=road.destination
   if (cross.index===d.block && d.side===(end?1:-1) &&
       d.at-d.width/2<cross.lo+setbacks+.1 && cross.z===block.z) return 11
@@ -224,10 +229,31 @@ export function buildStreetscape(parent,road,block,side,art) {
       a=b
     }
   }
-  if(id===3&&index===6&&side===-1){
+  if(id===5&&index===67){
+    // One mesh owns all four corners, including both non-playable returns.
+    if(side===1)californiaGrant(world,block,road.blocks[31])
+    else lots(start,75.2)
+  }else if(id===5&&index===31){
+    lots(start,side===1?72.91:49.5)
+  }else if(id===3&&index===43&&side===-1){
+    lots(start,98.7)
+    fultonApartments(p,block)
+  }else if(id===3&&index===44&&side===-1){
+    fultonRow(p,block)
+  }else if(id===3&&index===52){
+    lots(start,side===1?108.71:113.48)
+  }else if(id===3&&index===43&&side===1){
+    lots(start,103.18)
+  }else if(id===3&&index===65&&side===-1){
+    lots(start,119.26)
+  }else if(id===3&&side===1&&(index===3||index===4)){
+    scottWest(p,block,road)
+  }else if(id===3&&index===7&&side===-1){
+    steinerNorth(p,block,road)
+  }else if(id===3&&index===6&&side===-1){
     wellsSchool(world,road,random)
   }else if(id===3&&index===67&&side===1){
-    lots(74.87,114.1)
+    hayesEast(p,block)
   }else if(id===3&&index===9&&side===1){
     steinerBrickFlats(world,road)
     lots(32.22,end)
@@ -258,7 +284,8 @@ export function buildStreetscape(parent,road,block,side,art) {
   const mill=surveyed && block.z===0 && side===-1
   const postOffice=id===4&&index===47&&side===1
   const church=id===2&&index===46&&side===1
-  const clear=id===4&&index===15&&side===-1?{at:18.23,width:16.94}:
+  const clear=id===3&&index===44&&side===-1?{at:15.7,width:1}:
+    id===4&&index===15&&side===-1?{at:18.23,width:16.94}:
     id===3&&index===67&&side===1?{at:124.9,width:21.6}:church?{at:65.25,width:11.8}:postOffice?{at:73.18,width:5.81}:theater?{at:69,width:6.5}:mill?{at:47,width:5}:guerreroCorner?{at:18.81,width:18.1}:
     taylor&&side===-1?{at:23.8,width:10}:reserve
   if(linden)lindenGarden(p,block,side,random)
@@ -277,6 +304,7 @@ function closedEnds(world,road,block,random,mats) {
   for(const lane of block.lanes) {
     if (lane.continues || lane.endCurb?.park) continue
     const {dir,to}=lane
+    if(road.chapter.id===5&&block.index===31&&dir===1)continue
     if(lane.endCurb){
       if(road.chapter.id===1){
         valparaisoEnd(world,road,lane)

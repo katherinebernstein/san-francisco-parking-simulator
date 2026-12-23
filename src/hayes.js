@@ -2,7 +2,7 @@
 // the two sidewalks differ in height by several metres.
 import {canvas} from './shapes.js'
 import {bay,sash} from './taylor.js'
-import {arch,cornice,fireEscape,garage} from './masonry.js'
+import {arch,cornice,fireEscape,garage,railing} from './masonry.js'
 import {contact,planter,tree} from './scenery-garden.js'
 
 const pi=Math.PI,pair=[-1,1],iron=0x333537,brick=0xa28364,stone=0xd3bfa3
@@ -481,19 +481,103 @@ export function steinerBrickFlats(world,road){
   tree(row.local(x-hayes.length,hayes.y(x)+.154-base,7.316),9.36,random,false,'b',19)
 }
 
+// A low wall returns from the apartments on Pierce. Leave the air
+// above it open to the west elevation of the tall corner building.
+function pierceWall(p,w){
+  p.box(bone,w,5.965,.821,0,1.011,-.389)
+  plaster(p,w,3.971,bone,-1.945,'stucco')
+  for(let i=0;i<11;i++)p.box(0xb4ac9e,w,.032,.069,0,-1.201+i*.49,.016)
+  for(const x of [-3.017,3.112]){
+    sash(p,x,1.691,.819,1.391,cream,false,true,true)
+    for(const s of [-1,0,1])p.box(iron,.035,1.569,.074,x+s*.26,1.691,.205)
+  }
+  p.box(cream,w,.141,1.128,0,3.979,-.315)
+  railing(p,3.741,-3.37,4.081,.076,metal)
+  p.box(0x837e72,3.883,.094,1.571,-3.37,4.043,-.571)
+  for(const dx of [-4.81,-1.94])p.rod(iron,[dx,3.063,.064],[dx,4.036,.387],.048)
+}
+
+// Beside the crest stair a two-storey stucco house breaks the rhythm
+// of the deeper bay stacks. Its tall arched sashes open onto ironwork.
+function crestHouse(p,w,depth,level){
+  const top=7.956,c=0xf1e6cf,sill=0xdbd1bb
+  p.box(c,w,top+1.61,depth,0,(top-1.61)/2,-depth/2)
+  plaster(p,w,top,c,-1.575,'stucco')
+  for(let j=0;j<18;j++)p.box(0x56403a,.109,.272,.598,w*((j+.5)/18-.5),top-.184,.179)
+  const n=Math.round(w/.196)
+  for(let j=0;j<n;j++){
+    const t=w*((j+.5)/n-.5)
+    p.rod(j%3?0x9a513c:0xb86a51,[t,top,.514],[t,top+.553,-1.85],.111)
+  }
+  for(const x of [-3.436,-.981,1.337,3.58]){
+    sash(p,x,5.719,1.12,2.42,iron,false,false,true)
+    arch(p,x,6.905,.087,.557,.53,.089,iron,0x342f32)
+    p.box(iron,.047,2.541,.079,x,5.746,.183)
+  }
+  for(const [x,span] of [[-3.436,1.363],[.178,3.717],[3.58,1.374]]){
+    p.box(sill,span,.194,.751,x,4.413,.286)
+    railing(p,span,x,4.502,.634)
+  }
+  for(const x of [-3.436,-.904,.175,1.246])sash(p,x,2.143,.735,1.575,iron,false,true,true)
+  const y=level(3.519)+.249
+  lobby(p,3.519,y,1.459,0xd3c193)
+  arch(p,3.519,y+2.452,.421,.754,.833,.138,sill,0x3a3027)
+}
+
+function broadFlats(p,w,h,level){
+  const trim=0xf5eed9,olive=0x969977
+  for(const s of pair){
+    const face=p.local(s*4.741,0,0)
+    face.box(olive,6.831,h-2.336,1.253,0,(h+2.336)/2,.596)
+    for(const d of pair){
+      const q=face.local(d*1.707,0,1.233)
+      for(let i=0;i<3;i++){
+        const y=2.336+3.638*i
+        q.box(0x545344,3.458,.089,.281,0,y+.018,.105)
+        q.box(trim,3.466,.149,.271,0,y+.139,.084)
+        for(const k of [-1,0,1])sash(q,k*.953,y+1.981,.768,2.053,trim,false,false,true)
+      }
+      sash(face,d*1.707,1.003,1.446,1.478,trim,false,false,true)
+    }
+    cornice(face.local(0,0,1.224),6.899,h,trim,0x645647,true)
+    planter(p,level,s*1.55,.746,2)
+  }
+  for(let i=0;i<3;i++)sash(p,0,4.365+i*3.592,1.56,2.079,trim,false,true,true)
+  lobby(p,0,level(0)+.275,1.747,trim)
+  p.box(trim,3.023,.21,1.544,0,3.547,.681)
+  p.box(0x645647,w,.106,.314,0,h-.069,.107)
+}
+
 // Walk-ups on the raised sidewalk, west to east. No curb cuts in the
 // entire run. 1145 is a single broad apartment frontage with two bays.
-const rowPaint=[0xb9aca0,0xc2c4bb,0xd4d2c7,0xb2b2a3,0x874936,0x9f7055,0x97947b,0xc7bdab,0xe1d6bd,0xc8c1a9]
+const rowPaint=[0xd1b566,0x91887c,0xb0c1cc,0xa6b3ac,0x874936,0x9f7055,0x97947b,0xe2ddd0]
 export function hayesWalkup(lot,{grade,width:w,height,depth},index){
   const color=rowPaint[index],trim=index===4?0xe2c5a2:index===6?0xddd4bb:bone
   const base=grade(0),p=lot.local(0,base,0)
   const h=height??9.68,level=x=>grade(x)-base
+  contact(p,level,0,.392,w,1.467)
+  if(index===9)return pierceWall(p,w)
+  if(index===8)return crestHouse(p,w,depth,level)
   const floors=h>12.2?3:h>8.4?2:1
   const low=3.325+level(-w/2),upper=h-.583
   const broad=w>8.23
   const door=broad?0:(index===3?-1:1)*(w/2-1.471)
   p.box(color,w,h+1.86,depth,0,(h-1.86)/2,-depth/2)
   plaster(p,w,h-.186,color,-1.82,'stucco')
+  if(index===6)return broadFlats(p,w,h,level)
+  if(index===7){
+    cornice(p,w,h,cream,0x506153)
+    p.box(cream,3.85,2.87,.685,1.853,4.612,.297)
+    p.box(0x506153,3.98,.112,.879,1.853,6.052,.352)
+    for(const x of [.754,1.857,2.965])sash(p.local(0,0,.641),x,4.637,.919,2.178,cream,false,false,true)
+    for(const x of [-1.935,1.853])for(const y of [7.669,10.634])sash(p,x,y,1.406,1.993,cream,false,false,true)
+    for(const x of [-2.637,-1.352])sash(p,x,2.91,1.044,2.483,cream,false,false,true)
+    lobby(p,1.853,level(1.853)+.13,1.603,cream)
+    p.box(cream,1.993,1.03,1.32,0,h+.452,-.521)
+    sash(p,0,h+.425,1.419,.693,cream,false,false,true)
+    arch(p,0,h+.785,.104,.713,.732,.146,cream,0x3a433c)
+    return
+  }
   p.box(trim,w,.147,.233,0,low-.054,.063)
   cornice(p,w,h,trim,index===4?0x69332a:0x937a62,index%3!==0)
   const bw=broad?Math.min(3.576,(w-2.682)/2-.237):Math.min(w-3.32,3.93)
@@ -503,7 +587,7 @@ export function hayesWalkup(lot,{grade,width:w,height,depth},index){
     p.box(trim,bw+.078,.188,.766,x,low-.133,.293)
     const y=level(x-bw/2)+1.642
     for(const s of pair)sash(p,x+s*bw*.197,y,bw*.352,1.696,trim,false,index%2===1,true)
-    if(index===4||index===6){
+    if(index===4){
       for(let i=0;i<floors;i++)p.box(0x6d4336,bw*.534,.232,.142,x,low+(upper-low)*(i+.144)/floors,.798)
     }
   }
@@ -513,15 +597,8 @@ export function hayesWalkup(lot,{grade,width:w,height,depth},index){
     const n=span>4?4:1
     for(let j=0;j<n;j++)sash(p,door+span*((j+.5)/n-.5),y,Math.min(span/n-.22,1.422),1.93,trim,false,true,true)
   }
-  if(index===2||index===6)fireEscape(p,door,low+.146,floors,(upper-low)/floors,Math.min(span,3.741),iron)
+  if(index===2)fireEscape(p,door,low+.146,floors,(upper-low)/floors,Math.min(span,3.741),iron)
   const width=Math.min(1.798,w*.287)
   const y=level(door-width*.5)+.24
   lobby(p,door,y,width,trim)
-  if(index===6){
-    for(const s of pair){
-      sash(p,s*2.632,y+1.32,1.879,2.059,trim,false,true,true)
-      planter(p,level,s*1.415,.631,2)
-    }
-  }
-  contact(p,level,0,.392,w,1.467)
 }
